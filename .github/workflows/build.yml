@@ -82,6 +82,16 @@ jobs:
           # Copia o mod por cima (rpa, overrides e as imagens de gui).
           cp -a "$modgame/." "$game/"
 
+          # O mod exige que audio, images, scripts e fonts estejam em .rpa
+          # (splash.rpy confere config.archives). A base iOS tem os assets
+          # soltos, entao eles sao empacotados com esses nomes.
+          python3 tools/rpa_pack.py "$game/images" "$game/images.rpa"
+          python3 tools/rpa_pack.py "$game/bgm" "$game/audio.rpa" audio
+          python3 tools/rpa_pack.py "$game/sfx" "$game/audio.rpa" audio
+          python3 tools/rpa_pack.py "$game/gui/font" "$game/fonts.rpa" fonts
+          # O proprio mod ja e o scripts.rpa, e os scripts soltos sairam.
+          test -f "$game/scripts.rpa"
+
           echo "depois: $(find "$game" -maxdepth 1 -type f | wc -l) arquivos na raiz"
           ls -l "$game" | head -40
 
@@ -158,6 +168,10 @@ jobs:
           while IFS= read -r nome; do rm -f "work/proj/game/$nome"; done < work/assets.txt
           while IFS= read -r nome; do rm -f "work/proj/game/$nome"; done < work/scripts.txt
           cp -a "$modgame/." work/proj/game/
+          python3 tools/rpa_pack.py work/proj/game/images work/proj/game/images.rpa
+          python3 tools/rpa_pack.py work/proj/game/bgm work/proj/game/audio.rpa audio
+          python3 tools/rpa_pack.py work/proj/game/sfx work/proj/game/audio.rpa audio
+          python3 tools/rpa_pack.py work/proj/game/gui/font work/proj/game/fonts.rpa fonts
           ls -l work/proj/game | head -25
 
       - name: Run Ren'Py 7.4.11 lint
