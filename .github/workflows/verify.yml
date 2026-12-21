@@ -82,9 +82,45 @@ jobs:
           root=$(dirname "$(find work -name README.html | head -1)")
           python3 tools/inspect_rpa.py "$root/game/scripts.rpa" > probe2/rpa-scripts.txt 2>&1 || true
           python3 tools/inspect_rpa.py "$root/game/mod_assets.rpa" > probe2/rpa-assets.txt 2>&1 || true
-          head -60 probe2/rpa-scripts.txt || true
-          head -40 probe2/rpa-assets.txt || true
+          head -80 probe2/rpa-scripts.txt || true
+          head -60 probe2/rpa-assets.txt || true
           wc -l probe2/rpa-scripts.txt probe2/rpa-assets.txt
+
+      - name: Read tutorial.txt with the right encoding
+        run: |
+          python3 - > probe2/tutorial.txt <<'PY' || true
+          import sys
+          dados = open("work/tutorial.txt", "rb").read()
+          for codificacao in ("utf-8-sig", "utf-16", "cp1252", "latin-1"):
+              try:
+                  print("[" + codificacao + "]")
+                  print(dados.decode(codificacao).strip())
+                  break
+              except UnicodeDecodeError:
+                  continue
+          PY
+          cat probe2/tutorial.txt || true
+
+      - name: Which Ren'Py built the iOS base
+        run: |
+          mkdir -p work/ipa
+          unzip -o -q dl/ddlc.ipa "Payload/*/base/game/script_version.txt" \
+            "Payload/*/base/renpy/__init__.pyo" "Payload/*/base/renpy/vc_version.pyo" \
+            -d work/ipa || true
+          {
+            echo "=== script_version.txt ==="
+            cat "work/ipa/Payload/Doki Doki Literature Club!.app/base/game/script_version.txt" 2>/dev/null || true
+            echo
+            for f in "work/ipa/Payload/Doki Doki Literature Club!.app/base/renpy/__init__.pyo" \
+                     "work/ipa/Payload/Doki Doki Literature Club!.app/base/renpy/vc_version.pyo"; do
+              echo "=== $f ==="
+              test -f "$f" && strings "$f" | grep -E "^[0-9]+\.[0-9]+\.[0-9]+|7\.4\.|7\.3\.|8\.[0-9]+\." | head -20 || true
+              echo
+            done
+            echo "=== python do app ==="
+            find work/ipa -name "python*" -o -name "*.dylib" | head -20 || true
+          } > probe2/renpy-version.txt 2>&1
+          cat probe2/renpy-version.txt
 
       - name: Commit report
         if: always()

@@ -13,6 +13,8 @@ import pickle
 import sys
 import zlib
 
+MAXIMO_NOMES = 4000
+
 # Palavras procuradas dentro dos .rpyc (que ficam em zlib dentro do .rpa).
 # Guardadas como bytes UTF-8 porque os textos do Ren'Py sao UTF-8.
 PALAVRAS = {
@@ -26,8 +28,8 @@ PALAVRAS = {
     "en_the": " the ",
     "en_because": "because",
     "marca_fallen_angel": "Fallen Angel",
-    "marca_fallenangel": "fallenangel",
     "marca_noa": "Noa",
+    "marca_yuri": "Yuri",
     "marca_ddlc": "Doki Doki",
 }
 
@@ -54,18 +56,38 @@ def ler_indice(caminho):
     return versao, chave, indice
 
 
+def campos(entrada):
+    """Normaliza a entrada do indice para (deslocamento, tamanho, prefixo)."""
+    if isinstance(entrada, int):
+        return entrada, 0, b""
+    if isinstance(entrada, (str, bytes)):
+        # Alguns empacotadores gravam so um prefixo; sem deslocamento util.
+        if isinstance(entrada, str):
+            entrada = entrada.encode("latin-1")
+        return 0, 0, entrada
+    valores = list(entrada)
+    deslocamento = valores[0] if valores else 0
+    tamanho = valores[1] if len(valores) > 1 else 0
+    prefixo = valores[2] if len(valores) > 2 else b""
+    if isinstance(prefixo, str):
+        prefixo = prefixo.encode("latin-1")
+    return deslocamento, tamanho, prefixo
+
+
 def ler_arquivo(f, entrada, chave):
     """Devolve os bytes de uma entrada do indice."""
-    if len(entrada) >= 3:
-        deslocamento, tamanho, prefixo = entrada[0], entrada[1], entrada[2]
-        deslocamento ^= chave
-    else:
-        deslocamento, tamanho, prefixo = entrada[0], entrada[1], b""
-    f.seek(deslocamento)
-    dados = f.read(tamanho)
-    if prefixo:
-        dados = prefixo + dados[len(prefixo):]
-    return dados
+    deslocamento, tamanho, prefixo = campos(entrada)
+    if deslocamento and tamanho:
+        f.seek(deslocamento ^ chave)
+        dados = f.read(tamanho)
+        if prefixo and len(prefixo) <= len(dados):
+            dados = prefixo + dados[len(prefixo):]
+        return dados
+    try:
+        f.seek(0)
+        return f.read()
+    except OSError:
+        return b""
 
 
 def texto_legivel(nome, dados):
@@ -90,57 +112,58 @@ def main(arquivos):
             print("  ERRO ao ler o indice:", erro)
             continue
 
-        print("  formato:", versao)
+        print("  formato:", versao, "| chave:", hex(chave))
         print("  arquivos dentro:", len(indice))
+        print("  amostra crua do indice:")
+        for nome, entrada in sorted(indice.items())[:3]:
+            print("    %r -> %r" % (nome, entrada))
 
         extensoes = collections.Counter()
+        pastas = collections.Counter()
         total = 0
         nomes = []
         for nome, entrada in sorted(indice.items()):
-            tamanho = entrada[1]
+            _, tamanho, _ = campos(entrada)
             total += tamanho
             extensoes[os.path.splitext(nome)[1].lower() or "(sem extensao)"] += 1
+            pastas[nome.split("/")[0] + ("/" if "/" in nome else "")] += 1
             nomes.append((nome, tamanho))
 
         print("  tamanho declarado: %.1f MB" % (total / (1024.0 * 1024.0)))
         print("  por extensao:", ", ".join(
             "%s=%d" % (ext, quantos) for ext, quantos in extensoes.most_common(12)
         ))
-        print("  lista completa:")
-        for nome, tamanho in nomes:
+        print("  por pasta:", ", ".join(
+            "%s=%d" % (pasta, quantos) for pasta, quantos in pastas.most_common(20)
+        ))
+        print("  lista de arquivos:")
+        for nome, tamanho in nomes[:MAXIMO_NOMES]:
             print("    %10d  %s" % (tamanho, nome))
+        if len(nomes) > MAXIMO_NOMES:
+            print("    ... e mais %d arquivos" % (len(nomes) - MAXIMO_NOMES))
 
-        # Linguagem e marcas, olhando dentro dos scripts compilados.
         contagem = collections.Counter()
+        trechos = []
         with open(caminho, "rb") as f:
             for nome, entrada in sorted(indice.items()):
                 if not nome.endswith((".rpyc", ".rpy")):
                     continue
                 dados = texto_legivel(nome, ler_arquivo(f, entrada, chave))
-                if dados is None:
+                if not dados:
                     continue
                 for rotulo, palavra in PALAVRAS.items():
                     contagem[rotulo] += dados.count(palavra.encode("utf-8"))
+                if b"Fallen Angel" in dados and len(trechos) < 5:
+                    trecho = dados.split(b"Fallen Angel")[0][-90:]
+                    trechos.append((nome, trecho.decode("utf-8", "replace")))
 
         print("  ocorrencias de palavras nos scripts:")
         for rotulo in PALAVRAS:
             print("    %-22s %d" % (rotulo, contagem[rotulo]))
-
-        print("  trechos com 'Fallen Angel':")
-        mostrados = 0
-        with open(caminho, "rb") as f:
-            for nome, entrada in sorted(indice.items()):
-                if not nome.endswith((".rpyc", ".rpy")):
-                    continue
-                dados = texto_legivel(nome, ler_arquivo(f, entrada, chave))
-                if not dados or b"Fallen Angel" not in dados:
-                    continue
-                print("    em", nome)
-                for trecho in dados.split(b"Fallen Angel")[:3]:
-                    print("      ...", trecho[-90:].decode("utf-8", "replace"))
-                mostrados += 1
-                if mostrados >= 5:
-                    break
+        if trechos:
+            print("  trechos antes de 'Fallen Angel':")
+            for nome, trecho in trechos:
+                print("    em %s: ...%s" % (nome, trecho))
 
 
 if __name__ == "__main__":
