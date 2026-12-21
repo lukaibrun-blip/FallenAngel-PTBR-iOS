@@ -1,10 +1,247 @@
-game/script-poemgame.rpy:48: SyntaxWarning: name 'sayoriTime' is used prior to global declaration
-game/script-poemgame.rpy:58: SyntaxWarning: name 'natsukiTime' is used prior to global declaration
-game/script-poemgame.rpy:68: SyntaxWarning: name 'yuriTime' is used prior to global declaration
-game/script-poemgame.rpy:78: SyntaxWarning: name 'monikaTime' is used prior to global declaration
+﻿Ren'Py 7.4.11.2266 lint report, generated at: Mon Dec 21 21:12:31 2026
 
-The label splashscreen is defined twice, at File "script.rpyc", line 849:
+options.rpyc:159 define config.has_autosave already defined at options.rpyc:155
 
-and File "game/splash.rpyc", line 201:
+poems.rpyc:935 Image paper_glitch uses file 'poem-glitch2.png', which is not loadable.
+
+poems.rpyc:935 Image paper_glitch uses file 'poem-glitch2.png', which is not loadable.
+
+poems.rpyc:935 Image paper_glitch uses file 'poem-glitch1.png', which is not loadable.
+
+poems.rpyc:936 Image paper_glitch1 uses file 'poem-glitch1.png', which is not loadable.
+
+poems.rpyc:937 Image paper_glitch2 uses file 'poem-glitch2.png', which is not loadable.
+
+script.rpyc:400 Image s_dead uses file 's_dead.png', which is not loadable.
+
+script.rpyc:1128 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}This is all my fault. I shouldn’t have told her those things yesterday. And now Sayori is…... Sayori is...{i}")
+
+script.rpyc:1152 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}How could I take her for granted for so long? What the hell is wrong with me?{i}")
+
+script.rpyc:1162 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}I’m terrified. I can’t bear the sight of watching her stand there. Why won’t she just come down?!{i}")
+
+script.rpyc:1245 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Am I really causing her this much pain?{i}")
+
+script.rpyc:1466 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}This... thing...{i}")
+
+script.rpyc:1478 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Why her?{i}")
+
+script.rpyc:1480 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Why did it have to be her?{i}")
+
+script.rpyc:1482 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Why does she have to be cursed with such a terrible thing?!{i}")
+
+script.rpyc:1787 The image tag 'window' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+script.rpyc:1939 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}These girls have really improved haven’t they?{i}")
+
+script.rpyc:1967 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Beautiful…{i}")
+
+script.rpyc:2006 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Maybe this festival has been stressing her out…{i}")
+
+script.rpyc:2051 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Sigh.{i}")
+
+script.rpyc:2082 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}What am I saying…?{i}")
+
+script.rpyc:2094 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Am I missing something here?{i}")
+
+script.rpyc:2112 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}What the… Why would she say that?{i}")
+
+script.rpyc:2262 'sayori house night' is not an image.
+
+script.rpyc:2276 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Bzzzzt. Bzzzzzzt. Bzzzzzzzt.{i}")
+
+script.rpyc:2378 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}I wonder...{i}")
+
+script.rpyc:2938 The image tag 'window' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+script.rpyc:3370 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Bzzzzt. Bzzzzzzt. Bzzzzzzzt.{i}")
+
+script.rpyc:3862 The image tag 'window' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+script.rpyc:4245 One or more text tags were left open at the end of the string: 'i' (in "\"{i}Hey Sayori. Are you guys on your way? I'm already here.\"")
+
+script.rpyc:4247 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Almost~ ^^ Monika said we should stop at the store to get some snacks.{i}\"")
+
+script.rpyc:4249 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Alright that sounds good. Can you buy me some candy?{i}\"")
+
+script.rpyc:4251 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Sure [name]~ But promise me you'll keep texting me!! >.<{i}\"")
+
+script.rpyc:4334 The image tag 'window' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+script.rpyc:4411 The image tag 'window' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+script.rpyc:4486 The image tag 'window' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+script.rpyc:4526 The image tag 'window' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+script.rpyc:4558 The image tag 'window' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+script.rpyc:4969 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Oh no...{i}")
+
+script.rpyc:4971 One or more text tags were left open at the end of the string: 'i', 'i' (in "I don't understand much of the medical jargon, but the words that stand out to me are: {i}Head trauma, concussion, possible memory loss, and coma{i}.")
+
+script.rpyc:4981 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Wait, is this really me doing this?{i}")
+
+script.rpyc:4989 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}What the hell... Why am I saying these things?{i}")
+
+script.rpyc:5065 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Bzzzzt.{i}")
+
+script.rpyc:5067 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Bzzzzt.{i}")
+
+script.rpyc:5181 'yuri 12 right' is not an image.
+
+script.rpyc:5578 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}I'll never get tired of these.{i}")
+
+script.rpyc:5640 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Remember to spend time with the other girls too, okay? <3{i}\"")
+
+script.rpyc:6338 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Dammit. How am I supposed to get through to you?!{i}")
+
+script.rpyc:6748 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}What a day...{i}")
+
+script.rpyc:6784 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Jeez, hell of a dream.{i}")
+
+script.rpyc:6808 One or more text tags were left open at the end of the string: 'i' (in "\"{i}Hellooo...? [name]?... Why did you wake me up so laaaaate...\"")
+
+script.rpyc:6812 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Eh? You've been having lots of scary dreams haven't you?{i}\"")
+
+script.rpyc:6814 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Do you want me to go over?{i}\"")
+
+script.rpyc:6828 One or more text tags were left open at the end of the string: 'i' (in "\"{i}Nooo! They like you, [name]! But I'll be very sneaky. Ehehe!\"")
+
+script.rpyc:6836 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Ow! I tripped!{i}\"")
+
+script.rpyc:6983 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}All of my worries slip away when I hold you in my arms.{i}")
+
+script.rpyc:7016 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}I love Sayori.{i}")
+
+script.rpyc:7152 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"Yeah, and we aren't {i}that{i} late.\"")
+
+script.rpyc:7247 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Oh my God.{i}")
+
+script.rpyc:7739 The image tag 'window' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+script.rpyc:7871 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Please... don't be sad anymore.{i}")
+
+script.rpyc:8039 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Does she really think I don't want to be with her?{i}")
+
+script.rpyc:8041 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Is this what depression does to someone?{i}")
+
+script.rpyc:8098 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}I'm here Sayori... I'm here...{i}")
+
+script.rpyc:8179 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Where are you dummy?! You and Sayori are so late!{i}\"")
+
+script.rpyc:8183 One or more text tags were left open at the end of the string: 'i' (in "\"{i}What's wrong with her? Is she sick or what?\"")
+
+script.rpyc:8189 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Yuri and I decided it would be a great idea to take the club meeting over to her house.{i}\"")
+
+script.rpyc:8191 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Do you think you can ask Sayori if that's okay?{i}\"")
+
+script.rpyc:8567 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Am I 'The Sun'? Does she still think I'm too good for her?{i}")
+
+script.rpyc:8859 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Did I seriously just say 'You bet'?!{i}")
+
+script.rpyc:8995 'black ith fadeout' is not an image.
+
+script.rpyc:9036 'monika sad2' is not an image.
+
+script.rpyc:9092 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}I think I know where she is...{i}")
+
+script.rpyc:9233 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}I wonder why these haven't died yet...{i}")
+
+script.rpyc:9330 One or more text tags were left open at the end of the string: 'i', 'i' (in "Natsuki and Sayori are both carrying a cake that reads: '{i}Get well soon! We miss you!{i}'")
+
+script.rpyc:9623 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}The rainclouds... It's always those damn rainclouds...{i}")
+
+script.rpyc:9848 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Bzzzt. Bzzzzt. Bzzzzzt.{i}")
+
+script.rpyc:9860 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Good morning, [name]. Do you think you can come over today? I need to talk to you...{i}\"")
+
+script.rpyc:9862 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Crap...{i}")
+
+script.rpyc:10220 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Ahem.{i}\"")
+
+script.rpyc:10609 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}What was I thinking? She could've drowned!{i}")
+
+script.rpyc:10842 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}This is a little awkward.{i}")
+
+script.rpyc:11018 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Crap... I forgot to turn off the lights.{i}")
+
+script.rpyc:11020 'bedrooploudy' is not an image.
+
+script.rpyc:11144 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}What the hell?!{i}")
+
+script.rpyc:11171 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Why can't I remember what that dream was?!{i}")
+
+script.rpyc:11663 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}There she is.{i}")
+
+script.rpyc:12326 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Jeez. Monika is better at this stuff than me.{i}")
+
+script.rpyc:12586 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Is she really going to be okay?{i}")
+
+script.rpyc:13007 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}A tear?{i}")
+
+script.rpyc:13342 The image tag 'monika5' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+script.rpyc:13543 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Bzzzt.{i}")
+
+script.rpyc:13547 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Gooooood morning! :){i}\"")
+
+script.rpyc:13549 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Hey, Sayori. Glad to see you're up early.{i}\"")
+
+script.rpyc:13551 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Eh? But I'm always up early, silly! Cx{i}\"")
+
+script.rpyc:13553 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Right sorry lol.{i}\"")
+
+script.rpyc:13977 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Uh oh.{i}")
+
+script.rpyc:14433 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Oh man... We should've invited her.{i}")
+
+script.rpyc:14506 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}What about Natsuki?{i}")
+
+script.rpyc:14806 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}And to think I was going to join the anime club...{i}")
+
+script.rpyc:14843 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Never give up, Sayori. Keep on fighting.{i}")
+
+script.rpyc:15080 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Bzzzzt.{i}")
+
+script.rpyc:15082 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Bzzzzzt.{i}")
+
+script.rpyc:15507 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Sigh...{i}\"")
+
+script.rpyc:15840 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Me?!{i}")
+
+script.rpyc:16060 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Whew...{i}")
+
+script.rpyc:16342 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Today is going to be great.{i}")
+
+script.rpyc:16678 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}IT WAS ALL HER?!{i}")
+
+script.rpyc:16703 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Click!{i}")
+
+script.rpyc:16785 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}She's caused you all this pain?{i}")
+
+script.rpyc:17768 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Who is she talking to?{i}")
+
+script.rpyc:18959 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Bzzt.{i}")
+
+script.rpyc:18961 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Bzzzt.{i}")
+
+script.rpyc:18994 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}That's definitely real.{i}")
+
+script.rpyc:19042 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}[name]? You coming outside?{i}\"")
+
+script.rpyc:19052 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Is our love just a lie?{i}")
+
+script.rpyc:19750 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Oh crap.{i}")
 
 
+Statistics:
+
+The game contains 6,133 dialogue blocks, containing 55,539 words and 310,803
+characters, for an average of 9.1 words and 51 characters per block.
+
+The game contains 8 menus, 82 images, and 24 screens.
+
+
+Lint is not a substitute for thorough testing. Remember to update Ren'Py
+before releasing. New releases fix bugs and improve compatibility.
