@@ -1,38 +1,271 @@
-=== musicas em main_menu / overrides / import_ddlc / script / splash ===
-probe5/chapter0.rpy:7:    stop music fadeout 2.0
-probe5/chapter0.rpy:10:    play music t2
-probe5/chapter0.rpy:61:    stop music fadeout 2.0
+=== play/stop music por arquivo ===
+probe5/ch_Act4.rpy:38
+probe5/chapter0.rpy:14
+probe5/chapter_1.rpy:11
+probe5/chapter_10.rpy:12
+probe5/chapter_11_12.rpy:22
+probe5/chapter_13.rpy:11
+probe5/chapter_14_15.rpy:19
+probe5/chapter_16.rpy:12
+probe5/chapter_2.rpy:13
+probe5/chapter_3.rpy:21
+probe5/chapter_4.rpy:18
+probe5/chapter_5.rpy:16
+probe5/chapter_6.rpy:13
+probe5/chapter_7_8.rpy:19
+probe5/chapter_9.rpy:13
+probe5/credits.rpy:3
+probe5/poems.rpy:2
+probe5/script-ch0.rpy:4
+probe5/script-ch1.rpy:13
+probe5/script-ch10.rpy:3
+probe5/script-ch2.rpy:4
+probe5/script-ch20.rpy:6
+probe5/script-ch21.rpy:9
+probe5/script-ch22.rpy:17
+probe5/script-ch23.rpy:11
+probe5/script-ch3.rpy:13
+probe5/script-ch30.rpy:11
+probe5/script-ch4.rpy:9
+probe5/script-ch40.rpy:9
+probe5/script-ch5.rpy:2
+probe5/script-exclusives-natsuki.rpy:10
+probe5/script-exclusives-sayori.rpy:6
+probe5/script-exclusives-yuri.rpy:7
+probe5/script-exclusives2-natsuki.rpy:3
+probe5/script-exclusives2-yuri.rpy:15
+probe5/script-poemgame.rpy:5
+probe5/script-poemresponses.rpy:7
+probe5/script-poemresponses2.rpy:11
+probe5/script.rpy:1
+probe5/splash.rpy:1
+
+=== linhas com t1, music_poem, renpy.music, channel= ===
+probe5/ch_Act4.rpy:89:    play music t101
+probe5/ch_Act4.rpy:143:    play music t108
+probe5/ch_Act4.rpy:193:    play music t104
+probe5/ch_Act4.rpy:254:    play music t104
+probe5/ch_Act4.rpy:541:    play music t105
+probe5/ch_Act4.rpy:622:    play music t105
+probe5/ch_Act4.rpy:687:    play music t109
+probe5/ch_Act4.rpy:868:    play music t107
+probe5/ch_Act4.rpy:1115:    play music t106
+probe5/ch_Act4.rpy:1185:    play music t109
 probe5/chapter0.rpy:62:    play music t106
-probe5/chapter0.rpy:63:    scene bg act1
-probe5/chapter0.rpy:68:    stop music fadeout 2.0
-probe5/chapter0.rpy:77:    stop music fadeout 2.0
-probe5/chapter0.rpy:80:    play music t3
-probe5/chapter0.rpy:210:    stop music fadeout 2.0
-probe5/chapter0.rpy:264:    play music t3
-probe5/chapter0.rpy:592:    stop music fadeout 2.0
-probe5/chapter0.rpy:595:    play music t112
-probe5/chapter0.rpy:620:    stop music fadeout 2.0
-probe5/chapter0.rpy:623:    play music t8
-probe5/chapter0.rpy:743:    stop music fadeout 3.0
-probe5/import_ddlc.rpy:164:        if old_persistent._seen_audio is not None:
-probe5/import_ddlc.rpy:165:            persistent._seen_audio=old_persistent._seen_audio
-probe5/main_menu.rpy:1:screen main_menu():
-probe5/main_menu.rpy:6:    style_prefix "main_menu"
-probe5/main_menu.rpy:31:                style "main_menu_title"
-probe5/main_menu.rpy:34:                style "main_menu_version"
-probe5/main_menu.rpy:39:style main_menu_frame is empty
-probe5/main_menu.rpy:40:style main_menu_vbox is vbox
-probe5/main_menu.rpy:41:style main_menu_text is gui_text
-probe5/main_menu.rpy:42:style main_menu_title is main_menu_text
-probe5/main_menu.rpy:43:style main_menu_version is main_menu_text:
-probe5/main_menu.rpy:48:style main_menu_frame:
-probe5/main_menu.rpy:54:style main_menu_vbox:
-probe5/main_menu.rpy:61:style main_menu_text:
-probe5/main_menu.rpy:68:style main_menu_title:
-probe5/script.rpy:85:    stop music fadeout 2.0
-probe5/splash.rpy:7:    for archive in ['audio','images','scripts','fonts']:
+probe5/chapter_10.rpy:222:    play music t107
+probe5/chapter_10.rpy:328:    play music t105
+probe5/chapter_11_12.rpy:6:    play music t106
+probe5/chapter_11_12.rpy:319:    play music t100
+probe5/chapter_11_12.rpy:672:    play music t109
+probe5/chapter_11_12.rpy:790:    play music t103
+probe5/chapter_11_12.rpy:831:    play music t103
+probe5/chapter_14_15.rpy:585:    play music t107
+probe5/chapter_14_15.rpy:698:    play music t108
+probe5/chapter_14_15.rpy:825:    play music t105
+probe5/chapter_14_15.rpy:872:    play music t104
+probe5/chapter_14_15.rpy:963:    play music t101
+probe5/chapter_16.rpy:138:    play music t107
+probe5/chapter_16.rpy:471:    play music t105
+probe5/chapter_3.rpy:27:    play music t104
+probe5/chapter_3.rpy:355:    play music t105
+probe5/chapter_3.rpy:434:    play music t101
+probe5/chapter_3.rpy:512:    play music t101
+probe5/chapter_4.rpy:76:    play music t100
+probe5/chapter_4.rpy:592:    play music t103
+probe5/chapter_5.rpy:8:    play music t106
+probe5/chapter_5.rpy:153:    play music t100
+probe5/chapter_6.rpy:141:    play music t108
+probe5/chapter_6.rpy:319:    play music t101
+probe5/chapter_6.rpy:438:    play music t103
+probe5/chapter_7_8.rpy:617:    play music t103
+probe5/chapter_9.rpy:75:    play music t108
+probe5/chapter_9.rpy:155:    play music t109
+probe5/chapter_9.rpy:341:    play music t107
+probe5/credits.rpy:447:    call updateconsole ("renpy.music.play(\"ddlc.ogg\")", "Playing audio \"ddlc.ogg\"...") from _call_updateconsole_2
+probe5/definitions.rpy:21:    renpy.music.register_channel("music_poem", mixer="music", tight=True)
+probe5/definitions.rpy:22:    def get_pos(channel='music'):
+probe5/definitions.rpy:23:        pos = renpy.music.get_pos(channel=channel)
+probe5/definitions.rpy:47:define audio.t1 = "<loop 22.073>bgm/1.ogg"
+probe5/poems.rpy:1095:        $ renpy.music.play(audio.t5b, channel="music_poem", fadein=2.0, tight=True)
+probe5/poems.rpy:1116:        $ currentpos = get_pos(channel="music_poem")
+probe5/poems.rpy:1118:        stop music_poem fadeout 2.0
+probe5/poems.rpy:1119:        $ renpy.music.play(audio.t5c, fadein=2.0)
+probe5/script-ch10.rpy:28:        renpy.music.play(track, loop=True)
+probe5/script-ch23.rpy:638:    if not renpy.music.get_playing(channel='music') == audio.t6s:
+probe5/script-ch23.rpy:669:    if not renpy.music.get_playing(channel='music') == audio.t6s:
+probe5/script-ch3.rpy:377:    if not renpy.music.get_playing(channel='music') == audio.t3:
+probe5/script-ch3.rpy:382:    if not renpy.music.get_playing(channel='music') == audio.t3:
+probe5/script-exclusives-sayori.rpy:4:    if not renpy.music.get_playing(channel='music') == audio.t2:
+probe5/script-exclusives-sayori.rpy:236:    if not renpy.music.get_playing(channel='music') == audio.t2:
+probe5/script-exclusives-sayori.rpy:240:    if not renpy.music.get_playing(channel='music') == audio.t2:
+probe5/script-poemgame.rpy:257:                    renpy.music.play(audio.t4g)
+probe5/script-poemresponses.rpy:6:        if renpy.music.get_playing() and not (renpy.music.get_playing() == audio.t5 or renpy.music.get_playing() == audio.t5c):
+probe5/script-poemresponses.rpy:7:            $ renpy.music.play(audio.t5, fadeout=1.0, if_changed=True)
+probe5/script-poemresponses.rpy:14:        if not renpy.music.get_playing():
+probe5/script-poemresponses.rpy:2236:            if not renpy.music.get_playing(channel='music') == audio.t9:
+probe5/script-poemresponses2.rpy:41:    $ currentpos = get_pos(channel="music_poem")
+probe5/script-poemresponses2.rpy:43:    $ renpy.music.stop(channel="music_poem")
+probe5/script-poemresponses2.rpy:44:    $ renpy.music.play(audio.t5c)
+probe5/script-poemresponses2.rpy:98:    $ currentpos = get_pos(channel="music_poem")
+probe5/script-poemresponses2.rpy:100:    stop music_poem fadeout 2.0
+probe5/script-poemresponses2.rpy:101:    $ renpy.music.play(audio.t5c, fadein=2.0, tight=True)
+probe5/script-poemresponses2.rpy:160:    $ renpy.music.stop(channel="music_poem", fadeout=2.0)
+probe5/script-poemresponses2.rpy:186:    play music t1
+probe5/script-poemresponses2.rpy:202:    $ currentpos = get_pos(channel="music_poem")
+probe5/script-poemresponses2.rpy:204:    stop music_poem fadeout 2.0
+probe5/splash.rpy:263:    $ renpy.music.play(config.main_menu_music)
+
+=== before_main_menu / main_menu_music ===
+probe5/00layout.rpy:55:    config.main_menu = [
+probe5/00layout.rpy:352:        config.main_menu_per_group = per_group
+probe5/00layout.rpy:375:        config.main_menu_ground[variant] = ground
+probe5/00layout.rpy:376:        config.main_menu_selected[variant] = selected
+probe5/00layout.rpy:377:        config.main_menu_hotspots[variant] = hotspots
+probe5/00layout.rpy:378:        config.main_menu_idle[variant] = idle
+probe5/options.rpy:61:define config.main_menu_music = audio.t102
 probe5/splash.rpy:262:    $ config.main_menu_music = "/mod_assets/Title_reorch.ogg"
 probe5/splash.rpy:263:    $ renpy.music.play(config.main_menu_music)
-probe5/splash.rpy:288:        stop music
-probe5/splash.rpy:311:        renpy.context()._main_menu = False
-probe5/splash.rpy:312:        main_menu = False
+
+=== labels de cada arquivo ===
+probe5/00layout.rpy:75:label _quit_prompt:
+probe5/00layout.rpy:84:label _main_menu_prompt:
+probe5/Chapter_4_choices.rpy:8:label order_for_yuri:
+probe5/Chapter_4_choices.rpy:44:label let_yuri_order:
+probe5/ch_Act4.rpy:4:label chapter17:
+probe5/chapter0.rpy:1:label chapter0:
+probe5/chapter_1.rpy:4:label chapter1:
+probe5/chapter_10.rpy:4:label chapter10:
+probe5/chapter_11_12.rpy:3:label chapter11:
+probe5/chapter_11_12.rpy:756:label name_tree:
+probe5/chapter_11_12.rpy:762:label finish_tree_name:
+probe5/chapter_11_12.rpy:773:label after_name_tree:
+probe5/chapter_13.rpy:3:label chapter13:
+probe5/chapter_13.rpy:80:label ch13_option:
+probe5/chapter_13.rpy:99:label op1:
+probe5/chapter_13.rpy:134:label op2:
+probe5/chapter_13.rpy:174:label op3:
+probe5/chapter_13.rpy:191:label ch13script:
+probe5/chapter_14_15.rpy:3:label chapter14:
+probe5/chapter_16.rpy:4:label chapter16:
+probe5/chapter_2.rpy:3:label chapter2:
+probe5/chapter_3.rpy:3:label chapter3:
+probe5/chapter_4.rpy:3:label chapter4:
+probe5/chapter_5.rpy:5:label chapter5:
+probe5/chapter_6.rpy:4:label chapter6:
+probe5/chapter_7_8.rpy:3:label chapter7:
+probe5/chapter_9.rpy:3:label chapter9:
+probe5/console.rpy:21:label updateconsole(text="", history=""):
+probe5/console.rpy:33:label updateconsole_clearall(text="", history=""):
+probe5/console.rpy:38:label updateconsole_old(text="", history=""):
+probe5/console.rpy:69:label updateconsolehistory(text=""):
+probe5/console.rpy:79:label hideconsole:
+probe5/credits.rpy:378:label credits:
+probe5/credits.rpy:467:label credits2:
+probe5/import_ddlc.rpy:22:label import_ddlc_persistent:
+probe5/poems.rpy:1080:label showpoem(poem=None, music=True, track=None, revert_music=True, img=None, where=i11, paper=None):
+probe5/poems_special.rpy:20:label poem_special_1:
+probe5/poems_special.rpy:27:label poem_special_2:
+probe5/poems_special.rpy:35:label poem_special_3:
+probe5/poems_special.rpy:42:label poem_special_4:
+probe5/poems_special.rpy:49:label poem_special_5:
+probe5/poems_special.rpy:56:label poem_special_6:
+probe5/poems_special.rpy:63:label poem_special_7:
+probe5/poems_special.rpy:72:label poem_special_8:
+probe5/poems_special.rpy:79:label poem_special_9:
+probe5/poems_special.rpy:86:label poem_special_10:
+probe5/poems_special.rpy:93:label poem_special_11:
+probe5/script-ch0.rpy:1:label ch0_main:
+probe5/script-ch0.rpy:592:label ch0_kill:
+probe5/script-ch1.rpy:3:label ch1_main:
+probe5/script-ch1.rpy:162:label ch1_end:
+probe5/script-ch1.rpy:419:label ch1_end_natsuki:
+probe5/script-ch1.rpy:562:label ch1_end_yuri:
+probe5/script-ch1.rpy:681:label ch1_end_sayori:
+probe5/script-ch10.rpy:1:label ch10_main:
+probe5/script-ch2.rpy:3:label ch2_main:
+probe5/script-ch2.rpy:345:label ch2_end:
+probe5/script-ch2.rpy:871:label ch2_end_sayori:
+probe5/script-ch2.rpy:899:label ch2_end_natsuki:
+probe5/script-ch2.rpy:907:label ch2_end_yuri:
+probe5/script-ch2.rpy:915:label ch2_end_shared:
+probe5/script-ch20.rpy:1:label ch20_from_ch10:
+probe5/script-ch20.rpy:7:label ch20_main:
+probe5/script-ch20.rpy:13:label ch20_main2:
+probe5/script-ch21.rpy:1:label ch21_main:
+probe5/script-ch21.rpy:94:label ch21_end:
+probe5/script-ch22.rpy:9:label ch22_main:
+probe5/script-ch22.rpy:286:label ch22_main2:
+probe5/script-ch22.rpy:300:label ch22_end:
+probe5/script-ch23.rpy:26:label ch23_main:
+probe5/script-ch23.rpy:252:label ch23_end:
+probe5/script-ch23.rpy:554:label yuri_kill:
+probe5/script-ch23.rpy:564:label yuri_kill_1:
+probe5/script-ch23.rpy:627:label yuri_kill_2:
+probe5/script-ch23.rpy:657:label yuri_kill_3:
+probe5/script-ch3.rpy:1:label ch3_main:
+probe5/script-ch3.rpy:208:label ch3_start_natsuki:
+probe5/script-ch3.rpy:278:label ch3_start_yuri:
+probe5/script-ch3.rpy:376:label ch3_start_none:
+probe5/script-ch3.rpy:397:label ch3_end:
+
+=== todo play music (poucos) ===
+probe5/ch_Act4.rpy:89:    play music t101
+probe5/ch_Act4.rpy:143:    play music t108
+probe5/ch_Act4.rpy:193:    play music t104
+probe5/ch_Act4.rpy:254:    play music t104
+probe5/ch_Act4.rpy:334:    play music t3g
+probe5/ch_Act4.rpy:412:    play music t112
+probe5/ch_Act4.rpy:541:    play music t105
+probe5/ch_Act4.rpy:622:    play music t105
+probe5/ch_Act4.rpy:687:    play music t109
+probe5/ch_Act4.rpy:868:    play music t107
+probe5/ch_Act4.rpy:982:    play music t112
+probe5/ch_Act4.rpy:1115:    play music t106
+probe5/ch_Act4.rpy:1141:    play music t112
+probe5/ch_Act4.rpy:1185:    play music t109
+probe5/ch_Act4.rpy:1238:    play music t115
+probe5/ch_Act4.rpy:1321:    play music t115 
+probe5/chapter0.rpy:10:    play music t2
+probe5/chapter0.rpy:62:    play music t106
+probe5/chapter0.rpy:80:    play music t3
+probe5/chapter0.rpy:264:    play music t3
+probe5/chapter0.rpy:595:    play music t112
+probe5/chapter0.rpy:623:    play music t8
+probe5/chapter_1.rpy:8:    play music t3
+probe5/chapter_1.rpy:155:    play music t6 fadeout 1.0
+probe5/chapter_1.rpy:455:    play music t5
+probe5/chapter_1.rpy:589:    play music t3
+probe5/chapter_1.rpy:691:    play music t7
+probe5/chapter_1.rpy:844:    play music t3
+probe5/chapter_10.rpy:9:    play music t112
+probe5/chapter_10.rpy:130:    play music t6
+probe5/chapter_10.rpy:184:    play music t113
+probe5/chapter_10.rpy:222:    play music t107
+probe5/chapter_10.rpy:328:    play music t105
+probe5/chapter_11_12.rpy:6:    play music t106
+probe5/chapter_11_12.rpy:19:    play music t111
+probe5/chapter_11_12.rpy:60:    play music t111
+probe5/chapter_11_12.rpy:197:    play music t112
+probe5/chapter_11_12.rpy:290:    play music t6
+probe5/chapter_11_12.rpy:319:    play music t100
+probe5/chapter_11_12.rpy:469:    play music t117
+probe5/chapter_11_12.rpy:672:    play music t109
+probe5/chapter_11_12.rpy:790:    play music t103
+probe5/chapter_11_12.rpy:831:    play music t103
+probe5/chapter_13.rpy:10:    play music t3
+probe5/chapter_13.rpy:64:    play music t6
+probe5/chapter_13.rpy:245:    play music t3
+probe5/chapter_13.rpy:287:    play music t113
+probe5/chapter_14_15.rpy:13:    play music t112
+probe5/chapter_14_15.rpy:64:    play music t6
+probe5/chapter_14_15.rpy:485:    play music t6
+probe5/chapter_14_15.rpy:585:    play music t107
+probe5/chapter_14_15.rpy:642:    play music t112
+probe5/chapter_14_15.rpy:698:    play music t108
+probe5/chapter_14_15.rpy:825:    play music t105
+probe5/chapter_14_15.rpy:872:    play music t104
+probe5/chapter_14_15.rpy:963:    play music t101
+probe5/chapter_16.rpy:10:    play music t111
+probe5/chapter_16.rpy:65:    play music t10
+probe5/chapter_16.rpy:138:    play music t107
+probe5/chapter_16.rpy:282:    play music t113
