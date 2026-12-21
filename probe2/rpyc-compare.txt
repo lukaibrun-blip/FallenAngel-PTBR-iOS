@@ -2,15 +2,39 @@
 arquivo: work/cmp/mod-gui.rpyc | 21326 bytes
   cabecalho: RPC2
   slot 1: 10632 bytes comprimidos, 34800 descomprimidos
-    inicio: b'\x80\x02}q\x01(U\x07versionq\x02J\xf8VL\x00U\x03keyq\x03U\x08unlockedq\x04u]q\x05(crenpy.ast\nInit\nq\x06)\x81q\x07N}q\x08(U\x04nameq\tXU\x00\x00\x00C:\\Users\\pedro\\Downloads\\Arquivo\\R'
+    pickle: b'\x80\x02}q\x01(U\x07versionq\x02J\xf8VL\x00U\x03'
+    dados: {'key': 'unlocked'}
+    compilado em: C:\Users\pedro\Downloads\Arquivo\Ren'Py\renpy-6.99.12.4-sdk\Fallen Ang
   slot 2: 10632 bytes comprimidos, 34800 descomprimidos
-    inicio: b'\x80\x02}q\x01(U\x07versionq\x02J\xf8VL\x00U\x03keyq\x03U\x08unlockedq\x04u]q\x05(crenpy.ast\nInit\nq\x06)\x81q\x07N}q\x08(U\x04nameq\tXU\x00\x00\x00C:\\Users\\pedro\\Downloads\\Arquivo\\R'
-nao consegui ler work/cmp/base-gui.rpyc: [Errno 2] No such file or directory: 'work/cmp/base-gui.rpyc'
+    pickle: b'\x80\x02}q\x01(U\x07versionq\x02J\xf8VL\x00U\x03'
+    dados: {'key': 'unlocked'}
+    compilado em: C:\Users\pedro\Downloads\Arquivo\Ren'Py\renpy-6.99.12.4-sdk\Fallen Ang
+======================================================================
+arquivo: work/cmp/base-gui.rpyc | 22192 bytes
+  cabecalho: RPC2
+  slot 1: 11065 bytes comprimidos, 35970 descomprimidos
+    pickle: b'\x80\x02}q\x01(X\x07\x00\x00\x00versionq\x02J\xf8VL'
+    dados: {'key': 'unlocked'}
+  slot 2: 11065 bytes comprimidos, 35970 descomprimidos
+    pickle: b'\x80\x02}q\x01(X\x07\x00\x00\x00versionq\x02J\xf8VL'
+    dados: {'key': 'unlocked'}
 ======================================================================
 arquivo: work/cmp/mod-script.rpyc | 6906 bytes
   cabecalho: RPC2
   slot 1: 3422 bytes comprimidos, 8935 descomprimidos
-    inicio: b'\x80\x02}q\x01(U\x07versionq\x02J\xf8VL\x00U\x03keyq\x03U\x08unlockedq\x04u]q\x05(crenpy.ast\nLabel\nq\x06)\x81q\x07N}q\x08(U\x04hideq\t\x89U\x04nameq\nX\x05\x00\x00\x00startq\x0bU\nparametersq\x0cNU\x08'
+    pickle: b'\x80\x02}q\x01(U\x07versionq\x02J\xf8VL\x00U\x03'
+    dados: {'key': 'unlocked'}
+    compilado em: C:\Users\pedro\Downloads\Arquivo\Ren'Py\renpy-6.99.12.4-sdk\Fallen Ang
   slot 2: 3422 bytes comprimidos, 8935 descomprimidos
-    inicio: b'\x80\x02}q\x01(U\x07versionq\x02J\xf8VL\x00U\x03keyq\x03U\x08unlockedq\x04u]q\x05(crenpy.ast\nLabel\nq\x06)\x81q\x07N}q\x08(U\x04hideq\t\x89U\x04nameq\nX\x05\x00\x00\x00startq\x0bU\nparametersq\x0cNU\x08'
-nao consegui ler work/cmp/base-script.rpyc: [Errno 2] No such file or directory: 'work/cmp/base-script.rpyc'
+    pickle: b'\x80\x02}q\x01(U\x07versionq\x02J\xf8VL\x00U\x03'
+    dados: {'key': 'unlocked'}
+    compilado em: C:\Users\pedro\Downloads\Arquivo\Ren'Py\renpy-6.99.12.4-sdk\Fallen Ang
+======================================================================
+arquivo: work/cmp/base-script.rpyc | 9369 bytes
+  cabecalho: RPC2
+  slot 1: 4581 bytes comprimidos, 11647 descomprimidos
+    pickle: b'\x80\x02}q\x01(X\x07\x00\x00\x00versionq\x02J\xf8VL'
+    dados: {'key': 'unlocked'}
+  slot 2: 4726 bytes comprimidos, 11957 descomprimidos
+    pickle: b'\x80\x02}q\x01(X\x07\x00\x00\x00versionq\x02J\xf8VL'
+    dados: {'key': 'unlocked'}
