@@ -39,3 +39,14 @@ init 901:
         xfill False
         xsize 1280
         xalign 0.5
+
+# 4. O screens.rpy do jogo (feito num Ren'Py mais novo) chama
+#    HideInterface('window'), mas no 7.4.11 o HideInterface nao aceita
+#    argumento: o prepare das screens quebra com
+#    "TypeError: object() takes no parameters." e o jogo nao abre.
+#    Aqui o HideInterface passa a aceitar (e ignorar) o argumento.
+init -1490 python:
+    _hide_interface_original = HideInterface
+
+    def HideInterface(layer=None):
+        return _hide_interface_original()
