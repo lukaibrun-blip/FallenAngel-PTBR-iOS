@@ -90,6 +90,9 @@ jobs:
           python3 tools/rpa_pack.py "$game/fonts.rpa" "$game/gui/font"
           test -f "$game/scripts.rpa"
 
+          # Ja estao dentro dos .rpa; manter as pastas dobraria o tamanho.
+          rm -rf "$game/images" "$game/bgm" "$game/sfx" "$game/gui"
+
           echo "depois: $(find "$game" -maxdepth 1 -type f | wc -l) arquivos na raiz"
           ls -l "$game" | head -40
 
@@ -137,6 +140,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     continue-on-error: true
+    timeout-minutes: 20
     steps:
       - name: Check out
         uses: actions/checkout@v4
@@ -169,6 +173,7 @@ jobs:
           python3 tools/rpa_pack.py work/proj/game/images.rpa work/proj/game/images work/proj/game/gui
           python3 tools/rpa_pack.py work/proj/game/audio.rpa work/proj/game/bgm work/proj/game/sfx
           python3 tools/rpa_pack.py work/proj/game/fonts.rpa work/proj/game/gui/font
+          rm -rf work/proj/game/images work/proj/game/bgm work/proj/game/sfx work/proj/game/gui
           ls -l work/proj/game | head -25
 
       - name: Run Ren'Py 7.4.11 lint
