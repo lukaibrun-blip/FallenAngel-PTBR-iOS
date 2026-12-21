@@ -1,43 +1,48 @@
 #!/usr/bin/env python3
-"""Empacota uma pasta num arquivo .rpa do Ren'Py (formato RPA-3.0).
+"""Empacota pastas num arquivo .rpa do Ren'Py (formato RPA-3.0).
 
-O DDLC espera achar os assets dentro de arquivos .rpa (images.rpa,
-audio.rpa...) e reclama se eles nao estiverem la. Este script monta
-esses arquivos a partir das pastas soltas.
+O DDLC classifica os arquivos por extensao nos .rpa (options.rpy,
+build.classify), e os nomes dentro do arquivo sao os caminhos relativos
+a `game/`, sem prefixo de pasta.
 
-Uso: rpa_pack.py <pasta de origem> <arquivo.rpa> [prefixo]
+Uso: rpa_pack.py <arquivo.rpa> <pasta> [<pasta> ...]
+     rpa_pack.py <arquivo.rpa> --extensoes png jpg -- <pasta> [<pasta> ...]
 
-O prefixo (opcional) e posto na frente de cada nome dentro do arquivo;
-com `--plano` os nomes ficam como estao na pasta.
+Sem `--extensoes`, entram todos os arquivos das pastas.
 """
 
 import os
 import pickle
-import struct
 import sys
 import zlib
 
 CHAVE = 0x42424242
 
 
-def montar(origem, destino, prefixo=""):
+def listar(pastas, extensoes=None):
+    """Devolve (nome dentro do rpa, caminho no disco), ordenado por nome."""
+    itens = {}
+    for pasta in pastas:
+        for raiz, _, arquivos in os.walk(pasta):
+            for arquivo in sorted(arquivos):
+                if extensoes and os.path.splitext(arquivo)[1].lower() not in extensoes:
+                    continue
+                caminho = os.path.join(raiz, arquivo)
+                relativo = os.path.relpath(caminho, pasta).replace(os.sep, "/")
+                itens.setdefault(relativo, caminho)
+    return sorted(itens.items())
+
+
+def montar(destino, pastas, extensoes=None):
     entradas = []
     with open(destino, "wb") as saida:
-        # O cabecalho guarda o deslocamento (em hexadecimal) do indice,
-        # que so e escrito no fim; o preenchimento e refeito depois.
-        cabecalho = b"RPA-3.0 %016x %08x\n" % (0, CHAVE)
-        saida.write(cabecalho)
-
-        for raiz, _, arquivos in os.walk(origem):
-            for arquivo in sorted(arquivos):
-                caminho = os.path.join(raiz, arquivo)
-                relativo = os.path.relpath(caminho, origem).replace(os.sep, "/")
-                nome = prefixo + relativo
-                with open(caminho, "rb") as f:
-                    dados = f.read()
-                inicio = saida.tell()
-                saida.write(dados)
-                entradas.append((nome, inicio, len(dados)))
+        saida.write(b"RPA-3.0 %016x %08x\n" % (0, CHAVE))
+        for nome, caminho in listar(pastas, extensoes):
+            with open(caminho, "rb") as f:
+                dados = f.read()
+            inicio = saida.tell()
+            saida.write(dados)
+            entradas.append((nome, inicio, len(dados)))
 
         indice = {
             nome: [(inicio ^ CHAVE, tamanho, b"")]
@@ -45,13 +50,11 @@ def montar(origem, destino, prefixo=""):
         }
         deslocamento = saida.tell()
         saida.write(zlib.compress(pickle.dumps(indice, protocol=2), 3))
-
         saida.seek(0)
         saida.write(b"RPA-3.0 %016x %08x\n" % (deslocamento, CHAVE))
 
-    print("%s: %d arquivos, %.1f MB -> %s" % (
-        origem, len(entradas),
-        os.path.getsize(destino) / (1024.0 * 1024.0), destino,
+    print("%s: %d arquivos, %.1f MB" % (
+        destino, len(entradas), os.path.getsize(destino) / (1024.0 * 1024.0),
     ))
 
 
@@ -59,10 +62,18 @@ if __name__ == "__main__":
     if len(sys.argv) < 3:
         print(__doc__)
         sys.exit(2)
-    prefixo = ""
+
     argumentos = sys.argv[1:]
-    if "--plano" in argumentos:
-        argumentos.remove("--plano")
-    if len(argumentos) > 2:
-        prefixo = argumentos[2].strip("/") + "/"
-    montar(argumentos[0], argumentos[1], prefixo)
+    destino = argumentos.pop(0)
+    extensoes = None
+    if "--extensoes" in argumentos:
+        corte = argumentos.index("--extensoes")
+        argumentos.pop(corte)
+        resto = argumentos[corte:]
+        separador = resto.index("--") if "--" in resto else len(resto)
+        extensoes = {"." + extensao.lower().lstrip(".") for extensao in resto[:separador]}
+        argumentos = argumentos[:corte] + resto[separador + 1:]
+    if "--" in argumentos:
+        argumentos.remove("--")
+
+    montar(destino, argumentos, extensoes)
