@@ -1,0 +1,228 @@
+name: Build Doki Doki Salvation iOS IPA
+
+# Monta o Doki Doki Salvation (o mod original 1.1, formato .rpa, para o DDLC
+# 1.1.0) sobre a mesma base iOS do DDLC do Paisseon, como o build do Fallen
+# Angel faz, e publica o .ipa sem assinatura na pagina de Releases.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/salvation.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip zip >/dev/null 2>&1 || true
+          python3 -m pip install --quiet gdown
+
+      - name: Download and extract the Salvation mod
+        run: |
+          mkdir -p dl probe6 work
+          curl -fL --retry 3 -o dl/salvation.zip \
+            "https://archive.org/download/doki-doki-salvation-1.1/Doki%20Doki%20Salvation%201.1.zip"
+          unzip -q dl/salvation.zip -d work/salv
+          modgame=$(find work/salv -type d -name game | head -1)
+          echo "MODGAME=$modgame" >> "$GITHUB_ENV"
+          echo "MODROOT=$(dirname "$modgame")" >> "$GITHUB_ENV"
+          echo "game do mod: $modgame"
+          ls -l "$modgame"
+
+      - name: Download and extract the iOS base
+        run: |
+          curl -fL --retry 3 -o dl/ddlc.ipa \
+            https://github.com/Paisseon/DDLC/releases/download/v1.0-ddlc-ok15/DDLC.ipa
+          mkdir -p work/ipa
+          unzip -q dl/ddlc.ipa -d work/ipa
+          app=$(find work/ipa -maxdepth 2 -name "*.app" | head -1)
+          echo "APP=$app" >> "$GITHUB_ENV"
+          echo "app: $app"
+
+      - name: Report versions
+        run: |
+          mkdir -p probe6
+          {
+            echo "=== script_version da base ==="
+            cat "$APP/base/game/script_version.txt" 2>/dev/null || true
+            echo
+            echo "=== .rpa do mod ==="
+            ls -l "$MODGAME"
+            echo
+            for rpa in "$MODGAME"/*.rpa; do
+              echo "--- $(basename "$rpa")"
+              python3 tools/inspect_rpa.py --nomes "$rpa" | head -15
+              echo "    (total: $(python3 tools/inspect_rpa.py --nomes "$rpa" | wc -l) arquivos)"
+            done
+          } > probe6/salvation.txt 2>&1
+          cat probe6/salvation.txt
+
+      - name: Merge Salvation into the iOS base
+        run: |
+          game="$APP/base/game"
+          modgame="$MODGAME"
+
+          echo "antes: $(find "$game" -maxdepth 1 -type f | wc -l) arquivos na raiz"
+
+          # O mod traz audio, fonts, images, scripts e video em .rpa. Os
+          # arquivos soltos da base com o mesmo nome sairiam duplicados (e o
+          # solto vence o .rpa), entao eles saem primeiro.
+          for rpa in "$modgame"/*.rpa; do
+            python3 tools/inspect_rpa.py --nomes "$rpa" > work/nomes.txt
+            while IFS= read -r nome; do
+              [ -n "$nome" ] && rm -f "$game/$nome"
+            done < work/nomes.txt
+          done
+
+          # Os scripts da base que o mod nao traz tambem ficam fora: o
+          # scripts.rpa do mod ja e o conjunto completo para o DDLC 1.1.0.
+          for nome in "$game"/*.rpyc; do
+            [ -e "$nome" ] || continue
+            python3 tools/inspect_rpa.py --nomes "$modgame/scripts.rpa" | grep -qx "$(basename "$nome")" && rm -f "$nome"
+          done
+
+          cp -a "$modgame/." "$game/"
+
+          # Os .chr ficam uma pasta acima de game/, como na base.
+          if [ -d "$MODROOT/characters" ]; then
+            mkdir -p "$APP/base/characters"
+            cp -a "$MODROOT/characters/." "$APP/base/characters/"
+          fi
+
+          # Limpa pastas que ficaram vazias depois de tirar os arquivos soltos.
+          find "$game" -mindepth 1 -type d -empty -delete
+
+          echo "depois: $(find "$game" -maxdepth 1 -type f | wc -l) arquivos na raiz"
+          ls -l "$game" | head -40
+          ls -l "$APP/base/characters" || true
+
+      - name: Name the app
+        run: |
+          python3 - "$APP" <<'PY'
+          import plistlib, sys
+          caminho = sys.argv[1] + "/Info.plist"
+          with open(caminho, "rb") as f:
+              info = plistlib.load(f)
+          info["CFBundleIdentifier"] = "com.ptbr.salvation"
+          with open(caminho, "wb") as f:
+              plistlib.dump(info, f)
+          print("id:", info["CFBundleIdentifier"], "| nome:", info.get("CFBundleDisplayName"))
+          PY
+          rm -rf "$APP/_CodeSignature"
+
+      - name: Pack the unsigned IPA
+        run: |
+          cd work/ipa
+          zip -qry ../DokiDokiSalvation-ptbr-unsigned.ipa Payload
+          cd ../..
+          ls -l work/DokiDokiSalvation-ptbr-unsigned.ipa
+          unzip -l work/DokiDokiSalvation-ptbr-unsigned.ipa | head -20
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: DokiDokiSalvation-unsigned-ipa
+          path: work/DokiDokiSalvation-ptbr-unsigned.ipa
+          if-no-files-found: error
+
+      - name: Publish the IPA on the releases page
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: salvation-${{ github.run_number }}
+          name: Doki Doki Salvation iOS — build ${{ github.run_number }}
+          body: |
+            Doki Doki Salvation (mod original 1.1) para iOS.
+
+            **O .ipa é sem assinatura.** Instale com TrollStore, SideStore,
+            AltStore, KravaSign ou com a sua conta de desenvolvedor.
+
+            - Mod original: Doki Doki Salvation, de 12gizguy6.
+            - Porte de DDLC para iOS: Paisseon/DDLC (GPL-3.0).
+
+            DDLC e seus assets são de Team Salvato. Use a cópia que você já possui.
+          files: work/DokiDokiSalvation-ptbr-unsigned.ipa
+          fail_on_unmatched_files: true
+
+      - name: Commit the report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe6 || true
+          git commit -m "build: relatorio do Salvation montado" || true
+          git push origin "HEAD:${GITHUB_REF_NAME:-main}" || true
+
+  lint:
+    runs-on: ubuntu-latest
+    needs: build
+    continue-on-error: true
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip >/dev/null 2>&1 || true
+
+      - name: Download and extract the Salvation mod
+        run: |
+          mkdir -p dl work/proj probe6
+          curl -fL --retry 3 -o dl/salvation.zip \
+            "https://archive.org/download/doki-doki-salvation-1.1/Doki%20Doki%20Salvation%201.1.zip"
+          unzip -q dl/salvation.zip -d work/salv
+          modgame=$(find work/salv -type d -name game | head -1)
+          echo "MODGAME=$modgame" >> "$GITHUB_ENV"
+          echo "game do mod: $modgame"
+
+      - name: Download the iOS base
+        run: |
+          curl -fL --retry 3 -o dl/ddlc.ipa \
+            https://github.com/Paisseon/DDLC/releases/download/v1.0-ddlc-ok15/DDLC.ipa
+          mkdir -p work/ipa
+          unzip -q dl/ddlc.ipa -d work/ipa
+          app=$(find work/ipa -maxdepth 2 -name "*.app" | head -1)
+          echo "APP=$app" >> "$GITHUB_ENV"
+          echo "app: $app"
+
+      - name: Prepare the game folder
+        run: |
+          cp -a "$APP/base/game" work/proj/game
+          for rpa in "$MODGAME"/*.rpa; do
+            python3 tools/inspect_rpa.py --nomes "$rpa" > work/nomes.txt
+            while IFS= read -r nome; do
+              [ -n "$nome" ] && rm -f "work/proj/game/$nome"
+            done < work/nomes.txt
+          done
+          cp -a "$MODGAME/." work/proj/game/
+          find work/proj/game -mindepth 1 -type d -empty -delete
+          ls -l work/proj/game | head -25
+
+      - name: Run Ren'Py 7.4.11 lint
+        run: |
+          curl -fL --retry 3 -o dl/renpy.tar.bz2 https://www.renpy.org/dl/7.4.11/renpy-7.4.11-sdk.tar.bz2
+          tar xjf dl/renpy.tar.bz2
+          sdk=$(find . -maxdepth 1 -type d -name "renpy-7.4.11*" | head -1)
+          echo "sdk: $sdk"
+          ( cd "$sdk" && SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy ./renpy.sh "$GITHUB_WORKSPACE/work/proj" lint ) \
+            > probe6/lint-salvation.txt 2>&1 || true
+          tail -60 probe6/lint-salvation.txt || true
+
+      - name: Commit the lint report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe6 || true
+          git commit -m "lint: conferir o Salvation montado com o Ren'Py 7.4.11" || true
+          git push origin "HEAD:${GITHUB_REF_NAME:-main}" || true
