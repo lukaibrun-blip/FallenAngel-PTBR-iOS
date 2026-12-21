@@ -20,16 +20,24 @@ CHAVE = 0x42424242
 
 
 def listar(pastas, extensoes=None):
-    """Devolve (nome dentro do rpa, caminho no disco), ordenado por nome."""
+    """Devolve (nome dentro do rpa, caminho no disco), ordenado por nome.
+
+    Cada pasta vem como `caminho` ou `caminho|prefixo`: com prefixo, os
+    nomes dentro do .rpa comecam por ele (o DDLC referencia `gui/font/
+    Aller_Rg.ttf` e `bg/house.png`, que sao roots diferentes).
+    """
     itens = {}
-    for pasta in pastas:
+    for item in pastas:
+        pasta, _, prefixo = item.partition("|")
+        prefixo = prefixo.strip("/")
         for raiz, _, arquivos in os.walk(pasta):
             for arquivo in sorted(arquivos):
                 if extensoes and os.path.splitext(arquivo)[1].lower() not in extensoes:
                     continue
                 caminho = os.path.join(raiz, arquivo)
                 relativo = os.path.relpath(caminho, pasta).replace(os.sep, "/")
-                itens.setdefault(relativo, caminho)
+                nome = "%s/%s" % (prefixo, relativo) if prefixo else relativo
+                itens.setdefault(nome, caminho)
     return sorted(itens.items())
 
 

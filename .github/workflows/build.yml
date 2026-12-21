@@ -84,10 +84,12 @@ jobs:
 
           # O mod exige que audio, images, scripts e fonts estejam em .rpa
           # (splash.rpy confere config.archives). O DDLC separa por extensao
-          # (options.rpy: build.classify), com os nomes relativos a game/.
-          python3 tools/rpa_pack.py "$game/images.rpa" "$game/images" "$game/gui"
+          # (options.rpy: build.classify), e os nomes sao os que os scripts
+          # usam: "bg/house.png" para imagens, "gui/..." para a interface,
+          # "bgm/1.ogg" e "sfx/..." para som.
+          python3 tools/rpa_pack.py "$game/images.rpa" "$game/images" "$game/gui|gui"
           python3 tools/rpa_pack.py "$game/audio.rpa" "$game/bgm" "$game/sfx"
-          python3 tools/rpa_pack.py "$game/fonts.rpa" "$game/gui/font"
+          python3 tools/rpa_pack.py "$game/fonts.rpa" "$game/gui/font|gui/font"
           test -f "$game/scripts.rpa"
 
           # Ja estao dentro dos .rpa; manter as pastas dobraria o tamanho.
@@ -170,9 +172,9 @@ jobs:
           while IFS= read -r nome; do rm -f "work/proj/game/$nome"; done < work/assets.txt
           while IFS= read -r nome; do rm -f "work/proj/game/$nome"; done < work/scripts.txt
           cp -a "$modgame/." work/proj/game/
-          python3 tools/rpa_pack.py work/proj/game/images.rpa work/proj/game/images work/proj/game/gui
+          python3 tools/rpa_pack.py work/proj/game/images.rpa work/proj/game/images "work/proj/game/gui|gui"
           python3 tools/rpa_pack.py work/proj/game/audio.rpa work/proj/game/bgm work/proj/game/sfx
-          python3 tools/rpa_pack.py work/proj/game/fonts.rpa work/proj/game/gui/font
+          python3 tools/rpa_pack.py work/proj/game/fonts.rpa "work/proj/game/gui/font|gui/font"
           rm -rf work/proj/game/images work/proj/game/bgm work/proj/game/sfx work/proj/game/gui
           ls -l work/proj/game | head -25
 
