@@ -120,13 +120,27 @@ def ler_arquivo(f, entrada, chave, limite):
 def texto_legivel(nome, dados):
     """Devolve o texto de um arquivo do .rpa, quando der."""
     if nome.endswith(".rpyc"):
-        try:
-            return zlib.decompress(dados)
-        except zlib.error:
-            return dados
+        for tentativa in (
+            lambda d: zlib.decompress(d),
+            lambda d: zlib.decompress(d, -15),
+            lambda d: zlib.decompressobj().decompress(d),
+        ):
+            try:
+                return tentativa(dados)
+            except zlib.error:
+                continue
+        return dados
     if nome.endswith((".rpy", ".txt", ".json")):
         return dados
     return None
+
+
+def amostra(dados, limite=2500):
+    """Trechos de texto legivel dentro de dados binarios, para bater o olho."""
+    import re
+    pedacos = re.findall(rb"[\x20-\x7e\xc0-\xff]{10,}", dados or b"")
+    texto = " | ".join(pedaco.decode("utf-8", "replace") for pedaco in pedacos)
+    return texto[:limite]
 
 
 def nomes_do_rpa(caminho):
@@ -179,11 +193,14 @@ def main(arquivos):
 
         contagem = collections.Counter()
         trechos = []
+        preferidos = ("chapter_1.rpyc", "chapter0.rpyc", "script.rpyc")
+        amostras = []
         with open(caminho, "rb") as f:
             for nome, entrada in sorted(indice.items()):
                 if not nome.endswith((".rpyc", ".rpy")):
                     continue
-                dados = texto_legivel(nome, ler_arquivo(f, entrada, chave, limite))
+                bruto = ler_arquivo(f, entrada, chave, limite)
+                dados = texto_legivel(nome, bruto)
                 if not dados:
                     continue
                 for rotulo, palavra in PALAVRAS.items():
@@ -191,10 +208,15 @@ def main(arquivos):
                 if b"Fallen Angel" in dados and len(trechos) < 5:
                     trecho = dados.split(b"Fallen Angel")[0][-90:]
                     trechos.append((nome, trecho.decode("utf-8", "replace")))
+                if nome in preferidos and len(amostras) < 2:
+                    amostras.append((nome, len(bruto), len(dados), amostra(dados)))
 
         print("  ocorrencias de palavras nos scripts:")
         for rotulo in PALAVRAS:
             print("    %-22s %d" % (rotulo, contagem[rotulo]))
+        for nome, bruto, legivel, texto in amostras:
+            print("  amostra de %s (%d bytes crus, %d legiveis):" % (nome, bruto, legivel))
+            print("    " + texto)
         if trechos:
             print("  trechos antes de 'Fallen Angel':")
             for nome, trecho in trechos:
