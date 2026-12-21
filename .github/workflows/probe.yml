@@ -1,0 +1,129 @@
+name: Probe Fallen Angel PT-BR layout
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/probe.yml"
+      - "README.md"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unar p7zip-full >/dev/null 2>&1 || true
+          sudo apt-get install -y -qq p7zip-rar >/dev/null 2>&1 || true
+          python3 -m pip install --quiet gdown
+          command -v unar || true
+          command -v 7z || true
+
+      - name: Download mod (Google Drive)
+        run: |
+          mkdir -p dl
+          ok=0
+          gdown "https://drive.google.com/uc?id=10Sw4CDYmHoWNRmnfCxYZPQJNH6YBvAnt" -O dl/mod.rar && ok=1 || true
+          if [ "$ok" != 1 ]; then
+            gdown "10Sw4CDYmHoWNRmnfCxYZPQJNH6YBvAnt" -O dl/mod.rar || true
+          fi
+          ls -lh dl/mod.rar || true
+
+      - name: List and extract mod
+        run: |
+          mkdir -p probe work/mod
+          if command -v lsar >/dev/null; then
+            lsar dl/mod.rar > probe/mod-rar-listing.txt 2>&1 || true
+          else
+            7z l dl/mod.rar > probe/mod-rar-listing.txt 2>&1 || true
+          fi
+          if command -v unar >/dev/null; then
+            unar -q -o work/mod dl/mod.rar >/dev/null 2>&1 || true
+          else
+            7z x -y -o work/mod dl/mod.rar >/dev/null 2>&1 || true
+          fi
+          find work/mod -maxdepth 4 -type d | sort | head -150 > probe/mod-dirs.txt || true
+          find work/mod -type f | sed 's#^work/mod/##' | sort | head -3000 > probe/mod-files.txt || true
+          wc -l probe/mod-files.txt || true
+          head -120 probe/mod-rar-listing.txt || true
+          find work/mod -maxdepth 3 -type f \( -iname "README*" -o -iname "*.html" \) -print | head -20 > probe/mod-docs.txt || true
+
+      - name: Download base DDLC iOS repo
+        run: |
+          curl -fL --retry 3 -o dl/ddlc-base.zip https://github.com/Paisseon/DDLC/archive/refs/heads/emt.zip || true
+          mkdir -p work/base
+          unzip -q dl/ddlc-base.zip -d work/base || true
+          ls work/base || true
+
+      - name: Compare mod and base
+        run: |
+          base=$(find work/base -maxdepth 4 -type d -name game | head -1)
+          modgame=$(find work/mod -maxdepth 4 -type d -name game | head -1)
+          {
+            echo "base game: $base"
+            echo "mod game: $modgame"
+          } > probe/compare.txt
+          if [ -n "$base" ]; then
+            find "$base" -type f | sed "s#^$base/##" | sort > probe/base-game-files.txt || true
+          fi
+          if [ -n "$modgame" ]; then
+            find "$modgame" -type f | sed "s#^$modgame/##" | sort > probe/mod-game-files.txt || true
+          fi
+          if [ -f probe/base-game-files.txt ] && [ -f probe/mod-game-files.txt ]; then
+            {
+              echo "=== only in mod game ==="
+              comm -13 probe/base-game-files.txt probe/mod-game-files.txt | head -300
+              echo "=== only in base game ==="
+              comm -23 probe/base-game-files.txt probe/mod-game-files.txt | head -300
+            } >> probe/compare.txt
+          fi
+          git add probe || true
+
+      - name: Download DDLC iOS IPA and inspect
+        run: |
+          curl -fL --retry 3 -o dl/ddlc.ipa https://github.com/Paisseon/DDLC/releases/download/v1.0-ddlc-ok15/DDLC.ipa || true
+          ls -lh dl/ddlc.ipa || true
+          mkdir -p work/ipa
+          unzip -q dl/ddlc.ipa -d work/ipa || true
+          find work/ipa -maxdepth 6 -type d | sort | head -250 > probe/ipa-dirs.txt || true
+          find work/ipa -maxdepth 6 -type f | sed 's#^work/ipa/##' | sort | head -500 > probe/ipa-files.txt || true
+          plist=$(find work/ipa -name Info.plist -maxdepth 6 | head -1)
+          {
+            echo "plist: $plist"
+          } > probe/ipa-info.txt
+          if [ -n "$plist" ]; then
+            python3 - "$plist" >> probe/ipa-info.txt <<'PY' || true
+          import plistlib, sys
+          with open(sys.argv[1], 'rb') as f:
+              p = plistlib.load(f)
+          for k in sorted(p):
+              if isinstance(p[k], (str, int, float, bool)):
+                  print(k, '=', p[k])
+          PY
+          fi
+          for f in $(find work/ipa -path "*.app/*" -maxdepth 7 -type f -perm -111 2>/dev/null | head -3); do
+            echo "== strings $f" >> probe/ipa-info.txt
+            strings "$f" | grep -E "Ren'Py [0-9]|renpy-[0-9]|Python [0-9]" | head -20 >> probe/ipa-info.txt || true
+          done
+          for f in $(find work/ipa \( -name "__init__.pyc" -o -name "vc_version.pyc" \) -maxdepth 8 2>/dev/null | head -5); do
+            echo "== strings $f" >> probe/ipa-info.txt
+            strings "$f" | grep -E "7\.|8\.|version|VC" | head -20 >> probe/ipa-info.txt || true
+          done
+          ls -la work/ipa/Payload/*.app 2>/dev/null | head -80 >> probe/ipa-info.txt || true
+          git add probe || true
+
+      - name: Commit probe report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe || true
+          git commit -m "probe: mapear pacote PT-BR e base iOS" || true
+          git push origin "HEAD:${GITHUB_REF_NAME:-main}" || true
