@@ -1,0 +1,58 @@
+name: Salvation lint the published IPA
+
+# Descompacta o .ipa publicado (salvation-4) e roda o lint do Ren'Py 7.4.11 no
+# jogo que foi de fato empacotado, para conferir que ele carrega.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/salvation-check.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip >/dev/null 2>&1 || true
+
+      - name: Download the published IPA
+        run: |
+          mkdir -p dl work/ipa work/proj probe9
+          curl -fL --retry 3 --retry-delay 5 -o dl/salvation.ipa \
+            "https://github.com/lukaibrun-blip/FallenAngel-PTBR-iOS/releases/download/salvation-4/DokiDokiSalvation-ptbr-unsigned.ipa"
+          ls -l dl/salvation.ipa
+          unzip -q dl/salvation.ipa -d work/ipa
+          app=$(find work/ipa -maxdepth 2 -name "*.app" | head -1)
+          echo "app: $app"
+          cp -a "$app/base/game" work/proj/game
+          ls -l work/proj/game | head -30
+
+      - name: Run Ren'Py 7.4.11 lint
+        run: |
+          curl -fL --retry 3 -o dl/renpy.tar.bz2 https://www.renpy.org/dl/7.4.11/renpy-7.4.11-sdk.tar.bz2
+          tar xjf dl/renpy.tar.bz2
+          sdk=$(find . -maxdepth 1 -type d -name "renpy-7.4.11*" | head -1)
+          echo "sdk: $sdk"
+          ( cd "$sdk" && SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy ./renpy.sh "$GITHUB_WORKSPACE/work/proj" lint ) \
+            > probe9/lint-ipa.txt 2>&1 || true
+          head -40 probe9/lint-ipa.txt || true
+
+      - name: Commit the lint report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe9 || true
+          git commit -m "lint: conferir o IPA PT-BR do Salvation publicado" || true
+          git push origin "HEAD:${GITHUB_REF_NAME:-main}" || true
