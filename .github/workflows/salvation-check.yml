@@ -1,6 +1,6 @@
 name: Salvation lint the published IPA
 
-# Descompacta o .ipa publicado (salvation-5) e roda o lint do Ren'Py 7.4.11 no
+# Descompacta o .ipa publicado (salvation-6) e roda o lint do Ren'Py 7.4.11 no
 # jogo que foi de fato empacotado, para conferir que ele carrega.
 
 on:
@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir -p dl work/ipa work/proj probe9
           curl -fL --retry 3 --retry-delay 5 -o dl/salvation.ipa \
-            "https://github.com/lukaibrun-blip/FallenAngel-PTBR-iOS/releases/download/salvation-5/DokiDokiSalvation-ptbr-unsigned.ipa"
+            "https://github.com/lukaibrun-blip/FallenAngel-PTBR-iOS/releases/download/salvation-6/DokiDokiSalvation-ptbr-unsigned.ipa"
           ls -l dl/salvation.ipa
           unzip -q dl/salvation.ipa -d work/ipa
           app=$(find work/ipa -maxdepth 2 -name "*.app" | head -1)
