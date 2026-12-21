@@ -1,36 +1,257 @@
+﻿Ren'Py 7.4.11.2266 lint report, generated at: Mon Dec 21 22:58:17 2026
 
-Full traceback:
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/bootstrap.py", line 331, in bootstrap
-    renpy.main.main()
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 662, in main
-    run(restart)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 97, in run
-    renpy.display.screen.prepare_screens()
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/screen.py", line 955, in prepare_screens
-    s.ast.prepare_screen()
-  File "game/screens.rpy", line 241, in prepare_screen
-  File "game/screens.rpy", line 241, in prepare
-  File "game/screens.rpy", line 246, in prepare
-  File "game/screens.rpy", line 246, in prepare
-  File "game/screens.rpy", line 248, in prepare
-  File "game/screens.rpy", line 248, in prepare
-  File "game/screens.rpy", line 257, in prepare
-  File "game/screens.rpy", line 257, in prepare
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2269, in py_eval_bytecode
-    return eval(bytecode, globals, locals)
-  File "game/screens.rpy", line 257, in <module>
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 1207, in __init__
-    raise TypeError("object() takes no parameters.")
-TypeError: object() takes no parameters.
+game/options.rpyc:164 define config.has_autosave already defined at game/options.rpyc:160
 
-After initialization, but before game start.
-  File "game/screens.rpy", line 241, in prepare_screen
-  File "game/screens.rpy", line 241, in prepare
-  File "game/screens.rpy", line 246, in prepare
-  File "game/screens.rpy", line 246, in prepare
-  File "game/screens.rpy", line 248, in prepare
-  File "game/screens.rpy", line 248, in prepare
-  File "game/screens.rpy", line 257, in prepare
-  File "game/screens.rpy", line 257, in prepare
-  File "game/screens.rpy", line 257, in <module>
-TypeError: object() takes no parameters.
+game/poems.rpyc:962 Image paper_glitch uses file 'poem-glitch2.png', which is not loadable.
+
+game/poems.rpyc:962 Image paper_glitch uses file 'poem-glitch2.png', which is not loadable.
+
+game/poems.rpyc:962 Image paper_glitch uses file 'poem-glitch1.png', which is not loadable.
+
+game/poems.rpyc:963 Image paper_glitch1 uses file 'poem-glitch1.png', which is not loadable.
+
+game/poems.rpyc:964 Image paper_glitch2 uses file 'poem-glitch2.png', which is not loadable.
+
+game/script.rpyc:400 Image s_dead uses file 's_dead.png', which is not loadable.
+
+game/script.rpyc:1128 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Isso é tudo minha culpa.Eu não deveria ter dito a ela aquelas coisas ontem.E agora Sayori é......Sayori é...{i}")
+
+game/script.rpyc:1152 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Como eu poderia tê-la como garantida por tanto tempo? O que raios tem de errado comigo?{i}")
+
+game/script.rpyc:1162 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Eu estou aterrorizado. Não suporto vê-la parada ali. Por que ela não desce?!{i}")
+
+game/script.rpyc:1245 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Estou realmente causando tanta dor a ela?{i}")
+
+game/script.rpyc:1466 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Essa...coisa...{i}")
+
+game/script.rpyc:1480 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Por que tinha que ser ela?/{i}")
+
+game/script.rpyc:1787 The image tag 'window' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+game/script.rpyc:1941 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Essas garotas realmente melhoraram, não é?{i}")
+
+game/script.rpyc:1969 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Lindo...{i}")
+
+game/script.rpyc:2053 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Suspiro.{i}")
+
+game/script.rpyc:2084 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}O que estou dizendo...?{i}")
+
+game/script.rpyc:2096 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Estou esquecendo alguma coisa?{i}")
+
+game/script.rpyc:2114 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}O que...Por que ela diria isso?{i}")
+
+game/script.rpyc:2257 'sayori house night' is not an image.
+
+game/script.rpyc:2271 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Bzzzzt.Bzzzzzzt.Bzzzzzzzt.{i}")
+
+game/script.rpyc:2285 One or more text tags were left open at the end of the string: 'i', 'i' (in "Eu respondo com \"{i} Cancelado? Você sabe o porquê? {i}\" e levanto do sofá.")
+
+game/script.rpyc:2373 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Eu me pergunto...{i}")
+
+game/script.rpyc:2933 The image tag 'window' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+game/script.rpyc:3367 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Bzzzzt.Bzzzzzzt.Bzzzzzzzt.{i}")
+
+game/script.rpyc:3859 The image tag 'window' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+game/script.rpyc:4244 One or more text tags were left open at the end of the string: 'i' (in "\"{i} Hey Sayori. Vocês estão a caminho? Eu já estou aqui.\"")
+
+game/script.rpyc:4246 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i} Quase~ ^^ Monika disse que deveríamos parar na loja para pegar alguns lanches.{i}\"")
+
+game/script.rpyc:4248 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i} Tudo bem, isso soa bem.Você pode me comprar um doce?{i}\"")
+
+game/script.rpyc:4250 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i} Claro [name]~ Mas prometa que continuará me mandando mensagens!! >.<{i}\"")
+
+game/script.rpyc:4333 The image tag 'window' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+game/script.rpyc:4410 The image tag 'window' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+game/script.rpyc:4485 The image tag 'window' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+game/script.rpyc:4525 The image tag 'window' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+game/script.rpyc:4557 The image tag 'window' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+game/script.rpyc:4968 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Oh não...{i}")
+
+game/script.rpyc:4970 One or more text tags were left open at the end of the string: 'i', 'i' (in "Eu não entendo muito do jargão médico, mas as palavras que me destacam são: {i}Trauma na cabeça, concussão, possível perda de memória e coma{i}.")
+
+game/script.rpyc:4980 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Espere, este sou realmente eu fazendo isso?{i}")
+
+game/script.rpyc:4988 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Que diabos... Por que estou dizendo essas coisas?{i}")
+
+game/script.rpyc:5064 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Bzzzzt.{i}")
+
+game/script.rpyc:5066 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Bzzzzt.{i}")
+
+game/script.rpyc:5180 'yuri 12 right' is not an image.
+
+game/script.rpyc:5577 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Eu nunca vou me cansar disso.{i}")
+
+game/script.rpyc:5639 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Lembre-se de passar tempo com as outras garotas também, ok? <3{i}\"")
+
+game/script.rpyc:6336 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Droga.Como vou chegar até você?!{i}")
+
+game/script.rpyc:6681 'natsuki 14 on the right' is not an image.
+
+game/script.rpyc:6745 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Que dia...{i}")
+
+game/script.rpyc:6781 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Eita, que sonho!{i}")
+
+game/script.rpyc:6805 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i} Olaaaaa...? [name]?...Por que você me acordou tão taaaaaarde {i}...\"")
+
+game/script.rpyc:6809 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i} Eh? Você anda tendo muitos sonhos assustadores, não é?{i}\"")
+
+game/script.rpyc:6811 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i} Você quer que eu vá ai? {i}\"")
+
+game/script.rpyc:6825 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i} Nããão! Eles gostam de você, [name]! Mas eu vou ser bem discreta. Ehehe!{i}\"")
+
+game/script.rpyc:6833 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Ow! Eu tropecei!{i}\"")
+
+game/script.rpyc:6979 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Todas as minhas preocupações desaparecem quando eu seguro você em meus braços.{i}")
+
+game/script.rpyc:7012 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Eu amo a Sayori.{i}")
+
+game/script.rpyc:7148 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"Sim, e não estamos {i}tão atrasadas.{i}\"")
+
+game/script.rpyc:7243 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Oh meu Deus.{i}")
+
+game/script.rpyc:7736 The image tag 'window' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+game/script.rpyc:7868 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Por favor...não fique mais triste.{i}")
+
+game/script.rpyc:8036 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Ela realmente acha que eu não quero ficar com ela?{i}")
+
+game/script.rpyc:8038 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}É isso que a depressão faz com alguém?{i}")
+
+game/script.rpyc:8095 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Estou aqui Sayori...Estou aqui...{i}")
+
+game/script.rpyc:8176 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Onde você está idiota ?! Você e Sayori estão tão atrasados!{i}\"")
+
+game/script.rpyc:8180 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}O que há de errado com ela? Ela está doente ou o quê?{i}\"")
+
+game/script.rpyc:8186 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Yuri e eu decidimos que seria uma ótima idéia levar a reunião do clube para a casa dela.{i}\"")
+
+game/script.rpyc:8188 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Você acha que pode perguntar a Sayori se está tudo bem?{i}\"")
+
+game/script.rpyc:8564 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Eu sou 'o Sol'? Ela ainda acha que eu sou bom demais para ela?{i}")
+
+game/script.rpyc:8857 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Acabei de dizer seriamente 'Pode apostar'?!{i}")
+
+game/script.rpyc:8909 'sayori b4 night' is not an image.
+
+game/script.rpyc:8993 'black ith fadeout' is not an image.
+
+game/script.rpyc:9034 'monika sad2' is not an image.
+
+game/script.rpyc:9052 'monika feliz 2' is not an image.
+
+game/script.rpyc:9090 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Acho que sei onde ela está...{i}")
+
+game/script.rpyc:9231 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Gostaria de saber por que elas ainda não morreram...{i}")
+
+game/script.rpyc:9329 One or more text tags were left open at the end of the string: 'i', 'i' (in "Natsuki e Sayori estão carregando um bolo que diz: '{i}Fique boa logo! Sentimos sua falta!{i}'")
+
+game/script.rpyc:9618 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}As nuvens de chuva...São sempre aquelas malditas nuvens de chuva...{i}")
+
+game/script.rpyc:9843 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Bzzzt.Bzzzzt.Bzzzzzt.{i}")
+
+game/script.rpyc:9855 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i} Bom dia, [name].Você acha que pode vir aqui em casa hoje? Eu preciso falar com você...{i}\"")
+
+game/script.rpyc:9857 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Merda...{i}")
+
+game/script.rpyc:10213 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Ahem.{i}\"")
+
+game/script.rpyc:10438 The image tag 'Sayori' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+game/script.rpyc:10602 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}O que eu estava pensando? Ela poderia ter se afogado!{i}")
+
+game/script.rpyc:10835 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Isso é um pouco estranho.{i}")
+
+game/script.rpyc:11011 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i} Merda...esqueci de apagar as luzes.{i}")
+
+game/script.rpyc:11013 'bedrooploudy' is not an image.
+
+game/script.rpyc:11137 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Mas que merda ?!{i}")
+
+game/script.rpyc:11164 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i} Por que não consigo lembrar o que era esse sonho?! {i}")
+
+game/script.rpyc:11656 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i} Lá está ela.{i}")
+
+game/script.rpyc:12033 'monika feliz 1' is not an image.
+
+game/script.rpyc:12037 'monika feliz 2' is not an image.
+
+game/script.rpyc:12319 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i} Eita.Monika é melhor nisso do que eu.{i}")
+
+game/script.rpyc:12579 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i} Ela realmente vai ficar bem?{i}")
+
+game/script.rpyc:13000 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i} Uma lágrima? {i}")
+
+game/script.rpyc:13335 The image tag 'monika5' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+game/script.rpyc:13536 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i} Bzzzt.{i}")
+
+game/script.rpyc:13540 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Boooooooooom Dia! :){i}\"")
+
+game/script.rpyc:13542 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Ola Sayori, estou feliz em ver você acordando cedo.{i}\"")
+
+game/script.rpyc:13544 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Eh? mas eu sempre acordo cedo bobinho! Cx{i}\"")
+
+game/script.rpyc:13546 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i}Certo desculpa lol.{i}\"")
+
+game/script.rpyc:13969 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i} Uh oh.{i}")
+
+game/script.rpyc:14425 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i} Oh cara...Deveríamos ter convidado ela.{i}")
+
+game/script.rpyc:14498 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i} E quanto à Natsuki? {i}")
+
+game/script.rpyc:14798 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i} E pensar que eu iria me juntar ao clube de anime...{i}")
+
+game/script.rpyc:14835 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i} Nunca desista, Sayori.Continue lutando.{i}")
+
+game/script.rpyc:15070 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Bzzzzt.{i}")
+
+game/script.rpyc:15072 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Bzzzzzt.{i}")
+
+game/script.rpyc:15496 One or more text tags were left open at the end of the string: 'i', 'i' (in "\" {i} Suspiro...{i} \"")
+
+game/script.rpyc:15829 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i} Mim?! {i}")
+
+game/script.rpyc:16049 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i} Ufa...{i}")
+
+game/script.rpyc:16331 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Hoje vai ser ótimo.{i}")
+
+game/script.rpyc:16668 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}FOI TUDO ELA?!{i}")
+
+game/script.rpyc:16693 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Click!{i}")
+
+game/script.rpyc:16775 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i} Ela te causou toda essa dor? {i}")
+
+game/script.rpyc:17757 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i} Com quem ela está falando? {i}")
+
+game/script.rpyc:18113 'yuri noite 34' is not an image.
+
+game/script.rpyc:18948 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Bzzt.{i}")
+
+game/script.rpyc:18950 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Bzzzt.{i}")
+
+game/script.rpyc:18983 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Isso é definitivamente real.{i}")
+
+game/script.rpyc:19031 One or more text tags were left open at the end of the string: 'i', 'i' (in "\"{i} [name]? Você pode ir lá fora? {i}\"")
+
+game/script.rpyc:19041 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Nosso amor é apenas uma mentira?{i}")
+
+game/script.rpyc:19739 One or more text tags were left open at the end of the string: 'i', 'i' (in "{i}Oh merda.{i}")
+
+
+Statistics:
+
+The game contains 6,132 dialogue blocks, containing 53,569 words and 322,072
+characters, for an average of 8.7 words and 53 characters per block.
+
+The game contains 8 menus, 82 images, and 24 screens.
+
+
+Lint is not a substitute for thorough testing. Remember to update Ren'Py
+before releasing. New releases fix bugs and improve compatibility.
