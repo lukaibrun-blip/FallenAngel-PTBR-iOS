@@ -1,0 +1,175 @@
+name: Salvation UI probe
+
+# Mede o Salvation montado com os variants de um iPhone (small/phone/touch/ios)
+# e descompila o gui.rpy e o screens.rpy do mod, para saber os valores da
+# caixa e do texto antes de aplicar o ajuste de tela.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/salvation-ui.yml"
+      - "tools/ios_fix_salvation.rpy"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip tar >/dev/null 2>&1 || true
+
+      - name: Download the mod and the iOS base
+        run: |
+          mkdir -p dl work/cmp probe7
+          curl -fL --retry 3 -o dl/salvation.zip \
+            "https://archive.org/download/doki-doki-salvation-1.1/Doki%20Doki%20Salvation%201.1.zip"
+          unzip -q dl/salvation.zip -d work/salv
+          modgame=$(find work/salv -type d -name game | head -1)
+          echo "MODGAME=$modgame" >> "$GITHUB_ENV"
+          curl -fL --retry 3 -o dl/ddlc.ipa \
+            https://github.com/Paisseon/DDLC/releases/download/v1.0-ddlc-ok15/DDLC.ipa
+          mkdir -p work/ipa
+          unzip -q dl/ddlc.ipa -d work/ipa
+          app=$(find work/ipa -maxdepth 2 -name "*.app" | head -1)
+          echo "APP=$app" >> "$GITHUB_ENV"
+          echo "mod: $modgame | app: $app"
+
+      - name: Tirar os arquivos de interface de dentro do scripts.rpa
+        run: |
+          for nome in gui.rpyc screens.rpyc options.rpyc splash.rpyc definitions.rpyc; do
+            python3 tools/inspect_rpa.py --extrair "$MODGAME/scripts.rpa" "$nome" "work/cmp/salv-$nome" || true
+          done
+          ls -l work/cmp || true
+
+      - name: Montar o jogo como o build faz
+        run: |
+          mkdir -p work/proj
+          cp -a "$APP/base/game" work/proj/game
+          for rpa in "$MODGAME"/*.rpa; do
+            python3 tools/inspect_rpa.py --nomes "$rpa" > work/nomes.txt
+            while IFS= read -r nome; do
+              [ -n "$nome" ] && rm -f "work/proj/game/$nome"
+            done < work/nomes.txt
+          done
+          cp -a "$MODGAME/." work/proj/game/
+          if [ -f tools/ios_fix_salvation.rpy ]; then
+            cp tools/ios_fix_salvation.rpy work/proj/game/zz_ios_fix_salvation.rpy
+          fi
+          find work/proj/game -mindepth 1 -type d -empty -delete
+          echo "arquivos na raiz:"
+          ls -l work/proj/game | head -30
+
+      - name: Baixar o SDK do Ren'Py 7.4.11
+        run: |
+          curl -fL --retry 3 -o dl/renpy.tar.bz2 https://www.renpy.org/dl/7.4.11/renpy-7.4.11-sdk.tar.bz2
+          tar xjf dl/renpy.tar.bz2
+          find . -maxdepth 1 -type d -name "renpy-7.4.11*" | head -1 > sdk-dir.txt
+          echo "sdk: $(cat sdk-dir.txt)"
+
+      - name: Descompilar o gui e as screens do mod
+        run: |
+          SDK=$(cat sdk-dir.txt)
+          git clone --depth 1 https://github.com/CensoredUsername/unrpyc.git unrpyc || true
+          entrada=""
+          for candidato in unrpyc/unrpyc.py unrpyc/decompile.py unrpyc/__main__.py; do
+            if [ -f "$candidato" ]; then entrada="$candidato"; break; fi
+          done
+          echo "entrada: $entrada"
+          for arquivo in work/cmp/salv-*.rpyc; do
+            [ -e "$arquivo" ] || continue
+            for py in "$SDK/lib/py2-linux-x86_64/python" "$SDK/lib/py2-linux-x86_64/python2" \
+                      "$SDK/lib/py2-linux-x86_64/python2.7" python2 python2.7 python3; do
+              if command -v "$py" >/dev/null 2>&1 || [ -x "$py" ]; then
+                if PYTHONPATH="$SDK" "$py" "$entrada" --clobber "$arquivo" >> probe7/unrpyc.log 2>&1; then
+                  echo "ok com $py: $arquivo" >> probe7/unrpyc.log
+                  break
+                fi
+              fi
+            done
+          done
+          cp work/cmp/salv-*.rpy probe7/ 2>/dev/null || true
+          ls -l probe7 || true
+
+      - name: Escrever a sonda de interface
+        run: |
+          cat > work/probe.rpy <<'RPY'
+          # Sonda: escreve os valores de interface que o jogo resolve no init.
+          init 1000 python:
+              import io as _io
+              import os as _os
+
+              _valores = []
+
+              def _por(_rotulo, _objeto, _nome):
+                  try:
+                      _valores.append((_rotulo + "." + _nome, getattr(_objeto, _nome)))
+                  except Exception as _erro:
+                      _valores.append((_rotulo + "." + _nome, "<erro: %s>" % _erro))
+
+              for _nome in ("screen_width", "screen_height", "variants", "developer",
+                            "adjust_view_size", "fade_music"):
+                  _por("config", config, _nome)
+
+              for _nome in ("text_xpos", "text_ypos", "text_width", "textbox_height",
+                            "textbox_yalign", "name_xpos", "name_ypos", "name_xalign",
+                            "namebox_width", "namebox_height", "text_size",
+                            "choice_button_width", "quick_button_text_size"):
+                  _por("gui", gui, _nome)
+
+              for _estilo in ("window", "say_dialogue", "say_label", "namebox", "default"):
+                  try:
+                      _alvo = getattr(style, _estilo)
+                  except Exception as _erro:
+                      _valores.append(("style." + _estilo, "<ausente: %s>" % _erro))
+                      continue
+                  for _prop in ("xpos", "ypos", "xsize", "ysize", "xfill", "xalign", "yalign", "size"):
+                      _por("style." + _estilo, _alvo, _prop)
+
+              _saida = _os.environ.get("PROBE_OUT", "/tmp/ui-values.txt")
+              with _io.open(_saida, "a", encoding="utf-8") as _f:
+                  _f.write(u"\n===== %s =====\n" % _os.environ.get("PROBE_TAG", "?"))
+                  for _chave, _valor in _valores:
+                      _f.write(u"%-34s %r\n" % (_chave, _valor))
+          RPY
+          cp work/probe.rpy work/proj/game/zz_probe.rpy
+
+      - name: Rodar com os variants de iPhone e no desktop
+        env:
+          PROBE_OUT: ${{ github.workspace }}/probe7/ui-values.txt
+        run: |
+          SDK=$(cat sdk-dir.txt)
+          : > probe7/ui-values.txt
+          (
+            cd "$SDK"
+            PROBE_TAG="variants de iPhone" \
+            RENPY_VARIANT="small phone touch ios" \
+            SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
+              ./renpy.sh "$GITHUB_WORKSPACE/work/proj" lint \
+              > "$GITHUB_WORKSPACE/probe7/lint-ios.txt" 2>&1 || true
+            PROBE_TAG="desktop" \
+            SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
+              ./renpy.sh "$GITHUB_WORKSPACE/work/proj" lint \
+              > "$GITHUB_WORKSPACE/probe7/lint-pc.txt" 2>&1 || true
+          )
+          cat probe7/ui-values.txt || true
+          echo "--- erros (iPhone) ---"
+          grep -iE "error|traceback|exception" probe7/lint-ios.txt | head -20 || true
+
+      - name: Commit report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe7 || true
+          git commit -m "probe: interface do Salvation com os variants de iPhone" || true
+          git push origin "HEAD:${GITHUB_REF_NAME:-main}" || true
