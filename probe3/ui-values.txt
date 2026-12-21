@@ -17,10 +17,10 @@ gui.name_ypos                      -3
 gui.name_xalign                    0.5
 gui.namebox_width                  168
 gui.namebox_height                 39
-gui.namebox_borders                <renpy.display.imagelike.Borders object at 0x7f549206fd90>
+gui.namebox_borders                <renpy.display.imagelike.Borders object at 0x7ff93198e810>
 gui.choice_button_width            420
 gui.choice_button_height           None
-gui.choice_button_borders          <renpy.display.imagelike.Borders object at 0x7f5492074b10>
+gui.choice_button_borders          <renpy.display.imagelike.Borders object at 0x7ff93198a2d0>
 gui.choice_spacing                 22
 gui.text_size                      24
 gui.default_font                   u'gui/font/Aller_Rg.ttf'
@@ -30,7 +30,7 @@ gui.button_height                  36
 gui.quick_button_text_size         14
 gui.main_menu_background           u'menu_bg'
 gui.game_menu_background           u'game_menu_bg'
-gui.frame_borders                  <renpy.display.imagelike.Borders object at 0x7f54920746d0>
+gui.frame_borders                  <renpy.display.imagelike.Borders object at 0x7ff93198a950>
 style.window.xpos                  None
 style.window.ypos                  None
 style.window.xanchor               None
@@ -135,10 +135,10 @@ gui.name_ypos                      -3
 gui.name_xalign                    0.5
 gui.namebox_width                  168
 gui.namebox_height                 39
-gui.namebox_borders                <renpy.display.imagelike.Borders object at 0x7f2ee977cdd0>
+gui.namebox_borders                <renpy.display.imagelike.Borders object at 0x7fabd0ffcd90>
 gui.choice_button_width            420
 gui.choice_button_height           None
-gui.choice_button_borders          <renpy.display.imagelike.Borders object at 0x7f2ee9778590>
+gui.choice_button_borders          <renpy.display.imagelike.Borders object at 0x7fabd0ff8510>
 gui.choice_spacing                 22
 gui.text_size                      24
 gui.default_font                   u"<erro: 'StoreModule' object has no attribute 'default_font'>"
@@ -148,7 +148,7 @@ gui.button_height                  36
 gui.quick_button_text_size         14
 gui.main_menu_background           u'menu_bg'
 gui.game_menu_background           u'game_menu_bg'
-gui.frame_borders                  <renpy.display.imagelike.Borders object at 0x7f2ee9778910>
+gui.frame_borders                  <renpy.display.imagelike.Borders object at 0x7fabd0ff88d0>
 style.window.xpos                  None
 style.window.ypos                  None
 style.window.xanchor               None
