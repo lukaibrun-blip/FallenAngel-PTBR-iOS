@@ -57,37 +57,64 @@ def ler_indice(caminho):
 
 
 def campos(entrada):
-    """Normaliza a entrada do indice para (deslocamento, tamanho, prefixo)."""
-    if isinstance(entrada, int):
-        return entrada, 0, b""
-    if isinstance(entrada, (str, bytes)):
-        # Alguns empacotadores gravam so um prefixo; sem deslocamento util.
-        if isinstance(entrada, str):
-            entrada = entrada.encode("latin-1")
-        return 0, 0, entrada
-    valores = list(entrada)
-    deslocamento = valores[0] if valores else 0
-    tamanho = valores[1] if len(valores) > 1 else 0
-    prefixo = valores[2] if len(valores) > 2 else b""
+    """Normaliza a entrada do indice para uma lista de pedacos (deslocamento, tamanho, prefixo).
+
+    O formato varia entre empacotadores: as vezes a entrada e uma tupla,
+    as vezes uma lista com os pedacos do arquivo, e os numeros podem vir
+    com XOR da chave aplicado.
+    """
+    valores = entrada
+    # Desembrulha listas de um elemento so, tipo [(inicio, tamanho, prefixo)].
+    while isinstance(valores, (list, tuple)) and len(valores) == 1 \
+            and isinstance(valores[0], (list, tuple)):
+        valores = valores[0]
+
+    if isinstance(valores, int):
+        return [(valores, 0, b"")]
+
+    itens = list(valores)
+    if itens and all(isinstance(item, (list, tuple)) for item in itens):
+        pedacos = []
+        for item in itens:
+            pedacos.extend(campos(item))
+        return pedacos
+
+    deslocamento = itens[0] if itens else 0
+    tamanho = itens[1] if len(itens) > 1 else 0
+    prefixo = itens[2] if len(itens) > 2 else b""
     if isinstance(prefixo, str):
         prefixo = prefixo.encode("latin-1")
-    return deslocamento, tamanho, prefixo
+    return [(deslocamento, tamanho, prefixo)]
 
 
-def ler_arquivo(f, entrada, chave):
+def ajustar(valor, chave, limite):
+    """Tira o XOR da chave quando o numero nao cabe no arquivo."""
+    if isinstance(valor, int) and valor > limite:
+        return valor ^ chave
+    return valor
+
+
+def tamanho_do_rpa(entrada, chave, limite):
+    """Tamanho total declarado, ja sem o XOR."""
+    total = 0
+    for deslocamento, tamanho, _ in campos(entrada):
+        total += ajustar(tamanho, chave, limite)
+    return total
+
+
+def ler_arquivo(f, entrada, chave, limite):
     """Devolve os bytes de uma entrada do indice."""
-    deslocamento, tamanho, prefixo = campos(entrada)
-    if deslocamento and tamanho:
-        f.seek(deslocamento ^ chave)
-        dados = f.read(tamanho)
-        if prefixo and len(prefixo) <= len(dados):
-            dados = prefixo + dados[len(prefixo):]
-        return dados
-    try:
-        f.seek(0)
-        return f.read()
-    except OSError:
-        return b""
+    pedacos = []
+    for deslocamento, tamanho, prefixo in campos(entrada):
+        deslocamento = ajustar(deslocamento, chave, limite)
+        tamanho = ajustar(tamanho, chave, limite)
+        if deslocamento <= limite and tamanho:
+            f.seek(deslocamento)
+            dados = f.read(tamanho)
+            if prefixo and len(prefixo) <= len(dados):
+                dados = prefixo + dados[len(prefixo):]
+            pedacos.append(dados)
+    return b"".join(pedacos)
 
 
 def texto_legivel(nome, dados):
@@ -100,6 +127,13 @@ def texto_legivel(nome, dados):
     if nome.endswith((".rpy", ".txt", ".json")):
         return dados
     return None
+
+
+def nomes_do_rpa(caminho):
+    """Imprime um nome de arquivo por linha, para uso em scripts."""
+    _, _, indice = ler_indice(caminho)
+    for nome in sorted(indice):
+        print(nome)
 
 
 def main(arquivos):
@@ -118,12 +152,13 @@ def main(arquivos):
         for nome, entrada in sorted(indice.items())[:3]:
             print("    %r -> %r" % (nome, entrada))
 
+        limite = os.path.getsize(caminho)
         extensoes = collections.Counter()
         pastas = collections.Counter()
         total = 0
         nomes = []
         for nome, entrada in sorted(indice.items()):
-            _, tamanho, _ = campos(entrada)
+            tamanho = tamanho_do_rpa(entrada, chave, limite)
             total += tamanho
             extensoes[os.path.splitext(nome)[1].lower() or "(sem extensao)"] += 1
             pastas[nome.split("/")[0] + ("/" if "/" in nome else "")] += 1
@@ -148,7 +183,7 @@ def main(arquivos):
             for nome, entrada in sorted(indice.items()):
                 if not nome.endswith((".rpyc", ".rpy")):
                     continue
-                dados = texto_legivel(nome, ler_arquivo(f, entrada, chave))
+                dados = texto_legivel(nome, ler_arquivo(f, entrada, chave, limite))
                 if not dados:
                     continue
                 for rotulo, palavra in PALAVRAS.items():
@@ -170,4 +205,8 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         print(__doc__)
         sys.exit(2)
-    main(sys.argv[1:])
+    if sys.argv[1] == "--nomes":
+        for argumento in sys.argv[2:]:
+            nomes_do_rpa(argumento)
+    else:
+        main(sys.argv[1:])

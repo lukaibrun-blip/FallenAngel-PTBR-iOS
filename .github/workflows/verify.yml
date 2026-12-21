@@ -88,9 +88,11 @@ jobs:
 
       - name: Read tutorial.txt with the right encoding
         run: |
-          python3 - > probe2/tutorial.txt <<'PY' || true
+          arquivo=$(find work -name "tutorial.txt" | head -1)
+          echo "lendo: $arquivo"
+          python3 - "$arquivo" > probe2/tutorial.txt 2>&1 <<'PY' || true
           import sys
-          dados = open("work/tutorial.txt", "rb").read()
+          dados = open(sys.argv[1], "rb").read()
           for codificacao in ("utf-8-sig", "utf-16", "cp1252", "latin-1"):
               try:
                   print("[" + codificacao + "]")
@@ -103,22 +105,25 @@ jobs:
 
       - name: Which Ren'Py built the iOS base
         run: |
+          curl -fL --retry 3 -o dl/ddlc.ipa https://github.com/Paisseon/DDLC/releases/download/v1.0-ddlc-ok15/DDLC.ipa
+          ls -l dl/ddlc.ipa
           mkdir -p work/ipa
           unzip -o -q dl/ddlc.ipa "Payload/*/base/game/script_version.txt" \
             "Payload/*/base/renpy/__init__.pyo" "Payload/*/base/renpy/vc_version.pyo" \
             -d work/ipa || true
+          app=$(find work/ipa -maxdepth 2 -name "*.app" | head -1)
+          echo "app: $app"
           {
             echo "=== script_version.txt ==="
-            cat "work/ipa/Payload/Doki Doki Literature Club!.app/base/game/script_version.txt" 2>/dev/null || true
+            cat "$app/base/game/script_version.txt" 2>/dev/null || true
             echo
-            for f in "work/ipa/Payload/Doki Doki Literature Club!.app/base/renpy/__init__.pyo" \
-                     "work/ipa/Payload/Doki Doki Literature Club!.app/base/renpy/vc_version.pyo"; do
+            for f in "$app/base/renpy/__init__.pyo" "$app/base/renpy/vc_version.pyo"; do
               echo "=== $f ==="
               test -f "$f" && strings "$f" | grep -E "^[0-9]+\.[0-9]+\.[0-9]+|7\.4\.|7\.3\.|8\.[0-9]+\." | head -20 || true
               echo
             done
-            echo "=== python do app ==="
-            find work/ipa -name "python*" -o -name "*.dylib" | head -20 || true
+            echo "=== game/ na raiz (para a comparacao) ==="
+            find "$app/base/game" -maxdepth 1 | head -30 || true
           } > probe2/renpy-version.txt 2>&1
           cat probe2/renpy-version.txt
 
