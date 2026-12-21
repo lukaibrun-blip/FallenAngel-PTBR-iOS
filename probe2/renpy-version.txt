@@ -1,9 +1,6 @@
-=== script_version.txt ===
+=== script_version.txt da base ===
 (7, 4, 11)
 === work/ipa/Payload/Doki Doki Literature Club!.app/base/renpy/__init__.pyo ===
 
 === work/ipa/Payload/Doki Doki Literature Club!.app/base/renpy/vc_version.pyo ===
 
-=== game/ na raiz (para a comparacao) ===
-work/ipa/Payload/Doki Doki Literature Club!.app/base/game
-work/ipa/Payload/Doki Doki Literature Club!.app/base/game/script_version.txt
