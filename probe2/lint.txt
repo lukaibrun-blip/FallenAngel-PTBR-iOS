@@ -2,7 +2,7 @@ game/script-poemgame.rpy:50: SyntaxWarning: name 'sayoriTime' is used prior to g
 game/script-poemgame.rpy:57: SyntaxWarning: name 'natsukiTime' is used prior to global declaration
 game/script-poemgame.rpy:64: SyntaxWarning: name 'yuriTime' is used prior to global declaration
 game/script-poemgame.rpy:71: SyntaxWarning: name 'monikaTime' is used prior to global declaration
-﻿Ren'Py 7.4.11.2266 lint report, generated at: Mon Dec 21 04:09:55 2026
+﻿Ren'Py 7.4.11.2266 lint report, generated at: Mon Dec 21 04:28:44 2026
 
 cgs.rpyc:11 Image y_cg6 uses file 'mod_assets/yurireading_cg.png', which is not loadable.
 
