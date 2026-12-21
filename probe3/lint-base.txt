@@ -2,51 +2,36 @@ game/script-poemgame.rpy:48: SyntaxWarning: name 'sayoriTime' is used prior to g
 game/script-poemgame.rpy:58: SyntaxWarning: name 'natsukiTime' is used prior to global declaration
 game/script-poemgame.rpy:68: SyntaxWarning: name 'yuriTime' is used prior to global declaration
 game/script-poemgame.rpy:78: SyntaxWarning: name 'monikaTime' is used prior to global declaration
+﻿Ren'Py 7.4.11.2266 lint report, generated at: Mon Dec 21 04:23:19 2026
 
-Full traceback:
-  File "game/zz_probe.rpy", line 2, in script
-    init 1000 python:
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
-    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
-    exec(bytecode, globals, locals)
-  File "game/zz_probe.rpy", line 30, in <module>
-    _alvo = getattr(style, _estilo, None)
-  File "style.pyx", line 216, in renpy.style.StyleManager.__getattr__
-  File "style.pyx", line 83, in renpy.style.get_style
-Exception: Style 'namebox' does not exist.
+game/options.rpyc:2 define gui.show_name already defined at game/gui.rpyc:28
 
-While running game code:
-  File "game/zz_probe.rpy", line 2, in script
-    init 1000 python:
-  File "game/zz_probe.rpy", line 30, in <module>
-    _alvo = getattr(style, _estilo, None)
-Exception: Style 'namebox' does not exist.
+game/screens.rpyc:255 define config.narrator_menu already defined at game/screens.rpyc:219
 
-Full traceback:
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/bootstrap.py", line 331, in bootstrap
-    renpy.main.main()
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 560, in main
-    renpy.game.context().run(node)
-  File "game/zz_probe.rpy", line 2, in script
-    init 1000 python:
-  File "game/zz_probe.rpy", line 2, in script
-    init 1000 python:
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
-    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
-    exec(bytecode, globals, locals)
-  File "game/zz_probe.rpy", line 30, in <module>
-    _alvo = getattr(style, _estilo, None)
-  File "style.pyx", line 216, in renpy.style.StyleManager.__getattr__
-  File "style.pyx", line 83, in renpy.style.get_style
-Exception: Style 'namebox' does not exist.
+game/script-ch22.rpyc:464 unable to evaluate filename u'"<from " + str(currentpos) + " loop 10.893>bgm/6.ogg"'
 
-While running game code:
-  File "game/zz_probe.rpy", line 2, in script
-    init 1000 python:
-  File "game/zz_probe.rpy", line 2, in script
-    init 1000 python:
-  File "game/zz_probe.rpy", line 30, in <module>
-    _alvo = getattr(style, _estilo, None)
-Exception: Style 'namebox' does not exist.
+game/script-ch22.rpyc:642 unable to evaluate filename u'"<from " + str(currentpos) + " loop 4.618>bgm/3.ogg"'
+
+game/script-ch22.rpyc:903 unable to evaluate filename u'"<from " + str(currentpos) + " loop 1.532>bgm/9g.ogg"'
+
+game/script-ch22.rpyc:910 unable to evaluate filename u'"<from " + str(currentpos) + " loop 3.172>bgm/9.ogg"'
+
+game/script-ch22.rpyc:932 unable to evaluate filename u'"<from " + str(currentpos) + " loop 1.532>bgm/9g.ogg"'
+
+game/script-ch22.rpyc:952 unable to evaluate filename u'"<from " + str(currentpos) + " loop 3.172>bgm/9.ogg"'
+
+game/script-exclusives2-yuri.rpyc:636 unable to evaluate filename u'"<from " + str(currentpos) + " loop 10.893>bgm/6o.ogg"'
+
+game/script-poemresponses.rpyc:1353 unable to evaluate filename u'"<from " + str(currentpos) + " loop 4.444>bgm/5.ogg"'
+
+
+Statistics:
+
+The game contains 10,821 dialogue blocks, containing 76,284 words and 409,171
+characters, for an average of 7.0 words and 38 characters per block.
+
+The game contains 14 menus, 1,038 images, and 25 screens.
+
+
+Lint is not a substitute for thorough testing. Remember to update Ren'Py
+before releasing. New releases fix bugs and improve compatibility.

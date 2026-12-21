@@ -1,0 +1,236 @@
+
+===== montado (mod PT-BR) =====
+config.screen_width                1280
+config.screen_height               720
+config.physical_width              u'<erro: config.physical_width is not a known configuration variable.>'
+config.physical_height             u'<erro: config.physical_height is not a known configuration variable.>'
+config.archives                    [u'scripts', u'mod_assets', u'images', u'fonts', u'audio']
+config.variant                     u'<erro: config.variant is not a known configuration variable.>'
+config.developer                   False
+gui.text_xpos                      268
+gui.text_ypos                      62
+gui.text_width                     744
+gui.textbox_height                 182
+gui.textbox_yalign                 0.99
+gui.name_xpos                      350
+gui.name_ypos                      -3
+gui.name_xalign                    0.5
+gui.namebox_width                  168
+gui.namebox_height                 39
+gui.namebox_borders                <renpy.display.imagelike.Borders object at 0x7f549206fd90>
+gui.choice_button_width            420
+gui.choice_button_height           None
+gui.choice_button_borders          <renpy.display.imagelike.Borders object at 0x7f5492074b10>
+gui.choice_spacing                 22
+gui.text_size                      24
+gui.default_font                   u'gui/font/Aller_Rg.ttf'
+gui.name_font                      u'gui/font/RifficFree-Bold.ttf'
+gui.button_width                   None
+gui.button_height                  36
+gui.quick_button_text_size         14
+gui.main_menu_background           u'menu_bg'
+gui.game_menu_background           u'game_menu_bg'
+gui.frame_borders                  <renpy.display.imagelike.Borders object at 0x7f54920746d0>
+style.window.xpos                  None
+style.window.ypos                  None
+style.window.xanchor               None
+style.window.yanchor               None
+style.window.xalign                u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.window.yalign                u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.window.xsize                 u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.window.ysize                 u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.window.xfill                 False
+style.window.yfill                 False
+style.window.background            None
+style.window.padding               u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'padding'>"
+style.say_window.xpos              None
+style.say_window.ypos              None
+style.say_window.xanchor           None
+style.say_window.yanchor           None
+style.say_window.xalign            u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.say_window.yalign            u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.say_window.xsize             u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.say_window.ysize             u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.say_window.xfill             False
+style.say_window.yfill             False
+style.say_window.background        None
+style.say_window.padding           u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'padding'>"
+style.say_label.xpos               None
+style.say_label.ypos               None
+style.say_label.xanchor            None
+style.say_label.yanchor            None
+style.say_label.xalign             u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.say_label.yalign             u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.say_label.xsize              u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.say_label.ysize              u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.say_label.xfill              False
+style.say_label.yfill              False
+style.say_label.background         None
+style.say_label.padding            u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'padding'>"
+style.namebox                      u"<ausente: Style 'namebox' does not exist.>"
+style.choice_button.xpos           None
+style.choice_button.ypos           None
+style.choice_button.xanchor        None
+style.choice_button.yanchor        None
+style.choice_button.xalign         u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.choice_button.yalign         u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.choice_button.xsize          u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.choice_button.ysize          u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.choice_button.xfill          False
+style.choice_button.yfill          False
+style.choice_button.background     None
+style.choice_button.padding        u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'padding'>"
+style.choice_vbox.xpos             None
+style.choice_vbox.ypos             None
+style.choice_vbox.xanchor          None
+style.choice_vbox.yanchor          None
+style.choice_vbox.xalign           u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.choice_vbox.yalign           u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.choice_vbox.xsize            u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.choice_vbox.ysize            u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.choice_vbox.xfill            False
+style.choice_vbox.yfill            False
+style.choice_vbox.background       None
+style.choice_vbox.padding          u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'padding'>"
+style.quick_button.xpos            None
+style.quick_button.ypos            None
+style.quick_button.xanchor         None
+style.quick_button.yanchor         None
+style.quick_button.xalign          u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.quick_button.yalign          u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.quick_button.xsize           u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.quick_button.ysize           u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.quick_button.xfill           False
+style.quick_button.yfill           False
+style.quick_button.background      None
+style.quick_button.padding         u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'padding'>"
+style.frame.xpos                   None
+style.frame.ypos                   None
+style.frame.xanchor                None
+style.frame.yanchor                None
+style.frame.xalign                 u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.frame.yalign                 u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.frame.xsize                  u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.frame.ysize                  u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.frame.xfill                  False
+style.frame.yfill                  False
+style.frame.background             None
+style.frame.padding                u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'padding'>"
+
+===== base iOS (DDLC puro) =====
+config.screen_width                1280
+config.screen_height               720
+config.physical_width              u'<erro: config.physical_width is not a known configuration variable.>'
+config.physical_height             u'<erro: config.physical_height is not a known configuration variable.>'
+config.archives                    []
+config.variant                     u'<erro: config.variant is not a known configuration variable.>'
+config.developer                   False
+gui.text_xpos                      240
+gui.text_ypos                      43
+gui.text_width                     804
+gui.textbox_height                 182
+gui.textbox_yalign                 0.99
+gui.name_xpos                      350
+gui.name_ypos                      -3
+gui.name_xalign                    0.5
+gui.namebox_width                  168
+gui.namebox_height                 39
+gui.namebox_borders                <renpy.display.imagelike.Borders object at 0x7f2ee977cdd0>
+gui.choice_button_width            420
+gui.choice_button_height           None
+gui.choice_button_borders          <renpy.display.imagelike.Borders object at 0x7f2ee9778590>
+gui.choice_spacing                 22
+gui.text_size                      24
+gui.default_font                   u"<erro: 'StoreModule' object has no attribute 'default_font'>"
+gui.name_font                      u'gui/font/RifficFree-Bold.ttf'
+gui.button_width                   None
+gui.button_height                  36
+gui.quick_button_text_size         14
+gui.main_menu_background           u'menu_bg'
+gui.game_menu_background           u'game_menu_bg'
+gui.frame_borders                  <renpy.display.imagelike.Borders object at 0x7f2ee9778910>
+style.window.xpos                  None
+style.window.ypos                  None
+style.window.xanchor               None
+style.window.yanchor               None
+style.window.xalign                u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.window.yalign                u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.window.xsize                 u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.window.ysize                 u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.window.xfill                 False
+style.window.yfill                 False
+style.window.background            None
+style.window.padding               u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'padding'>"
+style.say_window.xpos              None
+style.say_window.ypos              None
+style.say_window.xanchor           None
+style.say_window.yanchor           None
+style.say_window.xalign            u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.say_window.yalign            u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.say_window.xsize             u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.say_window.ysize             u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.say_window.xfill             False
+style.say_window.yfill             False
+style.say_window.background        None
+style.say_window.padding           u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'padding'>"
+style.say_label.xpos               None
+style.say_label.ypos               None
+style.say_label.xanchor            None
+style.say_label.yanchor            None
+style.say_label.xalign             u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.say_label.yalign             u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.say_label.xsize              u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.say_label.ysize              u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.say_label.xfill              False
+style.say_label.yfill              False
+style.say_label.background         None
+style.say_label.padding            u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'padding'>"
+style.namebox                      u"<ausente: Style 'namebox' does not exist.>"
+style.choice_button.xpos           None
+style.choice_button.ypos           None
+style.choice_button.xanchor        None
+style.choice_button.yanchor        None
+style.choice_button.xalign         u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.choice_button.yalign         u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.choice_button.xsize          u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.choice_button.ysize          u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.choice_button.xfill          False
+style.choice_button.yfill          False
+style.choice_button.background     None
+style.choice_button.padding        u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'padding'>"
+style.choice_vbox.xpos             None
+style.choice_vbox.ypos             None
+style.choice_vbox.xanchor          None
+style.choice_vbox.yanchor          None
+style.choice_vbox.xalign           u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.choice_vbox.yalign           u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.choice_vbox.xsize            u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.choice_vbox.ysize            u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.choice_vbox.xfill            False
+style.choice_vbox.yfill            False
+style.choice_vbox.background       None
+style.choice_vbox.padding          u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'padding'>"
+style.quick_button.xpos            None
+style.quick_button.ypos            None
+style.quick_button.xanchor         None
+style.quick_button.yanchor         None
+style.quick_button.xalign          u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.quick_button.yalign          u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.quick_button.xsize           u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.quick_button.ysize           u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.quick_button.xfill           False
+style.quick_button.yfill           False
+style.quick_button.background      None
+style.quick_button.padding         u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'padding'>"
+style.frame.xpos                   None
+style.frame.ypos                   None
+style.frame.xanchor                None
+style.frame.yanchor                None
+style.frame.xalign                 u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.frame.yalign                 u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.frame.xsize                  u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.frame.ysize                  u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.frame.xfill                  False
+style.frame.yfill                  False
+style.frame.background             None
+style.frame.padding                u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'padding'>"

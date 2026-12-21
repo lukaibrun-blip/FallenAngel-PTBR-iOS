@@ -2,51 +2,1062 @@ game/script-poemgame.rpy:50: SyntaxWarning: name 'sayoriTime' is used prior to g
 game/script-poemgame.rpy:57: SyntaxWarning: name 'natsukiTime' is used prior to global declaration
 game/script-poemgame.rpy:64: SyntaxWarning: name 'yuriTime' is used prior to global declaration
 game/script-poemgame.rpy:71: SyntaxWarning: name 'monikaTime' is used prior to global declaration
+﻿Ren'Py 7.4.11.2266 lint report, generated at: Mon Dec 21 04:23:17 2026
 
-Full traceback:
-  File "game/zz_probe.rpy", line 2, in script
-    init 1000 python:
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
-    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
-    exec(bytecode, globals, locals)
-  File "game/zz_probe.rpy", line 30, in <module>
-    _alvo = getattr(style, _estilo, None)
-  File "style.pyx", line 216, in renpy.style.StyleManager.__getattr__
-  File "style.pyx", line 83, in renpy.style.get_style
-Exception: Style 'namebox' does not exist.
+cgs.rpyc:11 Image y_cg6 uses file 'mod_assets/yurireading_cg.png', which is not loadable.
 
-While running game code:
-  File "game/zz_probe.rpy", line 2, in script
-    init 1000 python:
-  File "game/zz_probe.rpy", line 30, in <module>
-    _alvo = getattr(style, _estilo, None)
-Exception: Style 'namebox' does not exist.
+cgs.rpyc:11 Image y_cg6 uses file 'mod_assets/yurireading_cg.png', which is not loadable.
 
-Full traceback:
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/bootstrap.py", line 331, in bootstrap
-    renpy.main.main()
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 560, in main
-    renpy.game.context().run(node)
-  File "game/zz_probe.rpy", line 2, in script
-    init 1000 python:
-  File "game/zz_probe.rpy", line 2, in script
-    init 1000 python:
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
-    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
-    exec(bytecode, globals, locals)
-  File "game/zz_probe.rpy", line 30, in <module>
-    _alvo = getattr(style, _estilo, None)
-  File "style.pyx", line 216, in renpy.style.StyleManager.__getattr__
-  File "style.pyx", line 83, in renpy.style.get_style
-Exception: Style 'namebox' does not exist.
+cgs.rpyc:44 Image y_cg2_bg uses file 'images/cg/y_cg2_bg1.png', which is not loadable.
 
-While running game code:
-  File "game/zz_probe.rpy", line 2, in script
-    init 1000 python:
-  File "game/zz_probe.rpy", line 2, in script
-    init 1000 python:
-  File "game/zz_probe.rpy", line 30, in <module>
-    _alvo = getattr(style, _estilo, None)
-Exception: Style 'namebox' does not exist.
+cgs.rpyc:44 Image y_cg2_bg uses file 'images/cg/y_cg2_bg2.png', which is not loadable.
+
+cgs.rpyc:44 Image y_cg2_bg uses file 'images/cg/y_cg2_bg1.png', which is not loadable.
+
+cgs.rpyc:44 Image y_cg2_bg uses file 'images/cg/y_cg2_bg1.png', which is not loadable.
+
+cgs.rpyc:44 Image y_cg2_bg uses file 'images/cg/y_cg2_bg2.png', which is not loadable.
+
+cgs.rpyc:53 Image y_cg2_base uses file 'images/cg/y_cg2_base.png', which is not loadable.
+
+cgs.rpyc:53 Image y_cg2_base uses file 'images/cg/y_cg2_base.png', which is not loadable.
+
+cgs.rpyc:55 Image y_cg2_nochoc uses file 'images/cg/y_cg2_nochoc.png', which is not loadable.
+
+cgs.rpyc:55 Image y_cg2_nochoc uses file 'images/cg/y_cg2_nochoc.png', which is not loadable.
+
+cgs.rpyc:60 Image y_cg2_details uses file 'images/cg/y_cg2_details.png', which is not loadable.
+
+cgs.rpyc:60 Image y_cg2_details uses file 'images/cg/y_cg2_details.png', which is not loadable.
+
+cgs.rpyc:69 Image y_cg2_exp2 uses file 'images/cg/y_cg2_exp2.png', which is not loadable.
+
+cgs.rpyc:69 Image y_cg2_exp2 uses file 'images/cg/y_cg2_exp2.png', which is not loadable.
+
+cgs.rpyc:75 Image y_cg2_exp3 uses file 'images/cg/y_cg2_exp3.png', which is not loadable.
+
+cgs.rpyc:75 Image y_cg2_exp3 uses file 'images/cg/y_cg2_exp3.png', which is not loadable.
+
+cgs.rpyc:82 Image y_cg2_dust1 uses file 'images/cg/y_cg2_dust1.png', which is not loadable.
+
+cgs.rpyc:82 Image y_cg2_dust1 uses file 'images/cg/y_cg2_dust1.png', which is not loadable.
+
+cgs.rpyc:102 Image y_cg2_dust2 uses file 'images/cg/y_cg2_dust2.png', which is not loadable.
+
+cgs.rpyc:102 Image y_cg2_dust2 uses file 'images/cg/y_cg2_dust2.png', which is not loadable.
+
+cgs.rpyc:122 Image y_cg2_dust3 uses file 'images/cg/y_cg2_dust3.png', which is not loadable.
+
+cgs.rpyc:122 Image y_cg2_dust3 uses file 'images/cg/y_cg2_dust3.png', which is not loadable.
+
+cgs.rpyc:143 Image y_cg2_dust4 uses file 'images/cg/y_cg2_dust4.png', which is not loadable.
+
+cgs.rpyc:143 Image y_cg2_dust4 uses file 'images/cg/y_cg2_dust4.png', which is not loadable.
+
+cgs.rpyc:166 Image n_cg1_bg uses file 'images/cg/n_cg1_bg.png', which is not loadable.
+
+cgs.rpyc:166 Image n_cg1_bg uses file 'images/cg/n_cg1_bg.png', which is not loadable.
+
+cgs.rpyc:169 Image n_cg1_base uses file 'images/cg/n_cg1_base.png', which is not loadable.
+
+cgs.rpyc:169 Image n_cg1_base uses file 'images/cg/n_cg1_base.png', which is not loadable.
+
+cgs.rpyc:173 Image n_cg1_exp1 uses file 'images/cg/n_cg1_exp1.png', which is not loadable.
+
+cgs.rpyc:173 Image n_cg1_exp1 uses file 'images/cg/n_cg1_exp1.png', which is not loadable.
+
+cgs.rpyc:175 Image n_cg1_exp2 uses file 'images/cg/n_cg1_exp2.png', which is not loadable.
+
+cgs.rpyc:175 Image n_cg1_exp2 uses file 'images/cg/n_cg1_exp2.png', which is not loadable.
+
+cgs.rpyc:177 Image n_cg1_exp3 uses file 'images/cg/n_cg1_exp3.png', which is not loadable.
+
+cgs.rpyc:177 Image n_cg1_exp3 uses file 'images/cg/n_cg1_exp3.png', which is not loadable.
+
+cgs.rpyc:179 Image n_cg1_exp4 uses file 'images/cg/n_cg1_exp4.png', which is not loadable.
+
+cgs.rpyc:179 Image n_cg1_exp4 uses file 'images/cg/n_cg1_exp4.png', which is not loadable.
+
+cgs.rpyc:181 Image n_cg1_exp5 uses file 'images/cg/n_cg1_exp5.png', which is not loadable.
+
+cgs.rpyc:181 Image n_cg1_exp5 uses file 'images/cg/n_cg1_exp5.png', which is not loadable.
+
+cgs.rpyc:185 Image n_cg1b uses file 'images/cg/n_cg1b.png', which is not loadable.
+
+cgs.rpyc:204 Image n_cg2_bg uses file 'images/cg/n_cg2_bg.png', which is not loadable.
+
+cgs.rpyc:204 Image n_cg2_bg uses file 'images/cg/n_cg2_bg.png', which is not loadable.
+
+cgs.rpyc:208 Image n_cg2_base uses file 'images/cg/n_cg2_base.png', which is not loadable.
+
+cgs.rpyc:208 Image n_cg2_base uses file 'images/cg/n_cg2_base.png', which is not loadable.
+
+cgs.rpyc:211 Image n_cg2_exp1 uses file 'images/cg/n_cg2_exp1.png', which is not loadable.
+
+cgs.rpyc:211 Image n_cg2_exp1 uses file 'images/cg/n_cg2_exp1.png', which is not loadable.
+
+cgs.rpyc:213 Image n_cg2_exp2 uses file 'images/cg/n_cg2_exp2.png', which is not loadable.
+
+cgs.rpyc:213 Image n_cg2_exp2 uses file 'images/cg/n_cg2_exp2.png', which is not loadable.
+
+cgs.rpyc:218 Image n_cg3_base uses file 'images/cg/n_cg3_base.png', which is not loadable.
+
+cgs.rpyc:218 Image n_cg3_base uses file 'images/cg/n_cg3_base.png', which is not loadable.
+
+cgs.rpyc:221 Image n_cg3_cake uses file 'images/cg/n_cg3_cake.png', which is not loadable.
+
+cgs.rpyc:221 Image n_cg3_cake uses file 'images/cg/n_cg3_cake.png', which is not loadable.
+
+cgs.rpyc:225 Image n_cg3_exp1 uses file 'images/cg/n_cg3_exp1.png', which is not loadable.
+
+cgs.rpyc:225 Image n_cg3_exp1 uses file 'images/cg/n_cg3_exp1.png', which is not loadable.
+
+cgs.rpyc:227 Image n_cg3_exp2 uses file 'images/cg/n_cg3_exp2.png', which is not loadable.
+
+cgs.rpyc:227 Image n_cg3_exp2 uses file 'images/cg/n_cg3_exp2.png', which is not loadable.
+
+cgs.rpyc:232 Image y_cg1_base uses file 'images/cg/y_cg1_base.png', which is not loadable.
+
+cgs.rpyc:232 Image y_cg1_base uses file 'images/cg/y_cg1_base.png', which is not loadable.
+
+cgs.rpyc:236 Image y_cg1_exp1 uses file 'images/cg/y_cg1_exp1.png', which is not loadable.
+
+cgs.rpyc:236 Image y_cg1_exp1 uses file 'images/cg/y_cg1_exp1.png', which is not loadable.
+
+cgs.rpyc:238 Image y_cg1_exp2 uses file 'images/cg/y_cg1_exp2.png', which is not loadable.
+
+cgs.rpyc:238 Image y_cg1_exp2 uses file 'images/cg/y_cg1_exp2.png', which is not loadable.
+
+cgs.rpyc:240 Image y_cg1_exp3 uses file 'images/cg/y_cg1_exp3.png', which is not loadable.
+
+cgs.rpyc:240 Image y_cg1_exp3 uses file 'images/cg/y_cg1_exp3.png', which is not loadable.
+
+cgs.rpyc:244 Image y_cg3_base uses file 'images/cg/y_cg3_base.png', which is not loadable.
+
+cgs.rpyc:244 Image y_cg3_base uses file 'images/cg/y_cg3_base.png', which is not loadable.
+
+cgs.rpyc:246 Image y_cg3_exp1 uses file 'images/cg/y_cg3_exp1.png', which is not loadable.
+
+cgs.rpyc:246 Image y_cg3_exp1 uses file 'images/cg/y_cg3_exp1.png', which is not loadable.
+
+cgs.rpyc:250 Image s_cg1 uses file 'images/cg/s_cg1.png', which is not loadable.
+
+cgs.rpyc:250 Image s_cg1 uses file 'images/cg/s_cg1.png', which is not loadable.
+
+cgs.rpyc:255 Image s_cg2_base1 uses file 'images/cg/s_cg2_base1.png', which is not loadable.
+
+cgs.rpyc:255 Image s_cg2_base1 uses file 'images/cg/s_cg2_base1.png', which is not loadable.
+
+cgs.rpyc:258 Image s_cg2_base2 uses file 'images/cg/s_cg2_base2.png', which is not loadable.
+
+cgs.rpyc:258 Image s_cg2_base2 uses file 'images/cg/s_cg2_base2.png', which is not loadable.
+
+cgs.rpyc:262 Image s_cg2_exp1 uses file 'images/cg/s_cg2_exp1.png', which is not loadable.
+
+cgs.rpyc:262 Image s_cg2_exp1 uses file 'images/cg/s_cg2_exp1.png', which is not loadable.
+
+cgs.rpyc:264 Image s_cg2_exp2 uses file 'images/cg/s_cg2_exp2.png', which is not loadable.
+
+cgs.rpyc:264 Image s_cg2_exp2 uses file 'images/cg/s_cg2_exp2.png', which is not loadable.
+
+cgs.rpyc:266 Image s_cg2_exp3 uses file 'images/cg/s_cg2_exp3.png', which is not loadable.
+
+cgs.rpyc:266 Image s_cg2_exp3 uses file 'images/cg/s_cg2_exp3.png', which is not loadable.
+
+cgs.rpyc:270 Image s_cg3 uses file 'images/cg/s_cg3.png', which is not loadable.
+
+cgs.rpyc:270 Image s_cg3 uses file 'images/cg/s_cg3.png', which is not loadable.
+
+cgs.rpyc:275 Image s_kill_bg uses file 'images/cg/s_kill_bg.png', which is not loadable.
+
+cgs.rpyc:275 Image s_kill_bg uses file 'images/cg/s_kill_bg.png', which is not loadable.
+
+cgs.rpyc:280 Image s_kill uses file 'images/cg/s_kill.png', which is not loadable.
+
+cgs.rpyc:280 Image s_kill uses file 'images/cg/s_kill.png', which is not loadable.
+
+cgs.rpyc:285 Image s_kill_bg2 uses file 'images/cg/s_kill_bg2.png', which is not loadable.
+
+cgs.rpyc:285 Image s_kill_bg2 uses file 'images/cg/s_kill_bg2.png', which is not loadable.
+
+cgs.rpyc:290 Image s_kill2 uses file 'images/cg/s_kill2.png', which is not loadable.
+
+cgs.rpyc:290 Image s_kill2 uses file 'images/cg/s_kill2.png', which is not loadable.
+
+cgs.rpyc:296 Image y_kill uses file 'images/cg/y_kill/1a.png', which is not loadable.
+
+cgs.rpyc:296 Image y_kill uses file 'images/cg/y_kill/3a.png', which is not loadable.
+
+cgs.rpyc:296 Image y_kill uses file 'images/cg/y_kill/3c.png', which is not loadable.
+
+cgs.rpyc:296 Image y_kill uses file 'images/cg/y_kill/3b.png', which is not loadable.
+
+cgs.rpyc:296 Image y_kill uses file 'images/cg/y_kill/2c.png', which is not loadable.
+
+cgs.rpyc:296 Image y_kill uses file 'images/cg/y_kill/2b.png', which is not loadable.
+
+cgs.rpyc:296 Image y_kill uses file 'images/cg/y_kill/2a.png', which is not loadable.
+
+cgs.rpyc:296 Image y_kill uses file 'images/cg/y_kill/1c.png', which is not loadable.
+
+cgs.rpyc:296 Image y_kill uses file 'images/cg/y_kill/1b.png', which is not loadable.
+
+cgs.rpyc:296 Image y_kill uses file 'images/cg/y_kill/1a.png', which is not loadable.
+
+cgs.rpyc:321 Image s_kill_bg_zoom uses file 'images/cg/s_kill_bg.png', which is not loadable.
+
+cgs.rpyc:321 Image s_kill_bg_zoom uses file 'images/cg/s_kill_bg.png', which is not loadable.
+
+cgs.rpyc:347 Image s_kill_zoom uses file 'images/cg/s_kill.png', which is not loadable.
+
+cgs.rpyc:347 Image s_kill_zoom uses file 'images/cg/s_kill.png', which is not loadable.
+
+cgs.rpyc:354 Image s_kill_bg2_zoom uses file 'images/cg/s_kill_bg2.png', which is not loadable.
+
+cgs.rpyc:354 Image s_kill_bg2_zoom uses file 'images/cg/s_kill_bg2.png', which is not loadable.
+
+cgs.rpyc:373 Image s_kill2_zoom uses file 'images/cg/s_kill2.png', which is not loadable.
+
+cgs.rpyc:373 Image s_kill2_zoom uses file 'images/cg/s_kill2.png', which is not loadable.
+
+ch_Act4.rpyc:222 u'sfx/fall.ogg' is not loadable
+
+ch_Act4.rpyc:286 u'sfx/fall.ogg' is not loadable
+
+ch_Act4.rpyc:334 u'<to 15.255>bgm/3g.ogg' is not loadable
+
+ch_Act4.rpyc:409 u'sfx/closet-open.ogg' is not loadable
+
+ch_Act4.rpyc:510 u'sfx/closet-close.ogg' is not loadable
+
+ch_Act4.rpyc:867 u'sfx/closet-open.ogg' is not loadable
+
+chapter0.rpyc:10 u'<loop 4.499>bgm/2.ogg' is not loadable
+
+chapter0.rpyc:80 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+chapter0.rpyc:212 u'sfx/fall.ogg' is not loadable
+
+chapter0.rpyc:264 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+chapter0.rpyc:385 One or more text tags were left open at the end of the string: 'i', 'i' (in "({i}Querendo se mostrar muito, né{i})?")
+
+chapter0.rpyc:623 u'<loop 9.938>bgm/8.ogg' is not loadable
+
+chapter_1.rpyc:8 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+chapter_1.rpyc:63 'sayroi 4m' is not an image.
+
+chapter_1.rpyc:155 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+chapter_1.rpyc:455 u'<loop 4.444>bgm/5.ogg' is not loadable
+
+chapter_1.rpyc:485 u'sfx/pageflip.ogg' is not loadable
+
+chapter_1.rpyc:509 u'sfx/pageflip.ogg' is not loadable
+
+chapter_1.rpyc:528 u'sfx/pageflip.ogg' is not loadable
+
+chapter_1.rpyc:589 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+chapter_1.rpyc:691 u'<loop 2.291>bgm/7.ogg' is not loadable
+
+chapter_1.rpyc:844 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+chapter_10.rpyc:130 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+chapter_11_12.rpyc:74 u'sfx/fall.ogg' is not loadable
+
+chapter_11_12.rpyc:290 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+chapter_13.rpyc:10 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+chapter_13.rpyc:64 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+chapter_13.rpyc:245 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+chapter_13.rpyc:296 Close text tag '/I' does not match open text tag 'i'. (in "{i}Quem é você e do que você tá falando? {/I}")
+
+chapter_14_15.rpyc:64 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+chapter_14_15.rpyc:121 'natsuki f21' is not an image.
+
+chapter_14_15.rpyc:485 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+chapter_16.rpyc:65 u'<loop 5.861>bgm/10.ogg' is not loadable
+
+chapter_16.rpyc:93 u'sfx/closet-open.ogg' is not loadable
+
+chapter_16.rpyc:307 u'sfx/fall.ogg' is not loadable
+
+chapter_16.rpyc:559 u'sfx/fall.ogg' is not loadable
+
+chapter_16.rpyc:571 u'sfx/fall.ogg' is not loadable
+
+chapter_16.rpyc:585 u'sfx/fall.ogg' is not loadable
+
+chapter_16.rpyc:607 u'sfx/fall.ogg' is not loadable
+
+chapter_2.rpyc:8 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+chapter_2.rpyc:15 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+chapter_2.rpyc:121 u'<loop 3.172>bgm/9.ogg' is not loadable
+
+chapter_2.rpyc:219 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+chapter_2.rpyc:454 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+chapter_2.rpyc:477 u'<loop 4.444>bgm/5.ogg' is not loadable
+
+chapter_2.rpyc:489 u'sfx/pageflip.ogg' is not loadable
+
+chapter_3.rpyc:7 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+chapter_3.rpyc:117 u'<loop 5.861>bgm/10.ogg' is not loadable
+
+chapter_3.rpyc:176 'corridor' is not an image.
+
+chapter_3.rpyc:192 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+chapter_3.rpyc:239 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+chapter_3.rpyc:286 u'<loop 3.172>bgm/9.ogg' is not loadable
+
+chapter_4.rpyc:42 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+chapter_4.rpyc:197 u'<loop 4.499>bgm/2.ogg' is not loadable
+
+chapter_4.rpyc:226 u'sfx/closet-open.ogg' is not loadable
+
+chapter_4.rpyc:229 u'<loop 9.938>bgm/8.ogg' is not loadable
+
+chapter_4.rpyc:230 'sayori_bedroom' is not an image.
+
+chapter_4.rpyc:247 'sayroi' is not an image.
+
+chapter_4.rpyc:272 'sayroi' is not an image.
+
+chapter_4.rpyc:325 u'<loop 5.861>bgm/10.ogg' is not loadable
+
+chapter_4.rpyc:357 'sayori_bedroom' is not an image.
+
+chapter_4.rpyc:450 u'<loop 9.938>bgm/8.ogg' is not loadable
+
+chapter_5.rpyc:91 u'sfx/fall.ogg' is not loadable
+
+chapter_5.rpyc:140 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+chapter_5.rpyc:144 Could not find image (yuri 2cf) corresponding to attributes on say statement.
+
+chapter_5.rpyc:200 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+chapter_5.rpyc:380 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+chapter_6.rpyc:49 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+chapter_6.rpyc:147 u'sfx/closet-open.ogg' is not loadable
+
+chapter_6.rpyc:200 'yuri a thide' is not an image.
+
+chapter_6.rpyc:240 u'sfx/closet-open.ogg' is not loadable
+
+chapter_7_8.rpyc:107 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+chapter_7_8.rpyc:149 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+chapter_7_8.rpyc:210 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+chapter_7_8.rpyc:227 u'<loop 4.499>bgm/2.ogg' is not loadable
+
+chapter_7_8.rpyc:239 u'sfx/closet-open.ogg' is not loadable
+
+chapter_7_8.rpyc:245 u'<loop 5.861>bgm/10.ogg' is not loadable
+
+chapter_7_8.rpyc:260 'sayori a h11' is not an image.
+
+chapter_7_8.rpyc:282 u'sfx/closet-close.ogg' is not loadable
+
+chapter_7_8.rpyc:407 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+chapter_9.rpyc:56 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+chapter_9.rpyc:145 u'sfx/closet-close.ogg' is not loadable
+
+credits.rpyc:4 Image credits_cg1 uses file 'images/cg/credits/1.png', which is not loadable.
+
+credits.rpyc:4 Image credits_cg1 uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:4 Image credits_cg1 uses file 'images/cg/credits/1.png', which is not loadable.
+
+credits.rpyc:4 Image credits_cg1 uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:10 Image credits_cg2 uses file 'images/cg/credits/2.png', which is not loadable.
+
+credits.rpyc:10 Image credits_cg2 uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:10 Image credits_cg2 uses file 'images/cg/credits/2.png', which is not loadable.
+
+credits.rpyc:16 Image credits_cg3 uses file 'images/cg/credits/3.png', which is not loadable.
+
+credits.rpyc:16 Image credits_cg3 uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:16 Image credits_cg3 uses file 'images/cg/credits/3.png', which is not loadable.
+
+credits.rpyc:22 Image credits_cg4 uses file 'images/cg/credits/4.png', which is not loadable.
+
+credits.rpyc:22 Image credits_cg4 uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:22 Image credits_cg4 uses file 'images/cg/credits/4.png', which is not loadable.
+
+credits.rpyc:28 Image credits_cg5 uses file 'images/cg/credits/5.png', which is not loadable.
+
+credits.rpyc:28 Image credits_cg5 uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:28 Image credits_cg5 uses file 'images/cg/credits/5.png', which is not loadable.
+
+credits.rpyc:34 Image credits_cg6 uses file 'images/cg/credits/6.png', which is not loadable.
+
+credits.rpyc:34 Image credits_cg6 uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:34 Image credits_cg6 uses file 'images/cg/credits/6.png', which is not loadable.
+
+credits.rpyc:40 Image credits_cg7 uses file 'images/cg/credits/7.png', which is not loadable.
+
+credits.rpyc:40 Image credits_cg7 uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:40 Image credits_cg7 uses file 'images/cg/credits/7.png', which is not loadable.
+
+credits.rpyc:46 Image credits_cg8 uses file 'images/cg/credits/8.png', which is not loadable.
+
+credits.rpyc:46 Image credits_cg8 uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:46 Image credits_cg8 uses file 'images/cg/credits/8.png', which is not loadable.
+
+credits.rpyc:52 Image credits_cg9 uses file 'images/cg/credits/9.png', which is not loadable.
+
+credits.rpyc:52 Image credits_cg9 uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:52 Image credits_cg9 uses file 'images/cg/credits/9.png', which is not loadable.
+
+credits.rpyc:58 Image credits_cg10 uses file 'images/cg/credits/10.png', which is not loadable.
+
+credits.rpyc:58 Image credits_cg10 uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:58 Image credits_cg10 uses file 'images/cg/credits/10.png', which is not loadable.
+
+credits.rpyc:64 Image credits_cg1_locked uses file 'images/cg/credits/1b.png', which is not loadable.
+
+credits.rpyc:64 Image credits_cg1_locked uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:64 Image credits_cg1_locked uses file 'images/cg/credits/1b.png', which is not loadable.
+
+credits.rpyc:70 Image credits_cg2_locked uses file 'images/cg/credits/2b.png', which is not loadable.
+
+credits.rpyc:70 Image credits_cg2_locked uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:70 Image credits_cg2_locked uses file 'images/cg/credits/2b.png', which is not loadable.
+
+credits.rpyc:76 Image credits_cg3_locked uses file 'images/cg/credits/3b.png', which is not loadable.
+
+credits.rpyc:76 Image credits_cg3_locked uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:76 Image credits_cg3_locked uses file 'images/cg/credits/3b.png', which is not loadable.
+
+credits.rpyc:82 Image credits_cg4_locked uses file 'images/cg/credits/4b.png', which is not loadable.
+
+credits.rpyc:82 Image credits_cg4_locked uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:82 Image credits_cg4_locked uses file 'images/cg/credits/4b.png', which is not loadable.
+
+credits.rpyc:88 Image credits_cg5_locked uses file 'images/cg/credits/5b.png', which is not loadable.
+
+credits.rpyc:88 Image credits_cg5_locked uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:88 Image credits_cg5_locked uses file 'images/cg/credits/5b.png', which is not loadable.
+
+credits.rpyc:94 Image credits_cg6_locked uses file 'images/cg/credits/6b.png', which is not loadable.
+
+credits.rpyc:94 Image credits_cg6_locked uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:94 Image credits_cg6_locked uses file 'images/cg/credits/6b.png', which is not loadable.
+
+credits.rpyc:100 Image credits_cg7_locked uses file 'images/cg/credits/7b.png', which is not loadable.
+
+credits.rpyc:100 Image credits_cg7_locked uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:100 Image credits_cg7_locked uses file 'images/cg/credits/7b.png', which is not loadable.
+
+credits.rpyc:106 Image credits_cg8_locked uses file 'images/cg/credits/8b.png', which is not loadable.
+
+credits.rpyc:106 Image credits_cg8_locked uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:106 Image credits_cg8_locked uses file 'images/cg/credits/8b.png', which is not loadable.
+
+credits.rpyc:112 Image credits_cg9_locked uses file 'images/cg/credits/9b.png', which is not loadable.
+
+credits.rpyc:112 Image credits_cg9_locked uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:112 Image credits_cg9_locked uses file 'images/cg/credits/9b.png', which is not loadable.
+
+credits.rpyc:118 Image credits_cg10_locked uses file 'images/cg/credits/10b.png', which is not loadable.
+
+credits.rpyc:118 Image credits_cg10_locked uses file 'images/menu/notfound.png', which is not loadable.
+
+credits.rpyc:118 Image credits_cg10_locked uses file 'images/cg/credits/10b.png', which is not loadable.
+
+credits.rpyc:124 Image credits_cg1_clearall uses file 'images/cg/credits/1.png', which is not loadable.
+
+credits.rpyc:128 Image credits_cg2_clearall uses file 'images/cg/credits/2.png', which is not loadable.
+
+credits.rpyc:132 Image credits_cg3_clearall uses file 'images/cg/credits/3.png', which is not loadable.
+
+credits.rpyc:136 Image credits_cg4_clearall uses file 'images/cg/credits/4.png', which is not loadable.
+
+credits.rpyc:140 Image credits_cg5_clearall uses file 'images/cg/credits/5.png', which is not loadable.
+
+credits.rpyc:144 Image credits_cg6_clearall uses file 'images/cg/credits/6.png', which is not loadable.
+
+credits.rpyc:148 Image credits_cg7_clearall uses file 'images/cg/credits/7.png', which is not loadable.
+
+credits.rpyc:152 Image credits_cg8_clearall uses file 'images/cg/credits/8.png', which is not loadable.
+
+credits.rpyc:156 Image credits_cg9_clearall uses file 'images/cg/credits/9.png', which is not loadable.
+
+credits.rpyc:160 Image credits_cg10_clearall uses file 'images/cg/credits/10.png', which is not loadable.
+
+credits.rpyc:172 Image credits_ts uses file 'images/bg/splash-white.png', which is not loadable.
+
+credits.rpyc:172 Image credits_ts uses file 'images/bg/splash-white.png', which is not loadable.
+
+credits.rpyc:388 u'bgm/end-voice.ogg' is not loadable
+
+credits.rpyc:450 u'<to 50.0>bgm/credits.ogg' is not loadable
+
+credits.rpyc:488 u'<from 50.0>bgm/credits.ogg' is not loadable
+
+credits.rpyc:621 u'sfx/pageflip.ogg' is not loadable
+
+definitions.rpyc:174 Image bg yuri_house_interior1 uses file 'mod_assets/yurihouseinterior1.png', which is not loadable.
+
+definitions.rpyc:211 Image bg splash3 uses file 'mod_assets/Hospital_splash.png', which is not loadable.
+
+definitions.rpyc:971 Image n_moving_mouth uses file 'images/natsuki/mouth.png', which is not loadable.
+
+definitions.rpyc:971 Image n_moving_mouth uses file 'images/natsuki/mouth.png', which is not loadable.
+
+definitions.rpyc:1055 Image n_blackeyes uses file 'images/natsuki/blackeyes.png', which is not loadable.
+
+definitions.rpyc:1056 Image n_eye uses file 'images/natsuki/eye.png', which is not loadable.
+
+definitions.rpyc:1336 Image y_glitch_head uses file 'images/yuri/za.png', which is not loadable.
+
+definitions.rpyc:1336 Image y_glitch_head uses file 'images/yuri/zb.png', which is not loadable.
+
+definitions.rpyc:1336 Image y_glitch_head uses file 'images/yuri/zc.png', which is not loadable.
+
+definitions.rpyc:1336 Image y_glitch_head uses file 'images/yuri/zd.png', which is not loadable.
+
+definitions.rpyc:1336 Image y_glitch_head uses file 'images/yuri/za.png', which is not loadable.
+
+definitions.rpyc:1336 Image y_glitch_head uses file 'images/yuri/zb.png', which is not loadable.
+
+definitions.rpyc:1336 Image y_glitch_head uses file 'images/yuri/zc.png', which is not loadable.
+
+definitions.rpyc:1336 Image y_glitch_head uses file 'images/yuri/zd.png', which is not loadable.
+
+definitions.rpyc:1645 'define i' replaces a Ren'Py built-in name, which may cause problems.
+
+effects.rpyc:350 Image bsod_1 uses file 'images/bg/bsod.png', which is not loadable.
+
+effects.rpyc:350 Image bsod_1 uses file 'images/bg/bsod.png', which is not loadable.
+
+effects.rpyc:362 Image bsod uses file 'images/bg/bsod.png', which is not loadable.
+
+options.rpyc:21 define gui.show_name already defined at gui.rpyc:95
+
+poems.rpyc:951 Image paper uses file 'images/bg/poem.jpg', which is not loadable.
+
+poems.rpyc:954 Image paper_glitch uses file 'images/bg/poem-glitch2.png', which is not loadable.
+
+poems.rpyc:954 Image paper_glitch uses file 'images/bg/poem-glitch2.png', which is not loadable.
+
+poems.rpyc:954 Image paper_glitch uses file 'images/bg/poem-glitch1.png', which is not loadable.
+
+poems.rpyc:955 Image paper_glitch1 uses file 'images/bg/poem-glitch1.png', which is not loadable.
+
+poems.rpyc:956 Image paper_glitch2 uses file 'images/bg/poem-glitch2.png', which is not loadable.
+
+poems.rpyc:1085 u'sfx/pageflip.ogg' is not loadable
+
+poems_special.rpyc:22 u'sfx/pageflip.ogg' is not loadable
+
+poems_special.rpyc:29 u'sfx/pageflip.ogg' is not loadable
+
+poems_special.rpyc:32 u'sfx/giggle.ogg' is not loadable
+
+poems_special.rpyc:37 u'sfx/pageflip.ogg' is not loadable
+
+poems_special.rpyc:44 u'sfx/pageflip.ogg' is not loadable
+
+poems_special.rpyc:51 u'sfx/pageflip.ogg' is not loadable
+
+poems_special.rpyc:58 u'sfx/pageflip.ogg' is not loadable
+
+poems_special.rpyc:65 u'sfx/pageflip.ogg' is not loadable
+
+poems_special.rpyc:74 u'sfx/pageflip.ogg' is not loadable
+
+poems_special.rpyc:81 u'sfx/pageflip.ogg' is not loadable
+
+poems_special.rpyc:88 u'sfx/pageflip.ogg' is not loadable
+
+poems_special.rpyc:95 u'sfx/pageflip.ogg' is not loadable
+
+screens.rpyc:355 define config.narrator_menu already defined at screens.rpyc:312
+
+script-ch0.rpyc:5 u'<loop 4.499>bgm/2.ogg' is not loadable
+
+script-ch0.rpyc:124 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+script-ch1.rpyc:6 u'<loop 4.499>bgm/2.ogg' is not loadable
+
+script-ch1.rpyc:166 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+script-ch1.rpyc:249 u'<loop 2.291>bgm/7.ogg' is not loadable
+
+script-ch1.rpyc:427 u'<loop 9.938>bgm/8.ogg' is not loadable
+
+script-ch1.rpyc:570 u'<loop 9.938>bgm/8.ogg' is not loadable
+
+script-ch1.rpyc:714 u'<loop 2.291>bgm/7.ogg' is not loadable
+
+script-ch1.rpyc:733 u'<loop 9.938>bgm/8.ogg' is not loadable
+
+script-ch10.rpyc:10 u'bgm/2g.ogg' is not loadable
+
+script-ch10.rpyc:11 u'<from 4.499 loop 4.499>bgm/2.ogg' is not loadable
+
+script-ch2.rpyc:6 u'<loop 4.499>bgm/2.ogg' is not loadable
+
+script-ch2.rpyc:120 u'sfx/slap.ogg' is not loadable
+
+script-ch2.rpyc:350 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+script-ch2.rpyc:780 u'<loop 9.938>bgm/8.ogg' is not loadable
+
+script-ch20.rpyc:4 u'<loop 4.499>bgm/2.ogg' is not loadable
+
+script-ch20.rpyc:11 u'<loop 4.499>bgm/2.ogg' is not loadable
+
+script-ch20.rpyc:39 u'sfx/s_kill_glitch1.ogg' is not loadable
+
+script-ch20.rpyc:74 u'sfx/s_kill_glitch1.ogg' is not loadable
+
+script-ch20.rpyc:129 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+script-ch21.rpyc:4 u'<loop 4.492>bgm/2g2.ogg' is not loadable
+
+script-ch21.rpyc:98 u'<to 15.255>bgm/3g.ogg' is not loadable
+
+script-ch21.rpyc:99 u'<from 15.255 loop 4.618>bgm/3.ogg' is not loadable
+
+script-ch21.rpyc:182 u'<loop 4.316 to 12.453>bgm/7.ogg' is not loadable
+
+script-ch21.rpyc:221 u'<loop 31.880>bgm/7g.ogg' is not loadable
+
+script-ch21.rpyc:296 u'sfx/s_kill_glitch1.ogg' is not loadable
+
+script-ch21.rpyc:444 u'<loop 0>bgm/g1.ogg' is not loadable
+
+script-ch22.rpyc:1 Image yuri half uses file 'images/yuri/1l.png', which is not loadable.
+
+script-ch22.rpyc:2 Image yuri_half2 uses file 'images/yuri/1r.png', which is not loadable.
+
+script-ch22.rpyc:2 Image yuri_half2 uses file 'images/yuri/1r.png', which is not loadable.
+
+script-ch22.rpyc:12 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+script-ch22.rpyc:258 unable to evaluate filename u'"<from " + str(currentpos) + " loop 10.893>bgm/6.ogg"'
+
+script-ch22.rpyc:327 u'<loop 4.618>bgm/3g2.ogg' is not loadable
+
+script-ch22.rpyc:329 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+script-ch22.rpyc:381 unable to evaluate filename u'"<from " + str(currentpos) + " loop 4.618>bgm/3.ogg"'
+
+script-ch22.rpyc:428 u'<loop 3.172>bgm/9.ogg' is not loadable
+
+script-ch22.rpyc:518 unable to evaluate filename u'"<from " + str(currentpos) + " loop 1.532>bgm/9g.ogg"'
+
+script-ch22.rpyc:522 unable to evaluate filename u'"<from " + str(currentpos) + " loop 3.172>bgm/9.ogg"'
+
+script-ch22.rpyc:535 unable to evaluate filename u'"<from " + str(currentpos) + " loop 1.532>bgm/9g.ogg"'
+
+script-ch22.rpyc:541 u'sfx/stab.ogg' is not loadable
+
+script-ch22.rpyc:546 unable to evaluate filename u'"<from " + str(currentpos) + " loop 3.172>bgm/9.ogg"'
+
+script-ch23.rpyc:1 Image noface1 uses file 'images/sayori/noface1.png', which is not loadable.
+
+script-ch23.rpyc:1 Image noface1 uses file 'images/sayori/noface1b.png', which is not loadable.
+
+script-ch23.rpyc:1 Image noface1 uses file 'images/sayori/noface1.png', which is not loadable.
+
+script-ch23.rpyc:1 Image noface1 uses file 'images/sayori/noface1b.png', which is not loadable.
+
+script-ch23.rpyc:22 Image noface2 uses file 'images/sayori/noface2.png', which is not loadable.
+
+script-ch23.rpyc:22 Image noface2 uses file 'images/sayori/noface2.png', which is not loadable.
+
+script-ch23.rpyc:33 u'sfx/gnid.ogg' is not loadable
+
+script-ch23.rpyc:42 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+script-ch23.rpyc:265 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+script-ch23.rpyc:434 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+script-ch23.rpyc:508 u'<loop 0>bgm/10-yuri.ogg' is not loadable
+
+script-ch23.rpyc:582 u'sfx/yuri-kill.ogg' is not loadable
+
+script-ch23.rpyc:617 u'sfx/fall.ogg' is not loadable
+
+script-ch23.rpyc:641 u'<loop 43.572>bgm/6s.ogg' is not loadable
+
+script-ch23.rpyc:672 u'<loop 43.572>bgm/6s.ogg' is not loadable
+
+script-ch3.rpyc:4 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+script-ch3.rpyc:209 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+script-ch3.rpyc:290 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+script-ch3.rpyc:383 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+script-ch3.rpyc:402 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+script-ch3.rpyc:711 u'<loop 2.291>bgm/7.ogg' is not loadable
+
+script-ch3.rpyc:779 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+script-ch3.rpyc:926 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+script-ch3.rpyc:1121 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+script-ch30.rpyc:6 Image mask_child uses file 'images/cg/monika/child_2.png', which is not loadable.
+
+script-ch30.rpyc:6 Image mask_child uses file 'images/cg/monika/child_2.png', which is not loadable.
+
+script-ch30.rpyc:10 Image mask_mask uses file 'images/cg/monika/mask.png', which is not loadable.
+
+script-ch30.rpyc:10 Image mask_mask uses file 'images/cg/monika/mask.png', which is not loadable.
+
+script-ch30.rpyc:14 Image mask_mask_flip uses file 'images/cg/monika/mask.png', which is not loadable.
+
+script-ch30.rpyc:19 Image maskb uses file 'images/cg/monika/maskb.png', which is not loadable.
+
+script-ch30.rpyc:19 Image maskb uses file 'images/cg/monika/maskb.png', which is not loadable.
+
+script-ch30.rpyc:28 Image mask_2 uses file 'images/cg/monika/mask_2.png', which is not loadable.
+
+script-ch30.rpyc:28 Image mask_2 uses file 'images/cg/monika/mask_2.png', which is not loadable.
+
+script-ch30.rpyc:36 Image mask_3 uses file 'images/cg/monika/mask_3.png', which is not loadable.
+
+script-ch30.rpyc:36 Image mask_3 uses file 'images/cg/monika/mask_3.png', which is not loadable.
+
+script-ch30.rpyc:44 Image monika_room uses file 'images/cg/monika/monika_room.png', which is not loadable.
+
+script-ch30.rpyc:45 Image monika_room_highlight uses file 'images/cg/monika/monika_room_highlight.png', which is not loadable.
+
+script-ch30.rpyc:45 Image monika_room_highlight uses file 'images/cg/monika/monika_room_highlight.png', which is not loadable.
+
+script-ch30.rpyc:48 Image monika_bg uses file 'images/cg/monika/monika_bg.png', which is not loadable.
+
+script-ch30.rpyc:49 Image monika_bg_highlight uses file 'images/cg/monika/monika_bg_highlight.png', which is not loadable.
+
+script-ch30.rpyc:49 Image monika_bg_highlight uses file 'images/cg/monika/monika_bg_highlight.png', which is not loadable.
+
+script-ch30.rpyc:52 Image monika_scare uses file 'images/cg/monika/monika_scare.png', which is not loadable.
+
+script-ch30.rpyc:54 Image monika_body_glitch1 uses file 'images/cg/monika/monika_glitch1.png', which is not loadable.
+
+script-ch30.rpyc:54 Image monika_body_glitch1 uses file 'images/cg/monika/monika_glitch2.png', which is not loadable.
+
+script-ch30.rpyc:54 Image monika_body_glitch1 uses file 'images/cg/monika/monika_glitch1.png', which is not loadable.
+
+script-ch30.rpyc:54 Image monika_body_glitch1 uses file 'images/cg/monika/monika_glitch2.png', which is not loadable.
+
+script-ch30.rpyc:54 Image monika_body_glitch1 uses file 'images/cg/monika/monika_glitch1.png', which is not loadable.
+
+script-ch30.rpyc:54 Image monika_body_glitch1 uses file 'images/cg/monika/monika_glitch2.png', which is not loadable.
+
+script-ch30.rpyc:54 Image monika_body_glitch1 uses file 'images/cg/monika/monika_glitch1.png', which is not loadable.
+
+script-ch30.rpyc:54 Image monika_body_glitch1 uses file 'images/cg/monika/monika_glitch2.png', which is not loadable.
+
+script-ch30.rpyc:54 Image monika_body_glitch1 uses file 'images/cg/monika/monika_glitch1.png', which is not loadable.
+
+script-ch30.rpyc:54 Image monika_body_glitch1 uses file 'images/cg/monika/monika_glitch2.png', which is not loadable.
+
+script-ch30.rpyc:71 Image monika_body_glitch2 uses file 'images/cg/monika/monika_glitch3.png', which is not loadable.
+
+script-ch30.rpyc:71 Image monika_body_glitch2 uses file 'images/cg/monika/monika_glitch4.png', which is not loadable.
+
+script-ch30.rpyc:71 Image monika_body_glitch2 uses file 'images/cg/monika/monika_glitch3.png', which is not loadable.
+
+script-ch30.rpyc:71 Image monika_body_glitch2 uses file 'images/cg/monika/monika_glitch4.png', which is not loadable.
+
+script-ch30.rpyc:71 Image monika_body_glitch2 uses file 'images/cg/monika/monika_glitch3.png', which is not loadable.
+
+script-ch30.rpyc:71 Image monika_body_glitch2 uses file 'images/cg/monika/monika_glitch4.png', which is not loadable.
+
+script-ch30.rpyc:71 Image monika_body_glitch2 uses file 'images/cg/monika/monika_glitch3.png', which is not loadable.
+
+script-ch30.rpyc:71 Image monika_body_glitch2 uses file 'images/cg/monika/monika_glitch4.png', which is not loadable.
+
+script-ch30.rpyc:71 Image monika_body_glitch2 uses file 'images/cg/monika/monika_glitch3.png', which is not loadable.
+
+script-ch30.rpyc:71 Image monika_body_glitch2 uses file 'images/cg/monika/monika_glitch4.png', which is not loadable.
+
+script-ch30.rpyc:89 Image room_glitch uses file 'images/cg/monika/monika_bg_glitch.png', which is not loadable.
+
+script-ch30.rpyc:151 Image splash-glitch2 uses file 'images/bg/splash-glitch2.png', which is not loadable.
+
+script-ch30.rpyc:168 u'bgm/monika-start.ogg' is not loadable
+
+script-ch30.rpyc:190 u'<loop 0>bgm/m1.ogg' is not loadable
+
+script-ch30.rpyc:296 u'<loop 0>bgm/m1.ogg' is not loadable
+
+script-ch30.rpyc:357 u'<loop 0>bgm/m1.ogg' is not loadable
+
+script-ch30.rpyc:423 u'<to 0.75>sfx/mscare.ogg' is not loadable
+
+script-ch30.rpyc:453 u'<loop 0>bgm/m1.ogg' is not loadable
+
+script-ch30.rpyc:491 u'sfx/s_kill_glitch1.ogg' is not loadable
+
+script-ch30.rpyc:510 u'sfx/s_kill_glitch1.ogg' is not loadable
+
+script-ch30.rpyc:536 u'<to 1.5>sfx/interference.ogg' is not loadable
+
+script-ch30.rpyc:571 u'sfx/monikapound.ogg' is not loadable
+
+script-ch30.rpyc:626 u'<from 0.69>sfx/monikapound.ogg' is not loadable
+
+script-ch30.rpyc:683 u'<loop 6.424>bgm/monika-end.ogg' is not loadable
+
+script-ch30.rpyc:764 u'<loop 0>bgm/m1.ogg' is not loadable
+
+script-ch4.rpyc:6 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+script-ch4.rpyc:46 u'<loop 5.861>bgm/10.ogg' is not loadable
+
+script-ch4.rpyc:284 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+script-ch4.rpyc:697 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+script-ch4.rpyc:1087 'bedroom' is not an image.
+
+script-ch4.rpyc:1094 'bedroom' is not an image.
+
+script-ch4.rpyc:1219 u'<loop 5.861>bgm/10.ogg' is not loadable
+
+script-ch40.rpyc:34 u'<loop 4.499>bgm/2.ogg' is not loadable
+
+script-ch40.rpyc:106 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+script-ch40.rpyc:447 u'<loop 0>bgm/heartbeat.ogg' is not loadable
+
+script-ch40.rpyc:469 u'sfx/s_kill_glitch1.ogg' is not loadable
+
+script-ch40.rpyc:487 u'sfx/s_kill_glitch1.ogg' is not loadable
+
+script-ch40.rpyc:506 u'sfx/s_kill_glitch1.ogg' is not loadable
+
+script-ch40.rpyc:526 u'sfx/s_kill_glitch1.ogg' is not loadable
+
+script-ch40.rpyc:542 u'sfx/s_kill_glitch1.ogg' is not loadable
+
+script-ch40.rpyc:552 u'<loop 6.424>bgm/monika-end.ogg' is not loadable
+
+script-ch5.rpyc:5 Image splash_glitch uses file 'images/bg/splash-glitch.png', which is not loadable.
+
+script-ch5.rpyc:5 Image splash_glitch uses file 'images/bg/splash-glitch.png', which is not loadable.
+
+script-ch5.rpyc:226 u'<loop 36.782>bgm/d.ogg' is not loadable
+
+script-ch5.rpyc:236 u'sfx/s_kill_glitch1.ogg' is not loadable
+
+script-ch5.rpyc:264 u'sfx/s_kill_glitch1.ogg' is not loadable
+
+script-ch5.rpyc:270 u'sfx/s_kill_glitch1.ogg' is not loadable
+
+script-exclusives-natsuki.rpyc:8 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+script-exclusives-natsuki.rpyc:279 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+script-exclusives-natsuki.rpyc:437 u'<loop 2.291>bgm/7.ogg' is not loadable
+
+script-exclusives-natsuki.rpyc:477 u'sfx/fall2.ogg' is not loadable
+
+script-exclusives-natsuki.rpyc:484 u'<loop 9.938>bgm/8.ogg' is not loadable
+
+script-exclusives-natsuki.rpyc:545 u'<loop 3.172>bgm/9.ogg' is not loadable
+
+script-exclusives-natsuki.rpyc:619 u'<loop 9.938>bgm/8.ogg' is not loadable
+
+script-exclusives-sayori.rpyc:5 u'<loop 4.499>bgm/2.ogg' is not loadable
+
+script-exclusives-sayori.rpyc:241 u'<loop 4.499>bgm/2.ogg' is not loadable
+
+script-exclusives-sayori.rpyc:360 u'sfx/smack.ogg' is not loadable
+
+script-exclusives-sayori.rpyc:421 u'<loop 3.172>bgm/9.ogg' is not loadable
+
+script-exclusives-sayori.rpyc:504 u'<loop 9.938>bgm/8.ogg' is not loadable
+
+script-exclusives-yuri.rpyc:9 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+script-exclusives-yuri.rpyc:249 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+script-exclusives-yuri.rpyc:341 u'<loop 3.172>bgm/9.ogg' is not loadable
+
+script-exclusives-yuri.rpyc:375 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+script-exclusives-yuri.rpyc:559 u'<loop 4.618>bgm/3.ogg' is not loadable
+
+script-exclusives2-natsuki.rpyc:75 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+script-exclusives2-natsuki.rpyc:257 u'sfx/fall.ogg' is not loadable
+
+script-exclusives2-natsuki.rpyc:268 u'<loop 10.893>bgm/6g.ogg' is not loadable
+
+script-exclusives2-yuri.rpyc:9 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+script-exclusives2-yuri.rpyc:101 u'sfx/glitch3.ogg' is not loadable
+
+script-exclusives2-yuri.rpyc:264 u'<loop 10.893>bgm/6.ogg' is not loadable
+
+script-exclusives2-yuri.rpyc:330 unable to evaluate filename u'"<from " + str(currentpos) + " loop 10.893>bgm/6o.ogg"'
+
+script-exclusives2-yuri.rpyc:353 u'<to 39.817 loop 0>bgm/6r.ogg' is not loadable
+
+script-exclusives2-yuri.rpyc:392 u'<to 39.817 loop 0>bgm/6r.ogg' is not loadable
+
+script-exclusives2-yuri.rpyc:550 u'sfx/closet-close.ogg' is not loadable
+
+script-exclusives2-yuri.rpyc:559 u'<loop 0>bgm/heartbeat.ogg' is not loadable
+
+script-exclusives2-yuri.rpyc:577 u'sfx/closet-open.ogg' is not loadable
+
+script-exclusives2-yuri.rpyc:600 u'<loop 10.893>bgm/6g.ogg' is not loadable
+
+script-exclusives2-yuri.rpyc:612 u'<loop 0>bgm/g1.ogg' is not loadable
+
+script-exclusives2-yuri.rpyc:613 One or more text tags were left open at the end of the string: 'cps' (in "{cps=70}[gtext]{nw}")
+
+script-exclusives2-yuri.rpyc:648 u'<loop 3.172>bgm/9.ogg' is not loadable
+
+script-exclusives2-yuri.rpyc:680 u'<loop 0>bgm/heartbeat.ogg' is not loadable
+
+script-exclusives2-yuri.rpyc:820 u'<loop 4.444>bgm/5.ogg' is not loadable
+
+script-poemgame.rpyc:188 u'<loop 0>bgm/ghostmenu.ogg' is not loadable
+
+script-poemgame.rpyc:190 u'<loop 19.451>bgm/4.ogg' is not loadable
+
+script-poemgame.rpyc:322 u'sfx/eyes.ogg' is not loadable
+
+script-poemgame.rpyc:347 Image bg eyes_move uses file 'images/bg/eyes.png', which is not loadable.
+
+script-poemgame.rpyc:347 Image bg eyes_move uses file 'images/bg/eyes.png', which is not loadable.
+
+script-poemgame.rpyc:362 Image bg eyes uses file 'images/bg/eyes.png', which is not loadable.
+
+script-poemresponses.rpyc:15 u'<loop 4.444>bgm/5.ogg' is not loadable
+
+script-poemresponses.rpyc:715 u'sfx/stab.ogg' is not loadable
+
+script-poemresponses.rpyc:748 unable to evaluate filename u'"<from " + str(currentpos) + " loop 4.444>bgm/5.ogg"'
+
+script-poemresponses.rpyc:1728 u'<loop 3.172>bgm/9.ogg' is not loadable
+
+script-poemresponses.rpyc:2209 u'<loop 3.172>bgm/9.ogg' is not loadable
+
+script-poemresponses.rpyc:2237 u'<loop 3.172>bgm/9.ogg' is not loadable
+
+script-poemresponses2.rpyc:35 u'sfx/glitch2.ogg' is not loadable
+
+script-poemresponses2.rpyc:127 u'sfx/crack.ogg' is not loadable
+
+script-poemresponses2.rpyc:136 u'sfx/run.ogg' is not loadable
+
+script-poemresponses2.rpyc:186 u'<loop 22.073>bgm/1.ogg' is not loadable
+
+script-poemresponses2.rpyc:192 u'<loop 4.444>bgm/5.ogg' is not loadable
+
+script-poemresponses2.rpyc:209 u'<loop 4.444>bgm/5.ogg' is not loadable
+
+script-poemresponses2.rpyc:230 u'sfx/pageflip.ogg' is not loadable
+
+script-poemresponses2.rpyc:232 u'<loop 0>bgm/g2.ogg' is not loadable
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise1.jpg', which is not loadable.
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise2.jpg', which is not loadable.
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise3.jpg', which is not loadable.
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise4.jpg', which is not loadable.
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise1.jpg', which is not loadable.
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise2.jpg', which is not loadable.
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise3.jpg', which is not loadable.
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise4.jpg', which is not loadable.
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise1.jpg', which is not loadable.
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise2.jpg', which is not loadable.
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise3.jpg', which is not loadable.
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise4.jpg', which is not loadable.
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise1.jpg', which is not loadable.
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise2.jpg', which is not loadable.
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise3.jpg', which is not loadable.
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise4.jpg', which is not loadable.
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise1.jpg', which is not loadable.
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise2.jpg', which is not loadable.
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise3.jpg', which is not loadable.
+
+transforms.rpyc:334 Image noise uses file 'images/bg/noise4.jpg', which is not loadable.
+
+transforms.rpyc:382 Image vignette uses file 'images/bg/vignette.png', which is not loadable.
+
+transforms.rpyc:382 Image vignette uses file 'images/bg/vignette.png', which is not loadable.
+
+
+Statistics:
+
+The game contains 18,498 dialogue blocks, containing 131,099 words and 707,855
+characters, for an average of 7.1 words and 38 characters per block.
+
+The game contains 29 menus, 1,281 images, and 28 screens.
+
+
+Lint is not a substitute for thorough testing. Remember to update Ren'Py
+before releasing. New releases fix bugs and improve compatibility.
