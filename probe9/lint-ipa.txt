@@ -1,0 +1,40 @@
+
+Full traceback:
+  File "game/initextract.rpyc", line 5, in script
+    øÉ¯AĞëNkafé›½DZb¥ ÷È°Ü&öd'ùÔ<
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
+    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
+    exec(bytecode, globals, locals)
+  File "game/initextract.rpy", line 18, in <module>
+  File "game/initextract.rpy", line 12, in create_directory
+  File "python-packages/distutils/dir_util.py", line 76, in mkpath
+DistutilsFileError: could not create '/sdcard': Permission denied
+
+While running game code:
+  File "game/initextract.rpy", line 18, in <module>
+  File "game/initextract.rpy", line 12, in create_directory
+DistutilsFileError: could not create '/sdcard': Permission denied
+
+Full traceback:
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/bootstrap.py", line 331, in bootstrap
+    renpy.main.main()
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 560, in main
+    renpy.game.context().run(node)
+  File "game/initextract.rpyc", line 5, in script
+    øÉ¯AĞëNkafé›½DZb¥ ÷È°Ü&öd'ùÔ<
+  File "game/initextract.rpyc", line 5, in script
+    øÉ¯AĞëNkafé›½DZb¥ ÷È°Ü&öd'ùÔ<
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
+    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
+    exec(bytecode, globals, locals)
+  File "game/initextract.rpy", line 18, in <module>
+  File "game/initextract.rpy", line 12, in create_directory
+  File "python-packages/distutils/dir_util.py", line 76, in mkpath
+DistutilsFileError: could not create '/sdcard': Permission denied
+
+While running game code:
+  File "game/initextract.rpy", line 18, in <module>
+  File "game/initextract.rpy", line 12, in create_directory
+DistutilsFileError: could not create '/sdcard': Permission denied
