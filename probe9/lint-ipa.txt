@@ -1,40 +1,36 @@
 
 Full traceback:
-  File "game/initextract.rpyc", line 5, in script
-    ¯…ØA–ÎNkafÈõΩDZb•ç ˜»é∞‹&ˆd'Å˘‘<
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
-    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
-    exec(bytecode, globals, locals)
-  File "game/initextract.rpy", line 18, in <module>
-  File "game/initextract.rpy", line 12, in create_directory
-  File "python-packages/distutils/dir_util.py", line 76, in mkpath
-DistutilsFileError: could not create '/sdcard': Permission denied
-
-While running game code:
-  File "game/initextract.rpy", line 18, in <module>
-  File "game/initextract.rpy", line 12, in create_directory
-DistutilsFileError: could not create '/sdcard': Permission denied
-
-Full traceback:
   File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/bootstrap.py", line 331, in bootstrap
     renpy.main.main()
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 560, in main
-    renpy.game.context().run(node)
-  File "game/initextract.rpyc", line 5, in script
-    ¯…ØA–ÎNkafÈõΩDZb•ç ˜»é∞‹&ˆd'Å˘‘<
-  File "game/initextract.rpyc", line 5, in script
-    ¯…ØA–ÎNkafÈõΩDZb•ç ˜»é∞‹&ˆd'Å˘‘<
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
-    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
-    exec(bytecode, globals, locals)
-  File "game/initextract.rpy", line 18, in <module>
-  File "game/initextract.rpy", line 12, in create_directory
-  File "python-packages/distutils/dir_util.py", line 76, in mkpath
-DistutilsFileError: could not create '/sdcard': Permission denied
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 662, in main
+    run(restart)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 97, in run
+    renpy.display.screen.prepare_screens()
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/screen.py", line 955, in prepare_screens
+    s.ast.prepare_screen()
+  File "game/screens.rpy", line 241, in prepare_screen
+  File "game/screens.rpy", line 241, in prepare
+  File "game/screens.rpy", line 246, in prepare
+  File "game/screens.rpy", line 246, in prepare
+  File "game/screens.rpy", line 248, in prepare
+  File "game/screens.rpy", line 248, in prepare
+  File "game/screens.rpy", line 257, in prepare
+  File "game/screens.rpy", line 257, in prepare
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2269, in py_eval_bytecode
+    return eval(bytecode, globals, locals)
+  File "game/screens.rpy", line 257, in <module>
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 1207, in __init__
+    raise TypeError("object() takes no parameters.")
+TypeError: object() takes no parameters.
 
-While running game code:
-  File "game/initextract.rpy", line 18, in <module>
-  File "game/initextract.rpy", line 12, in create_directory
-DistutilsFileError: could not create '/sdcard': Permission denied
+After initialization, but before game start.
+  File "game/screens.rpy", line 241, in prepare_screen
+  File "game/screens.rpy", line 241, in prepare
+  File "game/screens.rpy", line 246, in prepare
+  File "game/screens.rpy", line 246, in prepare
+  File "game/screens.rpy", line 248, in prepare
+  File "game/screens.rpy", line 248, in prepare
+  File "game/screens.rpy", line 257, in prepare
+  File "game/screens.rpy", line 257, in prepare
+  File "game/screens.rpy", line 257, in <module>
+TypeError: object() takes no parameters.
