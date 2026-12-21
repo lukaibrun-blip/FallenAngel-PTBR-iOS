@@ -84,6 +84,10 @@ jobs:
 
           cp -a work/jogo/. "$game/"
 
+          # O initextract.rpyc do APK e' do Android: ele cria pastas em
+          # /sdcard no init e derruba o jogo no iOS (Permission denied).
+          rm -f "$game/initextract.rpyc"
+
           # Os .chr ficam em characters/, uma pasta acima de game/, como na base.
           mkdir -p "$APP/base/characters"
           for chr in "$game"/*.chr; do
@@ -203,6 +207,7 @@ jobs:
           cp -a "$APP/base/game" work/proj/game
           find work/proj/game -maxdepth 1 -type f \( -name "*.rpyc" -o -name "*.rpy" -o -name "*.rpa" \) -delete
           cp -a work/jogo/. work/proj/game/
+          rm -f work/proj/game/initextract.rpyc
           cp tools/ios_fix_salvation.rpy work/proj/game/zz_ios_fix_salvation.rpy
           ls -l work/proj/game | head -25
 
