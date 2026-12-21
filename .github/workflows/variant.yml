@@ -1,0 +1,159 @@
+name: Variant probe
+
+# Mede o jogo montado com o conjunto de variants de um iPhone
+# ("small phone touch ios"), que e o que o Ren'Py liga num aparelho real, e
+# procura no SDK quem mais depende do variant "small".
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/variant.yml"
+      - "tools/ios_fix.rpy"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unar p7zip-full unzip >/dev/null 2>&1 || true
+          python3 -m pip install --quiet gdown
+
+      - name: Download the mod and the iOS base
+        run: |
+          mkdir -p dl work
+          gdown "https://drive.google.com/uc?id=10Sw4CDYmHoWNRmnfCxYZPQJNH6YBvAnt" -O dl/mod.rar
+          unar -q -o work dl/mod.rar || 7z x -y -o work dl/mod.rar
+          echo "MODGAME=$(find work -type d -name game | head -1)" >> "$GITHUB_ENV"
+          curl -fL --retry 3 -o dl/ddlc.ipa \
+            https://github.com/Paisseon/DDLC/releases/download/v1.0-ddlc-ok15/DDLC.ipa
+          unzip -q dl/ddlc.ipa -d work/ipa
+          echo "APP=$(find work/ipa -maxdepth 2 -name '*.app' | head -1)" >> "$GITHUB_ENV"
+
+      - name: Montar o jogo como o build faz
+        run: |
+          mkdir -p work/proj
+          cp -a "$APP/base/game" work/proj/game
+          find work/proj/game -maxdepth 1 -type f \( -name "*.rpyc" -o -name "*.rpy" -o -name "*.rpa" \) -delete
+          python3 tools/inspect_rpa.py --nomes "$MODGAME/mod_assets.rpa" > work/assets.txt
+          python3 tools/inspect_rpa.py --nomes "$MODGAME/scripts.rpa" > work/scripts.txt
+          while IFS= read -r nome; do rm -f "work/proj/game/$nome"; done < work/assets.txt
+          while IFS= read -r nome; do rm -f "work/proj/game/$nome"; done < work/scripts.txt
+          cp -a "$MODGAME/." work/proj/game/
+          cp tools/ios_fix.rpy work/proj/game/zz_ios_fix.rpy
+          python3 tools/rpa_pack.py work/proj/game/images.rpa --extensoes png jpg -- work/proj/game
+          python3 tools/rpa_pack.py work/proj/game/audio.rpa --extensoes ogg mp3 wav -- work/proj/game
+          python3 tools/rpa_pack.py work/proj/game/fonts.rpa --extensoes ttf otf -- work/proj/game
+          rm -rf work/proj/game/images work/proj/game/bgm work/proj/game/sfx work/proj/game/gui
+          cp -a work/proj work/proj-semfix
+          rm -f work/proj-semfix/game/zz_ios_fix.rpy
+          ls -l work/proj/game | head -20
+
+      - name: Baixar o SDK do Ren'Py 7.4.11
+        run: |
+          curl -fL --retry 3 -o dl/renpy.tar.bz2 https://www.renpy.org/dl/7.4.11/renpy-7.4.11-sdk.tar.bz2
+          tar xjf dl/renpy.tar.bz2
+          find . -maxdepth 1 -type d -name "renpy-7.4.11*" | head -1 > sdk-dir.txt
+          echo "sdk: $(cat sdk-dir.txt)"
+
+      - name: Onde o SDK usa o variant small
+        run: |
+          SDK=$(cat sdk-dir.txt)
+          mkdir -p probe4
+          {
+            echo "=== grep '\"small\"' em renpy/ ==="
+            grep -rn '"small"' "$SDK/renpy" 2>/dev/null | head -60 || true
+            echo
+            echo "=== grep \"'small'\" em renpy/ ==="
+            grep -rn "'small'" "$SDK/renpy" 2>/dev/null | head -60 || true
+          } > probe4/sdk-small.txt 2>&1
+          cat probe4/sdk-small.txt
+
+      - name: Escrever a sonda de interface
+        run: |
+          cat > work/probe.rpy <<'RPY'
+          # Sonda: escreve os valores de interface que o jogo resolve no init.
+          init 1000 python:
+              import io as _io
+              import os as _os
+
+              _valores = []
+
+              def _por(_rotulo, _objeto, _nome):
+                  try:
+                      _valores.append((_rotulo + "." + _nome, getattr(_objeto, _nome)))
+                  except Exception as _erro:
+                      _valores.append((_rotulo + "." + _nome, "<erro: %s>" % _erro))
+
+              for _nome in ("screen_width", "screen_height", "variants", "developer"):
+                  _por("config", config, _nome)
+
+              for _nome in ("text_xpos", "text_ypos", "text_width", "textbox_height",
+                            "textbox_yalign", "name_xpos", "text_size",
+                            "choice_button_width", "quick_button_text_size"):
+                  _por("gui", gui, _nome)
+
+              for _estilo in ("window", "say_dialogue", "say_label", "namebox",
+                              "default", "choice_button", "quick_button_text"):
+                  try:
+                      _alvo = getattr(style, _estilo)
+                  except Exception as _erro:
+                      _valores.append(("style." + _estilo, "<ausente: %s>" % _erro))
+                      continue
+                  for _prop in ("xpos", "ypos", "xsize", "ysize", "xfill", "xalign", "yalign", "size"):
+                      _por("style." + _estilo, _alvo, _prop)
+
+              _saida = _os.environ.get("PROBE_OUT", "/tmp/ui-values.txt")
+              with _io.open(_saida, "a", encoding="utf-8") as _f:
+                  _f.write(u"\n===== %s =====\n" % _os.environ.get("PROBE_TAG", "?"))
+                  for _chave, _valor in _valores:
+                      _f.write(u"%-34s %r\n" % (_chave, _valor))
+          RPY
+          cp work/probe.rpy work/proj/game/zz_probe.rpy
+          cp work/probe.rpy work/proj-semfix/game/zz_probe.rpy
+          echo pronto
+
+      - name: Rodar com os variants de iPhone
+        env:
+          PROBE_OUT: ${{ github.workspace }}/probe4/ui-values.txt
+        run: |
+          SDK=$(cat sdk-dir.txt)
+          mkdir -p probe4
+          : > probe4/ui-values.txt
+          (
+            cd "$SDK"
+            PROBE_TAG="com o fix, variants de iPhone" \
+            RENPY_VARIANT="small phone touch ios" \
+            SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
+              ./renpy.sh "$GITHUB_WORKSPACE/work/proj" lint \
+              > "$GITHUB_WORKSPACE/probe4/lint-com-fix.txt" 2>&1 || true
+            PROBE_TAG="sem o fix, variants de iPhone" \
+            RENPY_VARIANT="small phone touch ios" \
+            SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
+              ./renpy.sh "$GITHUB_WORKSPACE/work/proj-semfix" lint \
+              > "$GITHUB_WORKSPACE/probe4/lint-sem-fix.txt" 2>&1 || true
+          )
+          cat probe4/ui-values.txt || true
+          echo "--- erros (com fix) ---"
+          grep -iE "error|traceback|exception" probe4/lint-com-fix.txt | head -20 || true
+          echo "--- erros (sem fix) ---"
+          grep -iE "error|traceback|exception" probe4/lint-sem-fix.txt | head -20 || true
+
+      - name: Commit report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe4 || true
+          git commit -m "probe: variants de iPhone no Ren'Py 7.4.11" || true
+          git push origin "HEAD:${GITHUB_REF_NAME:-main}" || true
