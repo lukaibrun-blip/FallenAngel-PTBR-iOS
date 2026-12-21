@@ -1,22 +1,48 @@
 # Ajuste de tela para iOS.
 #
-# O mod posiciona o texto em coordenadas absolutas (gui.text_xpos = 268) e
-# ancora a caixa de dialogo em xalign 0.5 dentro de uma janela com
-# xfill True (screens.rpy, "style window"). Isso so alinha enquanto a tela
-# virtual do jogo tiver os 1280 px para os quais o mod foi desenhado: numa
-# tela mais larga a caixa anda para o centro e o texto fica para fora dela.
+# O Ren'Py no iPhone liga o variant "small" (renpy/main.py, choose_variants:
+# aparelho com idiom 0 recebe 'phone' e 'small'). O gui.rpy do mod tem um
+# bloco justamente para esse variant:
 #
-# Sao duas correcoes, e nenhuma muda nada quando a tela virtual ja e 1280.
+#     if renpy.variant("small"):
+#         gui.textbox_height = 240
+#         gui.text_xpos = 90
+#         gui.text_width = 1100
+#         gui.text_size = 30
+#
+# e o screens.rpy do mod usa esses valores: a janela do dialogo fica com
+# 240 px de altura, a caixa (textboxred.png, 816x146) encosta no rodape
+# dessa janela e o texto comeca em x=90, y=62. Com a caixa indo de x=232
+# a 1048, o texto sai 40 px a esquerda da caixa e 32 px acima do topo
+# dela. Era esse o "texto fora da caixa".
+#
+# O mod foi desenhado em 1280x720, entao o layout de PC (o que o gui.rpy
+# usa quando "small" nao esta ativo) e o certo: janela de 182 px, texto em
+# x=268, y=62, largura 744 -> texto dentro da caixa, com 36 px de margem
+# de cada lado. O DDLC base para iOS tambem desliga o bloco small (deixa
+# um "if False" no gui.rpy dele).
+#
+# Sao tres correcoes, e nenhuma muda nada quando a tela virtual ja e
+# 1280x720 no PC.
 
-# 1. A resolucao virtual volta a ser a do mod. O porte de iOS calcula a tela
-#    a partir do tamanho fisico do aparelho (config.adjust_view_size), o que
-#    deixa a largura virtual acima de 1280 num iPhone deitado.
+# 1. Tira o variant "small" antes de qualquer init rodar: roda no parse
+#    do arquivo, entao vale mesmo antes do gui.rpy do mod (init -2), que
+#    e quem le renpy.variant("small"). "touch" e "phone" continuam, so o
+#    tamanho de tela volta a ser o de PC.
+python early:
+    import renpy.config
+
+    renpy.config.variants = [ v for v in renpy.config.variants if v != "small" ]
+
+# 2. A resolucao virtual volta a ser a do mod. O porte de iOS calcula a
+#    tela a partir do tamanho fisico do aparelho (config.adjust_view_size),
+#    o que deixa a largura virtual acima de 1280 num iPhone deitado.
 init 900 python:
     config.adjust_view_size = None
     config.screen_width = 1280
     config.screen_height = 720
 
-# 2. Rede de seguranca: a janela do dialogo passa a ter a largura do mod e a
+# 3. Rede de seguranca: a janela do dialogo passa a ter a largura do mod e a
 #    ficar centrada, em vez de esticar ate a borda da tela. Numa tela de 1280
 #    o resultado e identico ao xfill True que o mod usa.
 init 901:
