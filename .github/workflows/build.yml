@@ -82,6 +82,10 @@ jobs:
           # Copia o mod por cima (rpa, overrides e as imagens de gui).
           cp -a "$modgame/." "$game/"
 
+          # Ajuste de tela para iOS: o mod posiciona texto e caixa em
+          # referencias diferentes quando a tela virtual nao tem 1280 px.
+          cp tools/ios_fix.rpy "$game/zz_ios_fix.rpy"
+
           # O mod exige que audio, images, scripts e fonts estejam em .rpa
           # (splash.rpy confere config.archives). O DDLC separa por extensao
           # (options.rpy: build.classify), e os nomes sao os que os scripts

@@ -21,6 +21,12 @@ O pacote PT-BR não é um jogo completo: é um mod para ser copiado **por cima**
 5. Empacota os assets da base em `images.rpa`, `audio.rpa` e `fonts.rpa`, separados por extensão como o `options.rpy` do DDLC faz. Isso é obrigatório: o `splash.rpy` do mod aborta com *"DDLC archive files not found in /game folder"* se `audio`, `images`, `scripts` e `fonts` não estiverem em `config.archives`.
 6. Renomeia o app para **Fallen Angel**, troca o bundle id para `com.ptbr.fallenangel`, remove a assinatura antiga e empacota o `.ipa` sem assinatura.
 
+## O ajuste de tela do iOS
+
+O mod posiciona o texto em coordenadas absolutas (`gui.text_xpos = 268`) e ancora a caixa de diálogo em `xalign 0.5` dentro de uma janela com `xfill True` (`screens.rpy`, `style window`). Isso só alinha enquanto a tela virtual tiver os 1280 px para os quais o mod foi desenhado — numa tela mais larga a caixa anda para o centro e o texto sai para fora dela.
+
+O build copia `tools/ios_fix.rpy` para o jogo, que volta a resolução virtual para 1280×720 e fixa a janela do diálogo nessa largura. Numa tela de 1280 o resultado é idêntico ao original.
+
 ## O que foi conferido
 
 - O pacote é mesmo o Fallen Angel PT-BR: `00action_file.rpy` com os dias da semana em português, `tutorial.txt` em português, splash com "Tradução: Pedro", e os assets `Yuri Fallen Angel.png`, `YurixMC cg1`, `cryingyuri.png`, `yuribedroomsplash.png`.
