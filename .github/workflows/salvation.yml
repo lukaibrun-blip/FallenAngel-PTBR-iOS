@@ -1,8 +1,13 @@
 name: Build Doki Doki Salvation iOS IPA
 
-# Monta o Doki Doki Salvation (o mod original 1.1, formato .rpa, para o DDLC
-# 1.1.0) sobre a mesma base iOS do DDLC do Paisseon, como o build do Fallen
-# Angel faz, e publica o .ipa sem assinatura na pagina de Releases.
+# Monta o Doki Doki Salvation PT-BR sobre a base iOS do DDLC do Paisseon,
+# como o build do Fallen Angel faz, e publica o .ipa sem assinatura na
+# pagina de Releases.
+#
+# O jogo PT-BR vem do APK da comunidade (Doki Doki Salvation PTBR Android,
+# Internet Archive). O Ren'Py do Android guarda o jogo em assets/x-game/ com
+# "x-" na frente de cada pedaco do caminho (x-gui/x-bar/x-bottom.png =
+# gui/bar/bottom.png); o build decodifica esses nomes e usa o jogo inteiro.
 
 on:
   workflow_dispatch:
@@ -25,23 +30,41 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq unzip zip >/dev/null 2>&1 || true
-          python3 -m pip install --quiet gdown
 
-      - name: Download and extract the Salvation mod
+      - name: Download the PT-BR APK
         run: |
-          mkdir -p dl probe6 work
-          curl -fL --retry 3 -o dl/salvation.zip \
-            "https://archive.org/download/doki-doki-salvation-1.1/Doki%20Doki%20Salvation%201.1.zip"
-          unzip -q dl/salvation.zip -d work/salv
-          modgame=$(find work/salv -type d -name game | head -1)
-          echo "MODGAME=$modgame" >> "$GITHUB_ENV"
-          echo "MODROOT=$(dirname "$modgame")" >> "$GITHUB_ENV"
-          echo "game do mod: $modgame"
-          ls -l "$modgame"
+          mkdir -p dl work probe6
+          curl -fL --retry 3 --retry-delay 5 -o dl/salvation-ptbr.apk \
+            "https://archive.org/download/doki-doki-salvation-ptbr/Doki%20Doki%20Salvation%20PTBR.apk"
+          ls -l dl/salvation-ptbr.apk
+          unzip -q dl/salvation-ptbr.apk -d work/apk
+          ls work/apk/assets | head
+
+      - name: Converter o jogo PT-BR (assets/x-game)
+        run: |
+          src="work/apk/assets/x-game"
+          dst="work/jogo"
+          mkdir -p "$dst"
+          ( cd "$src" && find . -type f -print ) | while IFS= read -r rel; do
+            rel="${rel#./}"
+            limpo=$(printf '%s' "$rel" | sed 's#\(^\|/\)x-#\1#g')
+            mkdir -p "$dst/$(dirname "$limpo")"
+            cp "$src/$rel" "$dst/$limpo"
+          done
+          {
+            echo "=== arquivos do jogo PT-BR ==="
+            echo "total: $(find "$dst" -type f | wc -l)"
+            ls -l "$dst" | head -40
+            echo "--- .chr"
+            ls -l "$dst"/*.chr 2>/dev/null || true
+            echo "--- scripts"
+            ls -l "$dst"/*.rpyc 2>/dev/null || true
+          } > probe6/salvation.txt 2>&1
+          cat probe6/salvation.txt
 
       - name: Download and extract the iOS base
         run: |
-          curl -fL --retry 3 -o dl/ddlc.ipa \
+          curl -fL --retry 3 --retry-delay 5 -o dl/ddlc.ipa \
             https://github.com/Paisseon/DDLC/releases/download/v1.0-ddlc-ok15/DDLC.ipa
           mkdir -p work/ipa
           unzip -q dl/ddlc.ipa -d work/ipa
@@ -49,61 +72,28 @@ jobs:
           echo "APP=$app" >> "$GITHUB_ENV"
           echo "app: $app"
 
-      - name: Report versions
-        run: |
-          mkdir -p probe6
-          {
-            echo "=== script_version da base ==="
-            cat "$APP/base/game/script_version.txt" 2>/dev/null || true
-            echo
-            echo "=== .rpa do mod ==="
-            ls -l "$MODGAME"
-            echo
-            for rpa in "$MODGAME"/*.rpa; do
-              echo "--- $(basename "$rpa")"
-              python3 tools/inspect_rpa.py --nomes "$rpa" | head -15
-              echo "    (total: $(python3 tools/inspect_rpa.py --nomes "$rpa" | wc -l) arquivos)"
-            done
-          } > probe6/salvation.txt 2>&1
-          cat probe6/salvation.txt
-
-      - name: Merge Salvation into the iOS base
+      - name: Merge the PT-BR game into the iOS base
         run: |
           game="$APP/base/game"
-          modgame="$MODGAME"
-
           echo "antes: $(find "$game" -maxdepth 1 -type f | wc -l) arquivos na raiz"
 
           # A base e' um DDLC 1.1.0 recompilado para o Ren'Py 7.4.11, com os
-          # scripts soltos; o scripts.rpa do mod ja traz o conjunto completo
-          # (inclusive o splashscreen), entao os scripts soltos da base saem
-          # para nao duplicar label.
+          # scripts soltos; o jogo PT-BR ja e' completo, entao os scripts
+          # soltos da base saem para nao duplicar label.
           find "$game" -maxdepth 1 -type f \( -name "*.rpyc" -o -name "*.rpy" -o -name "*.rpa" \) -delete
 
-          # O mod traz audio, fonts, images, scripts e video em .rpa. Os
-          # arquivos soltos da base com o mesmo nome sairiam duplicados (e o
-          # solto vence o .rpa), entao eles saem primeiro.
-          for rpa in "$modgame"/*.rpa; do
-            python3 tools/inspect_rpa.py --nomes "$rpa" > work/nomes.txt
-            while IFS= read -r nome; do
-              [ -n "$nome" ] && rm -f "$game/$nome"
-            done < work/nomes.txt
-          done
+          cp -a work/jogo/. "$game/"
 
-          cp -a "$modgame/." "$game/"
+          # Os .chr ficam em characters/, uma pasta acima de game/, como na base.
+          mkdir -p "$APP/base/characters"
+          for chr in "$game"/*.chr; do
+            [ -e "$chr" ] || continue
+            mv "$chr" "$APP/base/characters/"
+          done
 
           # Ajuste de tela do iPhone: tira o variant "small", volta a
           # resolucao virtual para 1280x720 e fixa a janela do dialogo.
           cp tools/ios_fix_salvation.rpy "$game/zz_ios_fix_salvation.rpy"
-
-          # Os .chr ficam uma pasta acima de game/, como na base.
-          if [ -d "$MODROOT/characters" ]; then
-            mkdir -p "$APP/base/characters"
-            cp -a "$MODROOT/characters/." "$APP/base/characters/"
-          fi
-
-          # Limpa pastas que ficaram vazias depois de tirar os arquivos soltos.
-          find "$game" -mindepth 1 -type d -empty -delete
 
           echo "depois: $(find "$game" -maxdepth 1 -type f | wc -l) arquivos na raiz"
           ls -l "$game" | head -40
@@ -142,14 +132,15 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: salvation-${{ github.run_number }}
-          name: Doki Doki Salvation iOS — build ${{ github.run_number }}
+          name: Doki Doki Salvation PT-BR iOS — build ${{ github.run_number }}
           body: |
-            Doki Doki Salvation (mod original 1.1) para iOS.
+            Doki Doki Salvation em português brasileiro para iOS.
 
             **O .ipa é sem assinatura.** Instale com TrollStore, SideStore,
             AltStore, KravaSign ou com a sua conta de desenvolvedor.
 
             - Mod original: Doki Doki Salvation, de 12gizguy6.
+            - Tradução PT-BR (Android): Doki Doki Salvation PTBR, de JEAN474.
             - Porte de DDLC para iOS: Paisseon/DDLC (GPL-3.0).
 
             DDLC e seus assets são de Team Salvato. Use a cópia que você já possui.
@@ -162,7 +153,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A probe6 || true
-          git commit -m "build: relatorio do Salvation montado" || true
+          git commit -m "build: relatorio do Salvation PT-BR montado" || true
           git push origin "HEAD:${GITHUB_REF_NAME:-main}" || true
 
   lint:
@@ -179,19 +170,17 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq unzip >/dev/null 2>&1 || true
 
-      - name: Download and extract the Salvation mod
+      - name: Download the PT-BR APK
         run: |
-          mkdir -p dl work/proj probe6
-          curl -fL --retry 3 -o dl/salvation.zip \
-            "https://archive.org/download/doki-doki-salvation-1.1/Doki%20Doki%20Salvation%201.1.zip"
-          unzip -q dl/salvation.zip -d work/salv
-          modgame=$(find work/salv -type d -name game | head -1)
-          echo "MODGAME=$modgame" >> "$GITHUB_ENV"
-          echo "game do mod: $modgame"
+          mkdir -p dl work/apk work/proj probe6
+          curl -fL --retry 3 --retry-delay 5 -o dl/salvation-ptbr.apk \
+            "https://archive.org/download/doki-doki-salvation-ptbr/Doki%20Doki%20Salvation%20PTBR.apk"
+          unzip -q dl/salvation-ptbr.apk -d work/apk
+          ls work/apk/assets | head
 
       - name: Download the iOS base
         run: |
-          curl -fL --retry 3 -o dl/ddlc.ipa \
+          curl -fL --retry 3 --retry-delay 5 -o dl/ddlc.ipa \
             https://github.com/Paisseon/DDLC/releases/download/v1.0-ddlc-ok15/DDLC.ipa
           mkdir -p work/ipa
           unzip -q dl/ddlc.ipa -d work/ipa
@@ -201,17 +190,20 @@ jobs:
 
       - name: Prepare the game folder
         run: |
+          src="work/apk/assets/x-game"
+          dst="work/jogo"
+          mkdir -p "$dst"
+          ( cd "$src" && find . -type f -print ) | while IFS= read -r rel; do
+            rel="${rel#./}"
+            limpo=$(printf '%s' "$rel" | sed 's#\(^\|/\)x-#\1#g')
+            mkdir -p "$dst/$(dirname "$limpo")"
+            cp "$src/$rel" "$dst/$limpo"
+          done
+
           cp -a "$APP/base/game" work/proj/game
           find work/proj/game -maxdepth 1 -type f \( -name "*.rpyc" -o -name "*.rpy" -o -name "*.rpa" \) -delete
-          for rpa in "$MODGAME"/*.rpa; do
-            python3 tools/inspect_rpa.py --nomes "$rpa" > work/nomes.txt
-            while IFS= read -r nome; do
-              [ -n "$nome" ] && rm -f "work/proj/game/$nome"
-            done < work/nomes.txt
-          done
-          cp -a "$MODGAME/." work/proj/game/
+          cp -a work/jogo/. work/proj/game/
           cp tools/ios_fix_salvation.rpy work/proj/game/zz_ios_fix_salvation.rpy
-          find work/proj/game -mindepth 1 -type d -empty -delete
           ls -l work/proj/game | head -25
 
       - name: Run Ren'Py 7.4.11 lint
@@ -230,5 +222,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A probe6 || true
-          git commit -m "lint: conferir o Salvation montado com o Ren'Py 7.4.11" || true
+          git commit -m "lint: conferir o Salvation PT-BR montado com o Ren'Py 7.4.11" || true
           git push origin "HEAD:${GITHUB_REF_NAME:-main}" || true
