@@ -47,6 +47,30 @@ jobs:
             > probe9/lint-ipa.txt 2>&1 || true
           head -40 probe9/lint-ipa.txt || true
 
+      - name: Descompilar o screens do jogo
+        run: |
+          SDK=$(find . -maxdepth 1 -type d -name "renpy-7.4.11*" | head -1)
+          git clone --depth 1 https://github.com/CensoredUsername/unrpyc.git unrpyc || true
+          entrada=""
+          for candidato in unrpyc/unrpyc.py unrpyc/decompile.py unrpyc/__main__.py; do
+            if [ -f "$candidato" ]; then entrada="$candidato"; break; fi
+          done
+          echo "entrada: $entrada"
+          for arquivo in work/proj/game/screens.rpyc work/proj/game/options.rpyc; do
+            [ -e "$arquivo" ] || continue
+            for py in "$SDK/lib/py2-linux-x86_64/python" "$SDK/lib/py2-linux-x86_64/python2" \
+                      "$SDK/lib/py2-linux-x86_64/python2.7" python2 python2.7 python3; do
+              if command -v "$py" >/dev/null 2>&1 || [ -x "$py" ]; then
+                if PYTHONPATH="$SDK" "$py" "$entrada" --clobber "$arquivo" >> probe9/unrpyc.log 2>&1; then
+                  echo "ok com $py: $arquivo" >> probe9/unrpyc.log
+                  break
+                fi
+              fi
+            done
+          done
+          cp work/proj/game/screens.rpy probe9/ 2>/dev/null || true
+          ls -l probe9 || true
+
       - name: Commit the lint report
         if: always()
         run: |
