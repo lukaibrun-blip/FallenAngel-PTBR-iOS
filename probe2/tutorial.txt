@@ -1,0 +1,31 @@
+[utf-8-sig]
+COMO INSTALAR:
+
+1. Baixe uma cópia de Doki Doki Literature Club no site oficial (http://ddlc.moe/).
+
+2. Extraia a cópia do jogo original que você baixou.
+
+3. Baixe e extraia o mod que deseja instalar.
+
+4. Abra a pasta do mod. Dentro dela, selecione todos os arquivos e pastas (Ctrl + A) e recorte-os (Ctrl + X).
+
+5. Abra a pasta do DDLC original que você extraiu e cole os arquivos do mod nela (Ctrl + V).
+
+6. Quando o Windows perguntar o que fazer com os arquivos existentes, escolha *Substituir os arquivos no destino*.
+   Isso substituirá os arquivos originais do DDLC pelos arquivos do mod.
+
+7. Após isso:
+
+   * Se o mod possuir seu próprio executável (.exe), utilize-o para iniciar o jogo.
+   * Caso o mod não possua um executável próprio, utilize o executável original do DDLC (DDLC.exe).
+
+8. Pronto! O mod já está instalado e pode ser jogado.
+
+IMPORTANTE:
+
+• Não instale vários mods na mesma cópia do jogo.
+• Caso encontre problemas, consulte o servidor de suporte ou a página do projeto.
+
+Doki Doki Adaptation Club
+
+Discord: https://discord.gg/bhhWWm8Mfa

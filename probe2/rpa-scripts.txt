@@ -6,73 +6,73 @@ arquivo: work/mod/Fallen Angel/game/scripts.rpa
     '00action_file.rpyc' -> [(1111638641, 1111648616, '')]
     '00layout.rpyc' -> [(1111648556, 1111646410, '')]
     'CAN YOU HEAR ME.txt' -> [(1111624773, 1111638144, '')]
-  tamanho declarado: 0.0 MB
+  tamanho declarado: 3.8 MB
   por extensao: .rpyc=56, .chr=4, .txt=3
   por pasta: 00action_file.rpyc=1, 00layout.rpyc=1, CAN YOU HEAR ME.txt=1, Chapter_4_choices.rpyc=1, cgs.rpyc=1, ch_Act4.rpyc=1, chapter0.rpyc=1, chapter_1.rpyc=1, chapter_10.rpyc=1, chapter_11_12.rpyc=1, chapter_13.rpyc=1, chapter_14_15.rpyc=1, chapter_16.rpyc=1, chapter_2.rpyc=1, chapter_3.rpyc=1, chapter_4.rpyc=1, chapter_5.rpyc=1, chapter_6.rpyc=1, chapter_7_8.rpyc=1, chapter_9.rpyc=1
   lista de arquivos:
-             0  00action_file.rpyc
-             0  00layout.rpyc
-             0  CAN YOU HEAR ME.txt
-             0  Chapter_4_choices.rpyc
-             0  cgs.rpyc
-             0  ch_Act4.rpyc
-             0  chapter0.rpyc
-             0  chapter_1.rpyc
-             0  chapter_10.rpyc
-             0  chapter_11_12.rpyc
-             0  chapter_13.rpyc
-             0  chapter_14_15.rpyc
-             0  chapter_16.rpyc
-             0  chapter_2.rpyc
-             0  chapter_3.rpyc
-             0  chapter_4.rpyc
-             0  chapter_5.rpyc
-             0  chapter_6.rpyc
-             0  chapter_7_8.rpyc
-             0  chapter_9.rpyc
-             0  console.rpyc
-             0  credits.rpyc
-             0  definitions.rpyc
-             0  effects.rpyc
-             0  glitchtext.rpyc
-             0  gui.rpyc
-             0  iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii.txt
-             0  import_ddlc.rpyc
-             0  main_menu.rpyc
-             0  monika.chr
-             0  natsuki.chr
-             0  options.rpyc
-             0  overrides.rpyc
-             0  poems.rpyc
-             0  poems_special.rpyc
-             0  poemwords.txt
-             0  sayori.chr
-             0  screens.rpyc
-             0  script-ch0.rpyc
-             0  script-ch1.rpyc
-             0  script-ch10.rpyc
-             0  script-ch2.rpyc
-             0  script-ch20.rpyc
-             0  script-ch21.rpyc
-             0  script-ch22.rpyc
-             0  script-ch23.rpyc
-             0  script-ch3.rpyc
-             0  script-ch30.rpyc
-             0  script-ch4.rpyc
-             0  script-ch40.rpyc
-             0  script-ch5.rpyc
-             0  script-exclusives-natsuki.rpyc
-             0  script-exclusives-sayori.rpyc
-             0  script-exclusives-yuri.rpyc
-             0  script-exclusives2-natsuki.rpyc
-             0  script-exclusives2-yuri.rpyc
-             0  script-poemgame.rpyc
-             0  script-poemresponses.rpyc
-             0  script-poemresponses2.rpyc
-             0  script.rpyc
-             0  splash.rpyc
-             0  transforms.rpyc
-             0  yuri.chr
+         11050  00action_file.rpyc
+          8840  00layout.rpyc
+           706  CAN YOU HEAR ME.txt
+          7190  Chapter_4_choices.rpyc
+         25988  cgs.rpyc
+        157645  ch_Act4.rpyc
+         88553  chapter0.rpyc
+        114311  chapter_1.rpyc
+         48752  chapter_10.rpyc
+        108730  chapter_11_12.rpyc
+         38204  chapter_13.rpyc
+        124251  chapter_14_15.rpyc
+         74827  chapter_16.rpyc
+         89221  chapter_2.rpyc
+         63721  chapter_3.rpyc
+         74032  chapter_4.rpyc
+         50045  chapter_5.rpyc
+         60751  chapter_6.rpyc
+         73612  chapter_7_8.rpyc
+         66277  chapter_9.rpyc
+          9006  console.rpyc
+         54444  credits.rpyc
+        191672  definitions.rpyc
+         17390  effects.rpyc
+          1878  glitchtext.rpyc
+         21326  gui.rpyc
+           285  iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii.txt
+          4719  import_ddlc.rpyc
+          5438  main_menu.rpyc
+        137604  monika.chr
+         44793  natsuki.chr
+          8880  options.rpyc
+          1090  overrides.rpyc
+         41226  poems.rpyc
+          9936  poems_special.rpyc
+          3477  poemwords.txt
+         59621  sayori.chr
+         77996  screens.rpyc
+         75829  script-ch0.rpyc
+         95018  script-ch1.rpyc
+          6534  script-ch10.rpyc
+        110400  script-ch2.rpyc
+         60670  script-ch20.rpyc
+         53767  script-ch21.rpyc
+         77630  script-ch22.rpyc
+         79386  script-ch23.rpyc
+        137406  script-ch3.rpyc
+        209072  script-ch30.rpyc
+        179162  script-ch4.rpyc
+         64357  script-ch40.rpyc
+         40300  script-ch5.rpyc
+         78817  script-exclusives-natsuki.rpyc
+         71148  script-exclusives-sayori.rpyc
+         71398  script-exclusives-yuri.rpyc
+         34861  script-exclusives2-natsuki.rpyc
+         94244  script-exclusives2-yuri.rpyc
+         22236  script-poemgame.rpyc
+        308091  script-poemresponses.rpyc
+         81859  script-poemresponses2.rpyc
+          6906  script.rpyc
+         23464  splash.rpyc
+         37256  transforms.rpyc
+         30340  yuri.chr
   ocorrencias de palavras nos scripts:
     pt_voce                0
     pt_nao                 0
@@ -80,10 +80,10 @@ arquivo: work/mod/Fallen Angel/game/scripts.rpa
     pt_porque              0
     pt_obrigad             0
     pt_traducao            0
-    en_you                 168
-    en_the                 168
+    en_you                 0
+    en_the                 0
     en_because             0
     marca_fallen_angel     0
-    marca_noa              280
-    marca_yuri             56
+    marca_noa              0
+    marca_yuri             0
     marca_ddlc             0
