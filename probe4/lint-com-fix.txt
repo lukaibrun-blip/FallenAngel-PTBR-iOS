@@ -2,47 +2,66 @@ game/script-poemgame.rpy:50: SyntaxWarning: name 'sayoriTime' is used prior to g
 game/script-poemgame.rpy:57: SyntaxWarning: name 'natsukiTime' is used prior to global declaration
 game/script-poemgame.rpy:64: SyntaxWarning: name 'yuriTime' is used prior to global declaration
 game/script-poemgame.rpy:71: SyntaxWarning: name 'monikaTime' is used prior to global declaration
+﻿Ren'Py 7.4.11.2266 lint report, generated at: Mon Dec 21 05:06:07 2026
 
-Full traceback:
-  File "renpy/common/00action_data.rpy", line 22, in script
-    init -1600 python:
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
-    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
-    exec(bytecode, globals, locals)
-  File "renpy/common/00action_data.rpy", line 52, in <module>
-    @renpy.pure
-AttributeError: 'module' object has no attribute 'pure'
+cgs.rpyc:11 Image y_cg6 uses file 'mod_assets/yurireading_cg.png', which is not loadable.
 
-While running game code:
-  File "renpy/common/00action_data.rpy", line 22, in script
-    init -1600 python:
-  File "renpy/common/00action_data.rpy", line 52, in <module>
-    @renpy.pure
-AttributeError: 'module' object has no attribute 'pure'
+cgs.rpyc:11 Image y_cg6 uses file 'mod_assets/yurireading_cg.png', which is not loadable.
 
-Full traceback:
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/bootstrap.py", line 331, in bootstrap
-    renpy.main.main()
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 560, in main
-    renpy.game.context().run(node)
-  File "renpy/common/00action_data.rpy", line 22, in script
-    init -1600 python:
-  File "renpy/common/00action_data.rpy", line 22, in script
-    init -1600 python:
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
-    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
-    exec(bytecode, globals, locals)
-  File "renpy/common/00action_data.rpy", line 52, in <module>
-    @renpy.pure
-AttributeError: 'module' object has no attribute 'pure'
+chapter0.rpyc:385 One or more text tags were left open at the end of the string: 'i', 'i' (in "({i}Querendo se mostrar muito, né{i})?")
 
-While running game code:
-  File "renpy/common/00action_data.rpy", line 22, in script
-    init -1600 python:
-  File "renpy/common/00action_data.rpy", line 22, in script
-    init -1600 python:
-  File "renpy/common/00action_data.rpy", line 52, in <module>
-    @renpy.pure
-AttributeError: 'module' object has no attribute 'pure'
+chapter_1.rpyc:63 'sayroi 4m' is not an image.
+
+chapter_13.rpyc:296 Close text tag '/I' does not match open text tag 'i'. (in "{i}Quem é você e do que você tá falando? {/I}")
+
+chapter_14_15.rpyc:121 'natsuki f21' is not an image.
+
+chapter_4.rpyc:247 'sayroi' is not an image.
+
+chapter_4.rpyc:272 'sayroi' is not an image.
+
+chapter_5.rpyc:144 Could not find image (yuri 2cf) corresponding to attributes on say statement.
+
+chapter_6.rpyc:200 'yuri a thide' is not an image.
+
+chapter_7_8.rpyc:260 'sayori a h11' is not an image.
+
+definitions.rpyc:174 Image bg yuri_house_interior1 uses file 'mod_assets/yurihouseinterior1.png', which is not loadable.
+
+definitions.rpyc:211 Image bg splash3 uses file 'mod_assets/Hospital_splash.png', which is not loadable.
+
+definitions.rpyc:1645 'define i' replaces a Ren'Py built-in name, which may cause problems.
+
+options.rpyc:21 define gui.show_name already defined at gui.rpyc:95
+
+screens.rpyc:355 define config.narrator_menu already defined at screens.rpyc:312
+
+script-ch22.rpyc:258 unable to evaluate filename u'"<from " + str(currentpos) + " loop 10.893>bgm/6.ogg"'
+
+script-ch22.rpyc:381 unable to evaluate filename u'"<from " + str(currentpos) + " loop 4.618>bgm/3.ogg"'
+
+script-ch22.rpyc:518 unable to evaluate filename u'"<from " + str(currentpos) + " loop 1.532>bgm/9g.ogg"'
+
+script-ch22.rpyc:522 unable to evaluate filename u'"<from " + str(currentpos) + " loop 3.172>bgm/9.ogg"'
+
+script-ch22.rpyc:535 unable to evaluate filename u'"<from " + str(currentpos) + " loop 1.532>bgm/9g.ogg"'
+
+script-ch22.rpyc:546 unable to evaluate filename u'"<from " + str(currentpos) + " loop 3.172>bgm/9.ogg"'
+
+script-exclusives2-yuri.rpyc:330 unable to evaluate filename u'"<from " + str(currentpos) + " loop 10.893>bgm/6o.ogg"'
+
+script-exclusives2-yuri.rpyc:613 One or more text tags were left open at the end of the string: 'cps' (in "{cps=70}[gtext]{nw}")
+
+script-poemresponses.rpyc:748 unable to evaluate filename u'"<from " + str(currentpos) + " loop 4.444>bgm/5.ogg"'
+
+
+Statistics:
+
+The game contains 18,498 dialogue blocks, containing 131,099 words and 707,855
+characters, for an average of 7.1 words and 38 characters per block.
+
+The game contains 29 menus, 1,281 images, and 28 screens.
+
+
+Lint is not a substitute for thorough testing. Remember to update Ren'Py
+before releasing. New releases fix bugs and improve compatibility.
