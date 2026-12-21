@@ -9,6 +9,7 @@ on:
   push:
     paths:
       - ".github/workflows/salvation.yml"
+      - "tools/ios_fix_salvation.rpy"
 
 permissions:
   contents: write
@@ -91,6 +92,10 @@ jobs:
           done
 
           cp -a "$modgame/." "$game/"
+
+          # Ajuste de tela do iPhone: tira o variant "small", volta a
+          # resolucao virtual para 1280x720 e fixa a janela do dialogo.
+          cp tools/ios_fix_salvation.rpy "$game/zz_ios_fix_salvation.rpy"
 
           # Os .chr ficam uma pasta acima de game/, como na base.
           if [ -d "$MODROOT/characters" ]; then
@@ -205,6 +210,7 @@ jobs:
             done < work/nomes.txt
           done
           cp -a "$MODGAME/." work/proj/game/
+          cp tools/ios_fix_salvation.rpy work/proj/game/zz_ios_fix_salvation.rpy
           find work/proj/game -mindepth 1 -type d -empty -delete
           ls -l work/proj/game | head -25
 
