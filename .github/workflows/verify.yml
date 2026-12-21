@@ -133,7 +133,11 @@ jobs:
           mkdir -p work/cmp
           python3 tools/inspect_rpa.py --extrair "$root/game/scripts.rpa" gui.rpyc work/cmp/mod-gui.rpyc || true
           python3 tools/inspect_rpa.py --extrair "$root/game/scripts.rpa" script.rpyc work/cmp/mod-script.rpyc || true
-          app=$(find work/ipa -maxdepth 2 -name "*.app" | head -1)
+          curl -fL --retry 3 -o dl/ddlc.ipa https://github.com/Paisseon/DDLC/releases/download/v1.0-ddlc-ok15/DDLC.ipa || true
+          unzip -o -q dl/ddlc.ipa "Payload/*/base/game/gui.rpyc" "Payload/*/base/game/script.rpyc" \
+            "Payload/*/base/game/script_version.txt" -d work/cmp/ipa || true
+          app=$(find work/cmp/ipa -maxdepth 2 -name "*.app" | head -1)
+          echo "app da base: $app"
           cp "$app/base/game/gui.rpyc" work/cmp/base-gui.rpyc 2>/dev/null || true
           cp "$app/base/game/script.rpyc" work/cmp/base-script.rpyc 2>/dev/null || true
           python3 tools/rpyc_info.py work/cmp/mod-gui.rpyc work/cmp/base-gui.rpyc \

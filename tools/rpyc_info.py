@@ -35,6 +35,31 @@ def abrir(dados, inicio, tamanho):
     return zlib.decompress(dados[inicio:inicio + tamanho])
 
 
+def ler_version(cru):
+    """Tira o `version` do inicio do pickle, sem precisar do Ren'Py."""
+    achado = {}
+    # No protocolo 2, a chave 'version' vem seguida de um inteiro: 'J' = int32,
+    # 'K' = 1 byte, 'M' = 2 bytes. Antes dela vem o tamanho da string.
+    for indice in [i for i in range(min(len(cru), 400)) if cru.startswith(b"version", i)][:2]:
+        depois = cru[indice + 7:indice + 24]
+        if depois[:1] == b"\x00":
+            depois = depois[1:]
+        marca, resto = depois[:1], depois[1:]
+        valor = None
+        if marca == b"J" and len(resto) >= 4:
+            valor = struct.unpack("<i", resto[:4])[0]
+        elif marca == b"K" and resto:
+            valor = resto[0]
+        elif marca == b"M" and len(resto) >= 2:
+            valor = struct.unpack("<H", resto[:2])[0]
+        if valor is not None:
+            achado["version"] = valor
+            break
+    if b"unlocked" in cru[:200]:
+        achado["key"] = "unlocked"
+    return achado
+
+
 def resumo(caminho):
     with open(caminho, "rb") as f:
         dados = f.read()
@@ -50,8 +75,11 @@ def resumo(caminho):
             print("  slot %s: erro ao descomprimir (%s)" % (slot, erro))
             continue
         print("  slot %s: %d bytes comprimidos, %d descomprimidos" % (slot, tamanho, len(cru)))
-        # O comeco do slot 1 traz o dicionario {'version': N, 'key': ...}.
-        print("    inicio:", repr(cru[:120]))
+        print("    pickle:", repr(cru[:24]))
+        print("    dados:", ler_version(cru))
+        if b"C:\\Users\\" in cru:
+            inicio = cru.find(b"C:\\Users\\")
+            print("    compilado em:", cru[inicio:inicio + 70].decode("latin-1", "replace"))
 
 
 if __name__ == "__main__":
