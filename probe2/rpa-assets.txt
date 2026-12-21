@@ -1,12 +1,180 @@
 ======================================================================
 arquivo: work/mod/Fallen Angel/game/mod_assets.rpa
-  formato: RPA-3.0
+  formato: RPA-3.0 | chave: 0x42424242
   arquivos dentro: 154
-Traceback (most recent call last):
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/tools/inspect_rpa.py", line 150, in <module>
-    main(sys.argv[1:])
-    ~~~~^^^^^^^^^^^^^^
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/tools/inspect_rpa.py", line 100, in main
-    tamanho = entrada[1]
-              ~~~~~~~^^^
-IndexError: list index out of range
+  amostra crua do indice:
+    'mod_assets/1bln.png' -> [(1111638641, 1111714007, '')]
+    'mod_assets/1brn.png' -> [(1111713947, 1111618785, '')]
+    'mod_assets/2bln.png' -> [(1111925711, 1111690786, '')]
+  tamanho declarado: 0.0 MB
+  por extensao: .png=125, .ogg=21, .mp3=6, .webm=1, .ttf=1
+  por pasta: mod_assets/=154
+  lista de arquivos:
+             0  mod_assets/1bln.png
+             0  mod_assets/1brn.png
+             0  mod_assets/2bln.png
+             0  mod_assets/2brn.png
+             0  mod_assets/A_Little_Devil.ogg
+             0  mod_assets/Act1 Sketchbook.png
+             0  mod_assets/Act2 Sketchbook.png
+             0  mod_assets/Act3 Sketchbook.png
+             0  mod_assets/Act4 Sketchbook.png
+             0  mod_assets/Act5 Sketchbook.png
+             0  mod_assets/Amethyst Angel.webm
+             0  mod_assets/Amethyst_Angel.ogg
+             0  mod_assets/Bad_News.ogg
+             0  mod_assets/Breeze.ogg
+             0  mod_assets/Bright_and_Early.ogg
+             0  mod_assets/CherryBlossomCafe.png
+             0  mod_assets/ComicSans.ttf
+             0  mod_assets/Courtyard.png
+             0  mod_assets/Credits 1.png
+             0  mod_assets/Credits 10.png
+             0  mod_assets/Credits 11.png
+             0  mod_assets/Credits 12.png
+             0  mod_assets/Credits 13.png
+             0  mod_assets/Credits 14.png
+             0  mod_assets/Credits 15.png
+             0  mod_assets/Credits 16.png
+             0  mod_assets/Credits 17.png
+             0  mod_assets/Credits 2.png
+             0  mod_assets/Credits 20.png
+             0  mod_assets/Credits 3.png
+             0  mod_assets/Credits 4.png
+             0  mod_assets/Credits 5.png
+             0  mod_assets/Credits 6.png
+             0  mod_assets/Credits 7.png
+             0  mod_assets/Credits 8.png
+             0  mod_assets/Credits 9.png
+             0  mod_assets/Credits cg blank.png
+             0  mod_assets/Credits title.png
+             0  mod_assets/Epiloguesplash.png
+             0  mod_assets/Evening_Cliffside.ogg
+             0  mod_assets/Fade_Away.ogg
+             0  mod_assets/Final message.png
+             0  mod_assets/Glass Clink.mp3
+             0  mod_assets/Glass_break.mp3
+             0  mod_assets/Hospital.png
+             0  mod_assets/In_The_Office_With_Dr._P._Lankton.ogg
+             0  mod_assets/Logo.png
+             0  mod_assets/Noodle.ogg
+             0  mod_assets/Office 2.png
+             0  mod_assets/Office splash.png
+             0  mod_assets/Okay_MC.ogg
+             0  mod_assets/Pictures of Serenity.ogg
+             0  mod_assets/Play_with_me_Capuccino_mix.ogg
+             0  mod_assets/Sayorihospital1.png
+             0  mod_assets/Sayorihospital2.png
+             0  mod_assets/The_Wheel.ogg
+             0  mod_assets/Title_reorch.ogg
+             0  mod_assets/Transfer.ogg
+             0  mod_assets/Violet.ogg
+             0  mod_assets/Waiting room.png
+             0  mod_assets/Wraith.ogg
+             0  mod_assets/Yuri Fallen Angel.png
+             0  mod_assets/YurixMC cg1.png
+             0  mod_assets/YurixMC cg2.png
+             0  mod_assets/YurixMC kiss cg.png
+             0  mod_assets/a2.png
+             0  mod_assets/b2.png
+             0  mod_assets/bathroom.png
+             0  mod_assets/bedroom night.png
+             0  mod_assets/bedroomsplash1.png
+             0  mod_assets/book.png
+             0  mod_assets/brokenyuri1.png
+             0  mod_assets/brokenyuri2.png
+             0  mod_assets/c2.png
+             0  mod_assets/cg_lock.png
+             0  mod_assets/choice_button.png
+             0  mod_assets/class.png
+             0  mod_assets/clothing store.png
+             0  mod_assets/club.png
+             0  mod_assets/courtyard2.png
+             0  mod_assets/cryingyuri.png
+             0  mod_assets/d2.png
+             0  mod_assets/do not use as a thumbnail or you're mega gay.png
+             0  mod_assets/doorbell-1.mp3
+             0  mod_assets/doorbell-1.ogg
+             0  mod_assets/downtownstreet.png
+             0  mod_assets/e2.png
+             0  mod_assets/entrance.png
+             0  mod_assets/game_menu rotated.png
+             0  mod_assets/game_menu.png
+             0  mod_assets/hospital room.png
+             0  mod_assets/hover_choice_button.png
+             0  mod_assets/knocking.mp3
+             0  mod_assets/lake_day.png
+             0  mod_assets/lake_day1.png
+             0  mod_assets/lake_night.png
+             0  mod_assets/lake_sunset.png
+             0  mod_assets/library.png
+             0  mod_assets/library1.png
+             0  mod_assets/living room afternoon.png
+             0  mod_assets/living room night.png
+             0  mod_assets/living room.png
+             0  mod_assets/m angry1.png
+             0  mod_assets/m angry2.png
+             0  mod_assets/menu_bg_blue.png
+             0  mod_assets/monika left.png
+             0  mod_assets/monika right1.png
+             0  mod_assets/monika right2.png
+             0  mod_assets/nameboxred.png
+             0  mod_assets/nightb.png
+             0  mod_assets/nightc.png
+             0  mod_assets/nighth.png
+             0  mod_assets/nightj.png
+             0  mod_assets/nightl.png
+             0  mod_assets/nightn.png
+             0  mod_assets/nights.png
+             0  mod_assets/nightt.png
+             0  mod_assets/nightu.png
+             0  mod_assets/nightw.png
+             0  mod_assets/noodle shop1.png
+             0  mod_assets/park.png
+             0  mod_assets/phonering.mp3
+             0  mod_assets/phonering.ogg
+             0  mod_assets/poempanic remix.ogg
+             0  mod_assets/poetry club.png
+             0  mod_assets/rain.png
+             0  mod_assets/residential_night.png
+             0  mod_assets/residential_night2.png
+             0  mod_assets/restaurant.png
+             0  mod_assets/school bell.mp3
+             0  mod_assets/school gate.png
+             0  mod_assets/slot_hover_background.png
+             0  mod_assets/staircase.png
+             0  mod_assets/textboxred.png
+             0  mod_assets/tree.png
+             0  mod_assets/yuri cardigan1.png
+             0  mod_assets/yuri cardigan2.png
+             0  mod_assets/yuri cardigan3.png
+             0  mod_assets/yuri cg1 background.png
+             0  mod_assets/yuribedroom.png
+             0  mod_assets/yuribedroom1.png
+             0  mod_assets/yuribedroom_night.png
+             0  mod_assets/yuribedroomsplash.png
+             0  mod_assets/yuricascuts.png
+             0  mod_assets/yuricut1.png
+             0  mod_assets/yuricut2.png
+             0  mod_assets/yurihouse.png
+             0  mod_assets/yurihouse_afternoon.png
+             0  mod_assets/yurihouse_rain.png
+             0  mod_assets/yurihouseinterior.png
+             0  mod_assets/yurihouseinterior_night.png
+             0  mod_assets/yurilewdcg1.png
+             0  mod_assets/yurilewdcg2.png
+             0  mod_assets/yuris_sorrow.ogg
+  ocorrencias de palavras nos scripts:
+    pt_voce                0
+    pt_nao                 0
+    pt_entao               0
+    pt_porque              0
+    pt_obrigad             0
+    pt_traducao            0
+    en_you                 0
+    en_the                 0
+    en_because             0
+    marca_fallen_angel     0
+    marca_noa              0
+    marca_yuri             0
+    marca_ddlc             0

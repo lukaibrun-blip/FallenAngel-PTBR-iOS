@@ -1,12 +1,89 @@
 ======================================================================
 arquivo: work/mod/Fallen Angel/game/scripts.rpa
-  formato: RPA-3.0
+  formato: RPA-3.0 | chave: 0x42424242
   arquivos dentro: 63
-Traceback (most recent call last):
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/tools/inspect_rpa.py", line 150, in <module>
-    main(sys.argv[1:])
-    ~~~~^^^^^^^^^^^^^^
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/tools/inspect_rpa.py", line 100, in main
-    tamanho = entrada[1]
-              ~~~~~~~^^^
-IndexError: list index out of range
+  amostra crua do indice:
+    '00action_file.rpyc' -> [(1111638641, 1111648616, '')]
+    '00layout.rpyc' -> [(1111648556, 1111646410, '')]
+    'CAN YOU HEAR ME.txt' -> [(1111624773, 1111638144, '')]
+  tamanho declarado: 0.0 MB
+  por extensao: .rpyc=56, .chr=4, .txt=3
+  por pasta: 00action_file.rpyc=1, 00layout.rpyc=1, CAN YOU HEAR ME.txt=1, Chapter_4_choices.rpyc=1, cgs.rpyc=1, ch_Act4.rpyc=1, chapter0.rpyc=1, chapter_1.rpyc=1, chapter_10.rpyc=1, chapter_11_12.rpyc=1, chapter_13.rpyc=1, chapter_14_15.rpyc=1, chapter_16.rpyc=1, chapter_2.rpyc=1, chapter_3.rpyc=1, chapter_4.rpyc=1, chapter_5.rpyc=1, chapter_6.rpyc=1, chapter_7_8.rpyc=1, chapter_9.rpyc=1
+  lista de arquivos:
+             0  00action_file.rpyc
+             0  00layout.rpyc
+             0  CAN YOU HEAR ME.txt
+             0  Chapter_4_choices.rpyc
+             0  cgs.rpyc
+             0  ch_Act4.rpyc
+             0  chapter0.rpyc
+             0  chapter_1.rpyc
+             0  chapter_10.rpyc
+             0  chapter_11_12.rpyc
+             0  chapter_13.rpyc
+             0  chapter_14_15.rpyc
+             0  chapter_16.rpyc
+             0  chapter_2.rpyc
+             0  chapter_3.rpyc
+             0  chapter_4.rpyc
+             0  chapter_5.rpyc
+             0  chapter_6.rpyc
+             0  chapter_7_8.rpyc
+             0  chapter_9.rpyc
+             0  console.rpyc
+             0  credits.rpyc
+             0  definitions.rpyc
+             0  effects.rpyc
+             0  glitchtext.rpyc
+             0  gui.rpyc
+             0  iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii.txt
+             0  import_ddlc.rpyc
+             0  main_menu.rpyc
+             0  monika.chr
+             0  natsuki.chr
+             0  options.rpyc
+             0  overrides.rpyc
+             0  poems.rpyc
+             0  poems_special.rpyc
+             0  poemwords.txt
+             0  sayori.chr
+             0  screens.rpyc
+             0  script-ch0.rpyc
+             0  script-ch1.rpyc
+             0  script-ch10.rpyc
+             0  script-ch2.rpyc
+             0  script-ch20.rpyc
+             0  script-ch21.rpyc
+             0  script-ch22.rpyc
+             0  script-ch23.rpyc
+             0  script-ch3.rpyc
+             0  script-ch30.rpyc
+             0  script-ch4.rpyc
+             0  script-ch40.rpyc
+             0  script-ch5.rpyc
+             0  script-exclusives-natsuki.rpyc
+             0  script-exclusives-sayori.rpyc
+             0  script-exclusives-yuri.rpyc
+             0  script-exclusives2-natsuki.rpyc
+             0  script-exclusives2-yuri.rpyc
+             0  script-poemgame.rpyc
+             0  script-poemresponses.rpyc
+             0  script-poemresponses2.rpyc
+             0  script.rpyc
+             0  splash.rpyc
+             0  transforms.rpyc
+             0  yuri.chr
+  ocorrencias de palavras nos scripts:
+    pt_voce                0
+    pt_nao                 0
+    pt_entao               0
+    pt_porque              0
+    pt_obrigad             0
+    pt_traducao            0
+    en_you                 168
+    en_the                 168
+    en_because             0
+    marca_fallen_angel     0
+    marca_noa              280
+    marca_yuri             56
+    marca_ddlc             0

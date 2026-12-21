@@ -1,0 +1,7 @@
+=== script_version.txt ===
+
+=== work/ipa/Payload/Doki Doki Literature Club!.app/base/renpy/__init__.pyo ===
+
+=== work/ipa/Payload/Doki Doki Literature Club!.app/base/renpy/vc_version.pyo ===
+
+=== python do app ===
