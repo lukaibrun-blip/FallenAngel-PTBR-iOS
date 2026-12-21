@@ -1,0 +1,64 @@
+
+===== sem o fix, variants de iPhone =====
+config.screen_width                1280
+config.screen_height               720
+config.variants                    ['small', 'phone', 'touch', 'ios', None]
+config.developer                   False
+gui.text_xpos                      90
+gui.text_ypos                      62
+gui.text_width                     1100
+gui.textbox_height                 240
+gui.textbox_yalign                 0.99
+gui.name_xpos                      80
+gui.text_size                      30
+gui.choice_button_width            1240
+gui.quick_button_text_size         20
+style.window.xpos                  None
+style.window.ypos                  None
+style.window.xsize                 u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.window.ysize                 u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.window.xfill                 False
+style.window.xalign                u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.window.yalign                u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.window.size                  22
+style.say_dialogue.xpos            None
+style.say_dialogue.ypos            None
+style.say_dialogue.xsize           u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.say_dialogue.ysize           u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.say_dialogue.xfill           False
+style.say_dialogue.xalign          u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.say_dialogue.yalign          u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.say_dialogue.size            22
+style.say_label.xpos               None
+style.say_label.ypos               None
+style.say_label.xsize              u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.say_label.ysize              u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.say_label.xfill              False
+style.say_label.xalign             u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.say_label.yalign             u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.say_label.size               22
+style.namebox                      u"<ausente: Style 'namebox' does not exist.>"
+style.default.xpos                 None
+style.default.ypos                 None
+style.default.xsize                u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.default.ysize                u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.default.xfill                False
+style.default.xalign               u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.default.yalign               u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.default.size                 22
+style.choice_button.xpos           None
+style.choice_button.ypos           None
+style.choice_button.xsize          u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.choice_button.ysize          u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.choice_button.xfill          False
+style.choice_button.xalign         u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.choice_button.yalign         u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.choice_button.size           22
+style.quick_button_text.xpos       None
+style.quick_button_text.ypos       None
+style.quick_button_text.xsize      u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.quick_button_text.ysize      u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.quick_button_text.xfill      False
+style.quick_button_text.xalign     u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.quick_button_text.yalign     u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.quick_button_text.size       22

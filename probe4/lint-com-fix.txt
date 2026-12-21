@@ -1,0 +1,48 @@
+game/script-poemgame.rpy:50: SyntaxWarning: name 'sayoriTime' is used prior to global declaration
+game/script-poemgame.rpy:57: SyntaxWarning: name 'natsukiTime' is used prior to global declaration
+game/script-poemgame.rpy:64: SyntaxWarning: name 'yuriTime' is used prior to global declaration
+game/script-poemgame.rpy:71: SyntaxWarning: name 'monikaTime' is used prior to global declaration
+
+Full traceback:
+  File "renpy/common/00action_data.rpy", line 22, in script
+    init -1600 python:
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
+    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
+    exec(bytecode, globals, locals)
+  File "renpy/common/00action_data.rpy", line 52, in <module>
+    @renpy.pure
+AttributeError: 'module' object has no attribute 'pure'
+
+While running game code:
+  File "renpy/common/00action_data.rpy", line 22, in script
+    init -1600 python:
+  File "renpy/common/00action_data.rpy", line 52, in <module>
+    @renpy.pure
+AttributeError: 'module' object has no attribute 'pure'
+
+Full traceback:
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/bootstrap.py", line 331, in bootstrap
+    renpy.main.main()
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 560, in main
+    renpy.game.context().run(node)
+  File "renpy/common/00action_data.rpy", line 22, in script
+    init -1600 python:
+  File "renpy/common/00action_data.rpy", line 22, in script
+    init -1600 python:
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
+    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
+    exec(bytecode, globals, locals)
+  File "renpy/common/00action_data.rpy", line 52, in <module>
+    @renpy.pure
+AttributeError: 'module' object has no attribute 'pure'
+
+While running game code:
+  File "renpy/common/00action_data.rpy", line 22, in script
+    init -1600 python:
+  File "renpy/common/00action_data.rpy", line 22, in script
+    init -1600 python:
+  File "renpy/common/00action_data.rpy", line 52, in <module>
+    @renpy.pure
+AttributeError: 'module' object has no attribute 'pure'

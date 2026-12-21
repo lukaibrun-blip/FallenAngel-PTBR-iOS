@@ -1,0 +1,9 @@
+=== grep '"small"' em renpy/ ===
+./renpy-7.4.11-sdk/renpy/common/00gui.rpy:302:        if renpy.variant("small"):
+./renpy-7.4.11-sdk/renpy/common/00gui.rpy:452:        phone = renpy.variant("small")
+./renpy-7.4.11-sdk/renpy/main.py:201:            renpy.config.variants.insert(0, "small")
+
+=== grep "'small'" em renpy/ ===
+./renpy-7.4.11-sdk/renpy/main.py:227:            renpy.config.variants.insert(0, 'small')
+./renpy-7.4.11-sdk/renpy/main.py:248:            renpy.config.variants.insert(0, 'small')
+./renpy-7.4.11-sdk/renpy/main.py:291:                renpy.config.variants.insert(0, 'small')
