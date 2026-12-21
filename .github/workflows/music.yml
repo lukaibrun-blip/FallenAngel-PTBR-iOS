@@ -28,17 +28,20 @@ jobs:
           sudo apt-get install -y -qq unar p7zip-full unzip >/dev/null 2>&1 || true
           python3 -m pip install --quiet gdown
 
-      - name: Download the mod and pull out the menu scripts
+      - name: Download the mod and pull out every script
         run: |
           mkdir -p dl work/cmp probe5
           gdown "https://drive.google.com/uc?id=10Sw4CDYmHoWNRmnfCxYZPQJNH6YBvAnt" -O dl/mod.rar
           unar -q -o work dl/mod.rar || 7z x -y -o work dl/mod.rar
           modgame=$(find work -type d -name game | head -1)
           echo "MODGAME=$modgame" >> "$GITHUB_ENV"
-          for nome in main_menu.rpyc overrides.rpyc import_ddlc.rpyc script.rpyc splash.rpyc chapter0.rpyc; do
-            python3 tools/inspect_rpa.py --extrair "$modgame/scripts.rpa" "$nome" "work/cmp/$nome" || true
-          done
-          ls -l work/cmp || true
+          python3 tools/inspect_rpa.py --nomes "$modgame/scripts.rpa" > work/scripts.txt
+          while IFS= read -r nome; do
+            case "$nome" in
+              *.rpyc) python3 tools/inspect_rpa.py --extrair "$modgame/scripts.rpa" "$nome" "work/cmp/$nome" || true ;;
+            esac
+          done < work/scripts.txt
+          ls work/cmp | wc -l
 
       - name: Download the Ren'Py SDK
         run: |
@@ -74,8 +77,20 @@ jobs:
       - name: Onde o mod mexe com musica
         run: |
           {
-            echo "=== musicas em main_menu / overrides / import_ddlc / script / splash ==="
-            grep -n -E "music|main_menu|t1\b|bgm|audio" probe5/*.rpy 2>/dev/null | head -120 || true
+            echo "=== play/stop music por arquivo ==="
+            grep -c -E "play music|stop music|queue music" probe5/*.rpy 2>/dev/null | grep -v ":0" | head -80 || true
+            echo
+            echo "=== linhas com t1, music_poem, renpy.music, channel= ==="
+            grep -n -E "play music t1\b|audio\.t1\b|music_poem|renpy\.music|channel *=|play music t10[0-9]" probe5/*.rpy 2>/dev/null | head -120 || true
+            echo
+            echo "=== before_main_menu / main_menu_music ==="
+            grep -n -E "before_main_menu|main_menu_music|config\.main_menu" probe5/*.rpy 2>/dev/null | head -60 || true
+            echo
+            echo "=== labels de cada arquivo ==="
+            grep -n -E "^label " probe5/*.rpy 2>/dev/null | head -80 || true
+            echo
+            echo "=== todo play music (poucos) ==="
+            grep -n -E "play music" probe5/*.rpy 2>/dev/null | head -60 || true
           } > probe5/music.txt 2>&1
           cat probe5/music.txt || true
 
