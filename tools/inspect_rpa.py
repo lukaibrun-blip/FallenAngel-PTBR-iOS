@@ -143,6 +143,19 @@ def amostra(dados, limite=2500):
     return texto[:limite]
 
 
+def extrair(caminho, nome_saida, destino):
+    """Escreve um arquivo de dentro do .rpa no disco."""
+    versao, chave, indice = ler_indice(caminho)
+    if nome_saida not in indice:
+        raise KeyError("%s nao esta em %s" % (nome_saida, caminho))
+    limite = os.path.getsize(caminho)
+    with open(caminho, "rb") as f:
+        dados = ler_arquivo(f, indice[nome_saida], chave, limite)
+    with open(destino, "wb") as f:
+        f.write(dados)
+    print("%s -> %s (%d bytes, %s)" % (nome_saida, destino, len(dados), versao))
+
+
 def nomes_do_rpa(caminho):
     """Imprime um nome de arquivo por linha, para uso em scripts."""
     _, _, indice = ler_indice(caminho)
@@ -230,5 +243,8 @@ if __name__ == "__main__":
     if sys.argv[1] == "--nomes":
         for argumento in sys.argv[2:]:
             nomes_do_rpa(argumento)
+    elif sys.argv[1] == "--extrair":
+        # --extrair <rpa> <nome dentro do rpa> <arquivo de saida>
+        extrair(sys.argv[2], sys.argv[3], sys.argv[4])
     else:
         main(sys.argv[1:])

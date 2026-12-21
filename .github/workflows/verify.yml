@@ -127,6 +127,19 @@ jobs:
           } > probe2/renpy-version.txt 2>&1
           cat probe2/renpy-version.txt
 
+      - name: Comparar o formato dos .rpyc do mod e da base
+        run: |
+          root=$(dirname "$(find work -name README.html | head -1)")
+          mkdir -p work/cmp
+          python3 tools/inspect_rpa.py --extrair "$root/game/scripts.rpa" gui.rpyc work/cmp/mod-gui.rpyc || true
+          python3 tools/inspect_rpa.py --extrair "$root/game/scripts.rpa" script.rpyc work/cmp/mod-script.rpyc || true
+          app=$(find work/ipa -maxdepth 2 -name "*.app" | head -1)
+          cp "$app/base/game/gui.rpyc" work/cmp/base-gui.rpyc 2>/dev/null || true
+          cp "$app/base/game/script.rpyc" work/cmp/base-script.rpyc 2>/dev/null || true
+          python3 tools/rpyc_info.py work/cmp/mod-gui.rpyc work/cmp/base-gui.rpyc \
+            work/cmp/mod-script.rpyc work/cmp/base-script.rpyc > probe2/rpyc-compare.txt 2>&1 || true
+          cat probe2/rpyc-compare.txt
+
       - name: Commit report
         if: always()
         run: |
