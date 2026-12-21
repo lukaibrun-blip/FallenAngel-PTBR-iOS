@@ -144,6 +144,14 @@ jobs:
             work/cmp/mod-script.rpyc work/cmp/base-script.rpyc > probe2/rpyc-compare.txt 2>&1 || true
           cat probe2/rpyc-compare.txt
 
+      - name: Ler a checagem do splash
+        run: |
+          root=$(dirname "$(find work -name README.html | head -1)")
+          python3 tools/inspect_rpa.py --extrair "$root/game/scripts.rpa" splash.rpyc work/cmp/mod-splash.rpyc || true
+          python3 tools/rpyc_info.py --procura work/cmp/mod-splash.rpyc "DDLC archive files" \
+            > probe2/splash-check.txt 2>&1 || true
+          cat probe2/splash-check.txt
+
       - name: Commit report
         if: always()
         run: |

@@ -82,12 +82,42 @@ def resumo(caminho):
             print("    compilado em:", cru[inicio:inicio + 70].decode("latin-1", "replace"))
 
 
+def procurar(caminho, agulha, margem=500):
+    """Mostra os trechos do .rpyc em volta de um texto (para ler condicoes)."""
+    with open(caminho, "rb") as f:
+        dados = f.read()
+    alvo = agulha.encode("utf-8")
+    achados = 0
+    for slot, (inicio, tamanho) in sorted(slots(dados).items()):
+        try:
+            cru = abrir(dados, inicio, tamanho)
+        except zlib.error:
+            continue
+        for posicao in range(len(cru)):
+            if not cru.startswith(alvo, posicao):
+                continue
+            comeco = max(0, posicao - margem)
+            trecho = cru[comeco:posicao + margem]
+            print("--- slot %s, posicao %d ---" % (slot, posicao))
+            print(trecho.decode("utf-8", "replace"))
+            achados += 1
+            if achados >= 4:
+                return
+        if achados:
+            return
+    if not achados:
+        print("nao achei", agulha)
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print(__doc__)
         sys.exit(2)
-    for argumento in sys.argv[1:]:
-        try:
-            resumo(argumento)
-        except OSError as erro:
-            print("nao consegui ler %s: %s" % (argumento, erro))
+    if sys.argv[1] == "--procura":
+        procurar(sys.argv[2], sys.argv[3])
+    else:
+        for argumento in sys.argv[1:]:
+            try:
+                resumo(argumento)
+            except OSError as erro:
+                print("nao consegui ler %s: %s" % (argumento, erro))
