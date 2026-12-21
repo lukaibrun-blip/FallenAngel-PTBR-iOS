@@ -1,0 +1,12 @@
+======================================================================
+arquivo: work/mod/Fallen Angel/game/mod_assets.rpa
+  formato: RPA-3.0
+  arquivos dentro: 154
+Traceback (most recent call last):
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/tools/inspect_rpa.py", line 150, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/tools/inspect_rpa.py", line 100, in main
+    tamanho = entrada[1]
+              ~~~~~~~^^^
+IndexError: list index out of range

@@ -1,0 +1,25 @@
+dl/mod.rar: RAR 5
+     Flags  File size   Ratio  Mode  Date       Time   Name
+     =====  ==========  =====  ====  ========== =====  ====
+  0. -----       24152  76.7%  Norm  2024-12-30 21:19  Fallen Angel/game/00action_file.rpy
+  1. -----       10938  48.9%  Norm  2024-12-30 21:19  Fallen Angel/game/00action_file.rpyc
+  2. -----       17934  75.2%  Norm  2024-12-30 21:20  Fallen Angel/game/00layout.rpy
+  3. -----        8740  48.7%  Norm  2024-12-30 21:20  Fallen Angel/game/00layout.rpyc
+  4. -----        1047   0.0%  None  2019-12-07 03:25  Fallen Angel/game/gui/button/choice_hover_background.png
+  5. -----        1039   5.0%  Norm  2019-12-07 03:25  Fallen Angel/game/gui/button/choice_idle_background.png
+  6. -----        2294   9.3%  Norm  2019-12-07 03:25  Fallen Angel/game/gui/button/slot_hover_background.png
+  7. -----        4678   1.1%  Norm  2019-12-07 22:20  Fallen Angel/game/gui/button/slot_idle_background.png
+  8. -----       31128  51.4%  Norm  2018-12-21 15:53  Fallen Angel/game/gui/button_properties/game_menu.png
+  9. -----        2892  25.9%  Norm  2019-12-07 22:32  Fallen Angel/game/gui/frame.png
+ 10. -----       84324  39.8%  Norm  2018-12-21 03:44  Fallen Angel/game/gui/menu_bg.png
+ 11. -----   326523772  43.8%  Norm  2026-07-31 17:08  Fallen Angel/game/mod_assets.rpa
+ 12. -----     4030092   7.4%  Norm  2026-07-31 17:08  Fallen Angel/game/scripts.rpa
+ 13. -----        5251  59.8%  Norm  2018-04-09 06:29  Fallen Angel/README.html
+ 14. -----        1115  42.9%  Norm  2026-06-18 17:41  tutorial.txt
+ 15. D----  ----------  -----  ----  2026-07-31 01:51  Fallen Angel/game/gui/button/
+ 16. D----  ----------  -----  ----  2026-07-31 01:51  Fallen Angel/game/gui/button_properties/
+ 17. D----  ----------  -----  ----  2026-07-31 01:51  Fallen Angel/game/gui/
+ 18. D----  ----------  -----  ----  2026-07-31 02:41  Fallen Angel/game/
+ 19. D----  ----------  -----  ----  2026-07-31 02:41  Fallen Angel/
+(Flags: D=Directory, R=Resource fork, L=Link, E=Encrypted, @=Extended attributes)
+(Mode: Norm=Normal v5.0 (0))
