@@ -30,6 +30,12 @@ O pacote PT-BR não é um jogo completo: é um mod para ser copiado **por cima**
 
 Os relatórios brutos ficam em `probe/` e `probe2/`.
 
+## Baixar o IPA pronto
+
+Cada build publica o `.ipa` na página de **[Releases](https://github.com/lukaibrun-blip/FallenAngel-PTBR-iOS/releases)** do repositório. Baixe o `.ipa` da build mais recente e instale.
+
+O arquivo é **sem assinatura**. Instale com TrollStore, SideStore, AltStore, KravaSign ou com a sua conta de desenvolvedor — nenhum `.ipa` fora da App Store instala sem assinatura.
+
 ## Como gerar o IPA
 
 O build roda no GitHub Actions (não precisa de Mac):

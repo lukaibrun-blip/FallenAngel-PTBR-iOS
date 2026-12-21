@@ -129,6 +129,25 @@ jobs:
           path: work/FallenAngel-PTBR-unsigned.ipa
           if-no-files-found: error
 
+      - name: Publish the IPA on the releases page
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ptbr-${{ github.run_number }}
+          name: Fallen Angel PT-BR — build ${{ github.run_number }}
+          body: |
+            Doki Doki Fallen Angel em português brasileiro para iOS.
+
+            **O .ipa é sem assinatura.** Instale com TrollStore, SideStore,
+            AltStore, KravaSign ou com a sua conta de desenvolvedor.
+
+            - Mod original: Doki Doki Fallen Angel, de Noa-AT.
+            - Tradução PT-BR (PC e Android): BisDBr, com permissão do criador.
+            - Porte de DDLC para iOS: Paisseon/DDLC (GPL-3.0).
+
+            DDLC e seus assets são de Team Salvato. Use a cópia que você já possui.
+          files: work/FallenAngel-PTBR-unsigned.ipa
+          fail_on_unmatched_files: true
+
       - name: Commit the version report
         if: always()
         run: |

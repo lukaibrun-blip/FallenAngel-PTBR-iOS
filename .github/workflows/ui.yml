@@ -1,0 +1,174 @@
+name: UI probe
+
+# Mede os valores de interface (gui.*) e os estilos resolvidos do jogo
+# montado e da base iOS, para achar o que esta deslocado na tela do iPhone.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/ui.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unar p7zip-full unzip >/dev/null 2>&1 || true
+          python3 -m pip install --quiet gdown
+
+      - name: Download the mod and the iOS base
+        run: |
+          mkdir -p dl work/cmp work/ipa probe3
+          gdown "https://drive.google.com/uc?id=10Sw4CDYmHoWNRmnfCxYZPQJNH6YBvAnt" -O dl/mod.rar
+          unar -q -o work dl/mod.rar || 7z x -y -o work dl/mod.rar
+          echo "MODGAME=$(find work -type d -name game | head -1)" >> "$GITHUB_ENV"
+          curl -fL --retry 3 -o dl/ddlc.ipa \
+            https://github.com/Paisseon/DDLC/releases/download/v1.0-ddlc-ok15/DDLC.ipa
+          unzip -q dl/ddlc.ipa -d work/ipa
+          echo "APP=$(find work/ipa -maxdepth 2 -name '*.app' | head -1)" >> "$GITHUB_ENV"
+          ls -l "$(find work/ipa -maxdepth 2 -name '*.app' | head -1)/base/game" | head -5
+
+      - name: Tirar os arquivos de interface de dentro do scripts.rpa
+        run: |
+          for nome in gui.rpyc screens.rpyc options.rpyc splash.rpyc definitions.rpyc; do
+            python3 tools/inspect_rpa.py --extrair "$MODGAME/scripts.rpa" "$nome" "work/cmp/mod-$nome" || true
+          done
+          ls -l work/cmp || true
+
+      - name: Baixar o SDK do Ren'Py 7.4.11
+        run: |
+          curl -fL --retry 3 -o dl/renpy.tar.bz2 https://www.renpy.org/dl/7.4.11/renpy-7.4.11-sdk.tar.bz2
+          tar xjf dl/renpy.tar.bz2
+          find . -maxdepth 1 -type d -name "renpy-7.4.11*" | head -1 > sdk-dir.txt
+          echo "sdk: $(cat sdk-dir.txt)"
+          ls "$(cat sdk-dir.txt)/lib" || true
+
+      - name: Descompilar o gui e as screens do mod
+        run: |
+          SDK=$(cat sdk-dir.txt)
+          git clone --depth 1 https://github.com/CensoredUsername/unrpyc.git unrpyc || true
+          if [ ! -d unrpyc ]; then
+            echo "sem unrpyc"
+            exit 0
+          fi
+          cd unrpyc
+          for arquivo in ../work/cmp/mod-*.rpyc; do
+            [ -e "$arquivo" ] || continue
+            for py in "../$SDK/lib/py2-linux-x86_64/python" "../$SDK/lib/py2-linux-x86_64/python2" \
+                      "../$SDK/lib/py2-linux-x86_64/python2.7" python2 python2.7 python3; do
+              if command -v "$py" >/dev/null 2>&1 || [ -x "$py" ]; then
+                if PYTHONPATH="../$SDK" "$py" decompile.py --clobber "$arquivo" >> ../probe3/unrpyc.log 2>&1; then
+                  echo "ok com $py: $arquivo" | tee -a ../probe3/unrpyc.log
+                  break
+                fi
+              fi
+            done
+          done
+          cd ..
+          cp work/cmp/mod-*.rpy probe3/ 2>/dev/null || true
+          ls -l probe3 || true
+
+      - name: Montar o jogo como o build faz
+        run: |
+          mkdir -p work/proj
+          cp -a "$APP/base/game" work/proj/game
+          find work/proj/game -maxdepth 1 -type f \( -name "*.rpyc" -o -name "*.rpy" -o -name "*.rpa" \) -delete
+          python3 tools/inspect_rpa.py --nomes "$MODGAME/mod_assets.rpa" > work/assets.txt
+          python3 tools/inspect_rpa.py --nomes "$MODGAME/scripts.rpa" > work/scripts.txt
+          while IFS= read -r nome; do rm -f "work/proj/game/$nome"; done < work/assets.txt
+          while IFS= read -r nome; do rm -f "work/proj/game/$nome"; done < work/scripts.txt
+          cp -a "$MODGAME/." work/proj/game/
+          python3 tools/rpa_pack.py work/proj/game/images.rpa work/proj/game/images "work/proj/game/gui|gui"
+          python3 tools/rpa_pack.py work/proj/game/audio.rpa work/proj/game/bgm work/proj/game/sfx
+          python3 tools/rpa_pack.py work/proj/game/fonts.rpa "work/proj/game/gui/font|gui/font"
+          rm -rf work/proj/game/images work/proj/game/bgm work/proj/game/sfx work/proj/game/gui
+          ls -l work/proj/game | head -25
+
+      - name: Escrever a sonda de interface
+        run: |
+          cat > work/probe.rpy <<'RPY'
+          # Sonda: escreve os valores de interface que o jogo resolve no init.
+          init 1000 python:
+              import io as _io
+              import os as _os
+
+              _valores = []
+
+              def _por(_rotulo, _objeto, _nome):
+                  try:
+                      _valores.append((_rotulo + "." + _nome, getattr(_objeto, _nome)))
+                  except Exception as _erro:
+                      _valores.append((_rotulo + "." + _nome, "<erro: %s>" % _erro))
+
+              for _nome in ("screen_width", "screen_height", "physical_width",
+                            "physical_height", "archives", "variant", "developer"):
+                  _por("config", config, _nome)
+
+              for _nome in ("text_xpos", "text_ypos", "text_width", "textbox_height",
+                            "textbox_yalign", "name_xpos", "name_ypos", "name_xalign",
+                            "namebox_width", "namebox_height", "namebox_borders",
+                            "choice_button_width", "choice_button_height",
+                            "choice_button_borders", "choice_spacing", "text_size",
+                            "default_font", "name_font", "button_width", "button_height",
+                            "quick_button_text_size", "main_menu_background",
+                            "game_menu_background", "frame_borders"):
+                  _por("gui", gui, _nome)
+
+              for _estilo in ("window", "say_window", "say_label", "namebox",
+                              "choice_button", "choice_vbox", "quick_button", "frame"):
+                  _alvo = getattr(style, _estilo, None)
+                  if _alvo is None:
+                      _valores.append(("style." + _estilo, "<ausente>"))
+                      continue
+                  for _prop in ("xpos", "ypos", "xanchor", "yanchor", "xalign", "yalign",
+                                "xsize", "ysize", "xfill", "yfill", "background", "padding"):
+                      _por("style." + _estilo, _alvo, _prop)
+
+              _saida = _os.environ.get("PROBE_OUT", "/tmp/ui-values.txt")
+              with _io.open(_saida, "a", encoding="utf-8") as _f:
+                  _f.write(u"\n===== %s =====\n" % _os.environ.get("PROBE_TAG", "?"))
+                  for _chave, _valor in _valores:
+                      _f.write(u"%-34s %r\n" % (_chave, _valor))
+          RPY
+          cp work/probe.rpy work/proj/game/zz_probe.rpy
+          mkdir -p work/base
+          cp -a "$APP/base" work/base/proj
+          cp work/probe.rpy work/base/proj/game/zz_probe.rpy
+          echo "pronto"
+
+      - name: Rodar o Ren'Py e medir as duas versoes
+        env:
+          PROBE_OUT: ${{ github.workspace }}/probe3/ui-values.txt
+        run: |
+          SDK=$(cat sdk-dir.txt)
+          mkdir -p probe3
+          : > probe3/ui-values.txt
+          (
+            cd "$SDK"
+            PROBE_TAG="montado (mod PT-BR)" SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
+              ./renpy.sh "$GITHUB_WORKSPACE/work/proj" lint > "$GITHUB_WORKSPACE/probe3/lint-montado.txt" 2>&1 || true
+            PROBE_TAG="base iOS (DDLC puro)" SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
+              ./renpy.sh "$GITHUB_WORKSPACE/work/base/proj" lint > "$GITHUB_WORKSPACE/probe3/lint-base.txt" 2>&1 || true
+          )
+          cat probe3/ui-values.txt || true
+          tail -25 probe3/lint-montado.txt || true
+
+      - name: Commit report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe3 || true
+          git commit -m "probe: medir a interface do jogo montado e da base iOS" || true
+          git push origin "HEAD:${GITHUB_REF_NAME:-main}" || true
