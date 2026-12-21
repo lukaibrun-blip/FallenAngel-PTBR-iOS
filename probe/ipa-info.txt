@@ -1,0 +1,46 @@
+plist: work/ipa/Payload/Doki Doki Literature Club!.app/Info.plist
+BuildMachineOSBuild = 20G527
+CFBundleDevelopmentRegion = en
+CFBundleDisplayName = DDLC
+CFBundleExecutable = Doki Doki Literature Club!
+CFBundleIdentifier = emt.paisseon.ddlc
+CFBundleInfoDictionaryVersion = 6.0
+CFBundleName = Doki Doki Literature Club!
+CFBundlePackageType = APPL
+CFBundleShortVersionString = 1.1.1
+CFBundleSignature = ????
+CFBundleVersion = I Love Emilia
+DTCompiler = com.apple.compilers.llvm.clang.1_0
+DTPlatformBuild = 19C51
+DTPlatformName = iphoneos
+DTPlatformVersion = 15.2
+DTSDKBuild = 19C51
+DTSDKName = iphoneos15.2
+DTXcode = 1321
+DTXcodeBuild = 13C100
+LSRequiresIPhoneOS = True
+MinimumOSVersion = 13.0
+UILaunchStoryboardName = Launch Screen
+UIRequiresFullScreen = True
+UIStatusBarHidden = True
+== strings work/ipa/Payload/Doki
+== strings Doki
+== strings Literature
+== strings Club!.app/Doki
+== strings Doki
+== strings Literature
+== strings Club!
+total 18012
+drwxr-xr-x 5 runner runner     4096 Apr 28  2022 .
+drwxr-xr-x 3 runner runner     4096 Apr 28  2022 ..
+-rw-r--r-- 1 runner runner    18782 Apr 28  2022 AppIcon60x60@2x.png
+-rw-r--r-- 1 runner runner    28232 Apr 28  2022 AppIcon76x76@2x~ipad.png
+-rw-r--r-- 1 runner runner   271256 Apr 28  2022 Assets.car
+-rwxr-xr-x 1 runner runner 17195968 Apr 28  2022 Doki Doki Literature Club!
+-rw-r--r-- 1 runner runner     1284 Apr 28  2022 Info.plist
+drwxr-xr-x 2 runner runner     4096 Apr 28  2022 Launch Screen.storyboardc
+-rw-r--r-- 1 runner runner        8 Apr 28  2022 PkgInfo
+drwxr-xr-x 2 runner runner     4096 Apr 28  2022 _CodeSignature
+drwxr-xr-x 6 runner runner     4096 Apr 28  2022 base
+-rw-r--r-- 1 runner runner    16278 Apr 28  2022 embedded.mobileprovision
+-rw-r--r-- 1 runner runner   876055 Apr 28  2022 splashscreen.png

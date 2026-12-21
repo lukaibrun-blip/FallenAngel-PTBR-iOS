@@ -1,0 +1,21 @@
+dl/mod.rar: RAR 5
+Fallen Angel/game/00action_file.rpy
+Fallen Angel/game/00action_file.rpyc
+Fallen Angel/game/00layout.rpy
+Fallen Angel/game/00layout.rpyc
+Fallen Angel/game/gui/button/choice_hover_background.png
+Fallen Angel/game/gui/button/choice_idle_background.png
+Fallen Angel/game/gui/button/slot_hover_background.png
+Fallen Angel/game/gui/button/slot_idle_background.png
+Fallen Angel/game/gui/button_properties/game_menu.png
+Fallen Angel/game/gui/frame.png
+Fallen Angel/game/gui/menu_bg.png
+Fallen Angel/game/mod_assets.rpa
+Fallen Angel/game/scripts.rpa
+Fallen Angel/README.html
+tutorial.txt
+Fallen Angel/game/gui/button/
+Fallen Angel/game/gui/button_properties/
+Fallen Angel/game/gui/
+Fallen Angel/game/
+Fallen Angel/

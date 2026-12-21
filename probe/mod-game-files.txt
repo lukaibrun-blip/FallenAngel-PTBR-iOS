@@ -1,0 +1,13 @@
+00action_file.rpy
+00action_file.rpyc
+00layout.rpy
+00layout.rpyc
+gui/button/choice_hover_background.png
+gui/button/choice_idle_background.png
+gui/button/slot_hover_background.png
+gui/button/slot_idle_background.png
+gui/button_properties/game_menu.png
+gui/frame.png
+gui/menu_bg.png
+mod_assets.rpa
+scripts.rpa
