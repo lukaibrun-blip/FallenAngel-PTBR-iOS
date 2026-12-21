@@ -56,3 +56,30 @@ init 901:
         xfill False
         xsize 1280
         xalign 0.5
+
+# 4. Musica do menu: o splash do mod toca o tema do menu e o _start do
+#    Ren'Py toca o config.main_menu_music de novo em seguida. Aqui a gente
+#    para o canal "music" ao entrar no menu e toca o tema uma vez so, para
+#    nao sobrar som de tras.
+label before_main_menu:
+    $ renpy.music.stop(channel="music")
+    $ renpy.music.play(config.main_menu_music, channel="music", loop=True)
+    return
+
+# Diagnostico temporario: mostra no canto o que esta tocando em cada canal
+# (sai na proxima build).
+init 900 python:
+    config.overlay_screens.append("zz_som")
+
+screen zz_som():
+    zorder 400
+    frame:
+        xpos 0
+        ypos 0
+        background "#000000cc"
+        padding (8, 6)
+        text ("music: %s\npoem: %s\nsound: %s\nfade: %s" % (
+            renpy.music.get_playing("music"),
+            renpy.music.get_playing("music_poem"),
+            renpy.music.get_playing("sound"),
+            config.fade_music)) size 22 color "#ffffff"
