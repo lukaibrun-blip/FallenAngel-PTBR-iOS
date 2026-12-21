@@ -48,14 +48,19 @@ Os relatórios brutos ficam em `probe/` e `probe2/`.
 
 ## O Doki Doki Salvation
 
-O mesmo repositório também monta o **Doki Doki Salvation** (mod original 1.1, de 12gizguy6) sobre a mesma base iOS do DDLC. O pacote do mod já traz `audio.rpa`, `fonts.rpa`, `images.rpa`, `scripts.rpa` e `video.rpa`, e os `.chr` em `characters/`, então o build só precisa:
+O mesmo repositório também monta o **Doki Doki Salvation em português brasileiro** sobre a base iOS do DDLC. O jogo PT-BR vem do APK da comunidade *Doki Doki Salvation PTBR* (Internet Archive). O Ren'Py do Android guarda o jogo em `assets/x-game/` com `x-` na frente de cada pedaço do caminho (`x-gui/x-bar/x-bottom.png` = `gui/bar/bottom.png`), então o build:
 
-1. baixar o `Doki Doki Salvation 1.1.zip` do Internet Archive e a base iOS do Paisseon;
-2. apagar da base os arquivos soltos com o mesmo nome dos que estão nos `.rpa` do mod (o arquivo solto venceria o `.rpa`);
-3. copiar o `game/` do mod por cima, os `.chr` para `base/characters/`, trocar o bundle id para `com.ptbr.salvation` e empacotar o `.ipa` sem assinatura;
-4. publicar em Releases (tag `salvation-N`) e rodar o lint do Ren'Py 7.4.11 no jogo montado.
+1. baixa o APK e a base iOS do Paisseon;
+2. decodifica `assets/x-game/` para um `game/` normal (1026 arquivos: 6 `.rpyc`, imagens, áudio, fontes, `tl/` e os `.chr`);
+3. apaga os scripts soltos da base (para não duplicar label), copia o jogo PT-BR, leva os `.chr` para `base/characters/`, troca o bundle id para `com.ptbr.salvation` e empacota o `.ipa` sem assinatura;
+4. publica em Releases (tag `salvation-N`) e roda o lint do Ren'Py 7.4.11.
 
-O workflow é [salvation.yml](.github/workflows/salvation.yml). O relatório do pacote e o lint ficam em `probe6/`.
+Dois ajustes são necessários porque o APK é de Android e de um Ren'Py mais novo que o da base (7.4.11):
+
+- `initextract.rpyc`: cria pastas em `/sdcard` no init — no iOS dá `Permission denied` e o jogo não abre; o build apaga esse arquivo;
+- `HideInterface('window')` (no `screens.rpy` do jogo): no 7.4 o `HideInterface` não aceita argumento (`object() takes no parameters.`); o `tools/ios_fix_salvation.rpy` aceita e ignora o argumento.
+
+O workflow é [salvation.yml](.github/workflows/salvation.yml); o lint do `.ipa` publicado é conferido por [salvation-check.yml](.github/workflows/salvation-check.yml). Os relatórios ficam em `probe6/` e `probe9/`.
 
 ## Baixar o IPA pronto
 
