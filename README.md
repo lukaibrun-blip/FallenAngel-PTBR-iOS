@@ -46,6 +46,17 @@ O ajuste é conferido no CI pelo workflow [Variant probe](.github/workflows/vari
 
 Os relatórios brutos ficam em `probe/` e `probe2/`.
 
+## O Doki Doki Salvation
+
+O mesmo repositório também monta o **Doki Doki Salvation** (mod original 1.1, de 12gizguy6) sobre a mesma base iOS do DDLC. O pacote do mod já traz `audio.rpa`, `fonts.rpa`, `images.rpa`, `scripts.rpa` e `video.rpa`, e os `.chr` em `characters/`, então o build só precisa:
+
+1. baixar o `Doki Doki Salvation 1.1.zip` do Internet Archive e a base iOS do Paisseon;
+2. apagar da base os arquivos soltos com o mesmo nome dos que estão nos `.rpa` do mod (o arquivo solto venceria o `.rpa`);
+3. copiar o `game/` do mod por cima, os `.chr` para `base/characters/`, trocar o bundle id para `com.ptbr.salvation` e empacotar o `.ipa` sem assinatura;
+4. publicar em Releases (tag `salvation-N`) e rodar o lint do Ren'Py 7.4.11 no jogo montado.
+
+O workflow é [salvation.yml](.github/workflows/salvation.yml). O relatório do pacote e o lint ficam em `probe6/`.
+
 ## Baixar o IPA pronto
 
 Cada build publica o `.ipa` na página de **[Releases](https://github.com/lukaibrun-blip/FallenAngel-PTBR-iOS/releases)** do repositório. Baixe o `.ipa` da build mais recente e instale.
