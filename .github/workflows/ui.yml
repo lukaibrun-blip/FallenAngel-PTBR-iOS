@@ -89,6 +89,40 @@ jobs:
           while IFS= read -r nome; do rm -f "work/proj/game/$nome"; done < work/assets.txt
           while IFS= read -r nome; do rm -f "work/proj/game/$nome"; done < work/scripts.txt
           cp -a "$MODGAME/." work/proj/game/
+
+      - name: Medir as imagens da interface
+        run: |
+          for nome in textboxred.png nameboxred.png choice_button.png hover_choice_button.png; do
+            python3 tools/inspect_rpa.py --extrair "$MODGAME/mod_assets.rpa" "mod_assets/$nome" "work/cmp/$nome" || true
+          done
+          python3 - > probe3/image-sizes.txt <<'PY'
+          import os, struct, sys
+
+          def tamanho(caminho):
+              try:
+                  with open(caminho, "rb") as f:
+                      cabecalho = f.read(24)
+                  if cabecalho[:8] != b"\x89PNG\r\n\x1a\n":
+                      return None
+                  return struct.unpack(">II", cabecalho[16:24])
+              except Exception:
+                  return None
+
+          raizes = ["work/proj/game/gui", "work/cmp"]
+          for raiz in raizes:
+              for pasta, _, arquivos in os.walk(raiz):
+                  for arquivo in sorted(arquivos):
+                      if not arquivo.lower().endswith(".png"):
+                          continue
+                      caminho = os.path.join(pasta, arquivo)
+                      medida = tamanho(caminho)
+                      relativo = os.path.relpath(caminho, raiz)
+                      print("%-46s %s" % (relativo, "%dx%d" % medida if medida else "?"))
+          PY
+          cat probe3/image-sizes.txt
+
+      - name: Empacotar os assets
+        run: |
           python3 tools/rpa_pack.py work/proj/game/images.rpa work/proj/game/images "work/proj/game/gui|gui"
           python3 tools/rpa_pack.py work/proj/game/audio.rpa work/proj/game/bgm work/proj/game/sfx
           python3 tools/rpa_pack.py work/proj/game/fonts.rpa "work/proj/game/gui/font|gui/font"
