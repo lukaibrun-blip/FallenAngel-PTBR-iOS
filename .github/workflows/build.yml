@@ -87,13 +87,14 @@ jobs:
           cp tools/ios_fix.rpy "$game/zz_ios_fix.rpy"
 
           # O mod exige que audio, images, scripts e fonts estejam em .rpa
-          # (splash.rpy confere config.archives). O DDLC separa por extensao
-          # (options.rpy: build.classify), e os nomes sao os que os scripts
-          # usam: "bg/house.png" para imagens, "gui/..." para a interface,
-          # "bgm/1.ogg" e "sfx/..." para som.
-          python3 tools/rpa_pack.py "$game/images.rpa" "$game/images" "$game/gui|gui"
-          python3 tools/rpa_pack.py "$game/audio.rpa" "$game/bgm" "$game/sfx"
-          python3 tools/rpa_pack.py "$game/fonts.rpa" "$game/gui/font|gui/font"
+          # (splash.rpy confere config.archives). Os nomes dentro do .rpa sao
+          # os caminhos relativos a game/, que e como os scripts pedem os
+          # arquivos ("images/bg/house.png", "bgm/1.ogg"): empacotar a partir
+          # de game/, por extensao, e o que o proprio DDLC faz em
+          # options.rpy (build.classify).
+          python3 tools/rpa_pack.py "$game/images.rpa" --extensoes png jpg -- "$game"
+          python3 tools/rpa_pack.py "$game/audio.rpa" --extensoes ogg mp3 wav -- "$game"
+          python3 tools/rpa_pack.py "$game/fonts.rpa" --extensoes ttf otf -- "$game"
           test -f "$game/scripts.rpa"
 
           # Ja estao dentro dos .rpa; manter as pastas dobraria o tamanho.
@@ -195,9 +196,10 @@ jobs:
           while IFS= read -r nome; do rm -f "work/proj/game/$nome"; done < work/assets.txt
           while IFS= read -r nome; do rm -f "work/proj/game/$nome"; done < work/scripts.txt
           cp -a "$modgame/." work/proj/game/
-          python3 tools/rpa_pack.py work/proj/game/images.rpa work/proj/game/images "work/proj/game/gui|gui"
-          python3 tools/rpa_pack.py work/proj/game/audio.rpa work/proj/game/bgm work/proj/game/sfx
-          python3 tools/rpa_pack.py work/proj/game/fonts.rpa "work/proj/game/gui/font|gui/font"
+          cp tools/ios_fix.rpy work/proj/game/zz_ios_fix.rpy
+          python3 tools/rpa_pack.py work/proj/game/images.rpa --extensoes png jpg -- work/proj/game
+          python3 tools/rpa_pack.py work/proj/game/audio.rpa --extensoes ogg mp3 wav -- work/proj/game
+          python3 tools/rpa_pack.py work/proj/game/fonts.rpa --extensoes ttf otf -- work/proj/game
           rm -rf work/proj/game/images work/proj/game/bgm work/proj/game/sfx work/proj/game/gui
           ls -l work/proj/game | head -25
 

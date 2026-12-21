@@ -18,7 +18,7 @@ O pacote PT-BR não é um jogo completo: é um mod para ser copiado **por cima**
 2. Baixa o `DDLC.ipa` do Paisseon e abre o app; a pasta do jogo é `base/game/`.
 3. Apaga os scripts soltos da base (`.rpyc`/`.rpy`/`.rpa`) — o `scripts.rpa` do mod já traz o conjunto completo, incluindo os `00action_file`/`00layout` que ele usa.
 4. Copia o mod por cima (os dois `.rpa` e as imagens de gui).
-5. Empacota os assets da base em `images.rpa`, `audio.rpa` e `fonts.rpa`, separados por extensão como o `options.rpy` do DDLC faz. Isso é obrigatório: o `splash.rpy` do mod aborta com *"DDLC archive files not found in /game folder"* se `audio`, `images`, `scripts` e `fonts` não estiverem em `config.archives`.
+5. Empacota os assets da base em `images.rpa`, `audio.rpa` e `fonts.rpa`, separados por extensão como o `options.rpy` do DDLC faz. Isso é obrigatório: o `splash.rpy` do mod aborta com *"DDLC archive files not found in /game folder"* se `audio`, `images`, `scripts` e `fonts` não estiverem em `config.archives`. Os nomes dentro dos `.rpa` são os caminhos relativos a `game/` (`images/bg/…`, `bgm/…`, `sfx/…`), que é como os scripts pedem os arquivos.
 6. Renomeia o app para **Fallen Angel**, troca o bundle id para `com.ptbr.fallenangel`, remove a assinatura antiga e empacota o `.ipa` sem assinatura.
 
 ## O ajuste de tela do iOS
