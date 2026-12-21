@@ -1,0 +1,89 @@
+name: Music probe
+
+# Descompila o main_menu, o overrides e o import_ddlc do mod e mostra o que
+# toca musica: o mod traz arquivos que a base nao tem, e o som de fundo
+# duplicado deve sair deles.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/music.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 25
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unar p7zip-full unzip >/dev/null 2>&1 || true
+          python3 -m pip install --quiet gdown
+
+      - name: Download the mod and pull out the menu scripts
+        run: |
+          mkdir -p dl work/cmp probe5
+          gdown "https://drive.google.com/uc?id=10Sw4CDYmHoWNRmnfCxYZPQJNH6YBvAnt" -O dl/mod.rar
+          unar -q -o work dl/mod.rar || 7z x -y -o work dl/mod.rar
+          modgame=$(find work -type d -name game | head -1)
+          echo "MODGAME=$modgame" >> "$GITHUB_ENV"
+          for nome in main_menu.rpyc overrides.rpyc import_ddlc.rpyc script.rpyc splash.rpyc chapter0.rpyc; do
+            python3 tools/inspect_rpa.py --extrair "$modgame/scripts.rpa" "$nome" "work/cmp/$nome" || true
+          done
+          ls -l work/cmp || true
+
+      - name: Download the Ren'Py SDK
+        run: |
+          curl -fL --retry 3 -o dl/renpy.tar.bz2 https://www.renpy.org/dl/7.4.11/renpy-7.4.11-sdk.tar.bz2
+          tar xjf dl/renpy.tar.bz2
+          find . -maxdepth 1 -type d -name "renpy-7.4.11*" | head -1 > sdk-dir.txt
+          echo "sdk: $(cat sdk-dir.txt)"
+
+      - name: Decompile them
+        run: |
+          SDK=$(cat sdk-dir.txt)
+          git clone --depth 1 https://github.com/CensoredUsername/unrpyc.git unrpyc || true
+          entrada=""
+          for candidato in unrpyc/unrpyc.py unrpyc/decompile.py unrpyc/__main__.py; do
+            if [ -f "$candidato" ]; then entrada="$candidato"; break; fi
+          done
+          echo "entrada: $entrada"
+          for arquivo in work/cmp/*.rpyc; do
+            [ -e "$arquivo" ] || continue
+            for py in "$SDK/lib/py2-linux-x86_64/python" "$SDK/lib/py2-linux-x86_64/python2" \
+                      "$SDK/lib/py2-linux-x86_64/python2.7" python2 python2.7 python3; do
+              if command -v "$py" >/dev/null 2>&1 || [ -x "$py" ]; then
+                if PYTHONPATH="$SDK" "$py" "$entrada" --clobber "$arquivo" >> probe5/unrpyc.log 2>&1; then
+                  echo "ok com $py: $arquivo" >> probe5/unrpyc.log
+                  break
+                fi
+              fi
+            done
+          done
+          cp work/cmp/*.rpy probe5/ 2>/dev/null || true
+          ls -l probe5 || true
+
+      - name: Onde o mod mexe com musica
+        run: |
+          {
+            echo "=== musicas em main_menu / overrides / import_ddlc / script / splash ==="
+            grep -n -E "music|main_menu|t1\b|bgm|audio" probe5/*.rpy 2>/dev/null | head -120 || true
+          } > probe5/music.txt 2>&1
+          cat probe5/music.txt || true
+
+      - name: Commit report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe5 || true
+          git commit -m "probe: scripts de menu e musica do mod" || true
+          git push origin "HEAD:${GITHUB_REF_NAME:-main}" || true
