@@ -74,6 +74,12 @@ jobs:
 
           echo "antes: $(find "$game" -maxdepth 1 -type f | wc -l) arquivos na raiz"
 
+          # A base e' um DDLC 1.1.0 recompilado para o Ren'Py 7.4.11, com os
+          # scripts soltos; o scripts.rpa do mod ja traz o conjunto completo
+          # (inclusive o splashscreen), entao os scripts soltos da base saem
+          # para nao duplicar label.
+          find "$game" -maxdepth 1 -type f \( -name "*.rpyc" -o -name "*.rpy" -o -name "*.rpa" \) -delete
+
           # O mod traz audio, fonts, images, scripts e video em .rpa. Os
           # arquivos soltos da base com o mesmo nome sairiam duplicados (e o
           # solto vence o .rpa), entao eles saem primeiro.
@@ -82,13 +88,6 @@ jobs:
             while IFS= read -r nome; do
               [ -n "$nome" ] && rm -f "$game/$nome"
             done < work/nomes.txt
-          done
-
-          # Os scripts da base que o mod nao traz tambem ficam fora: o
-          # scripts.rpa do mod ja e o conjunto completo para o DDLC 1.1.0.
-          for nome in "$game"/*.rpyc; do
-            [ -e "$nome" ] || continue
-            python3 tools/inspect_rpa.py --nomes "$modgame/scripts.rpa" | grep -qx "$(basename "$nome")" && rm -f "$nome"
           done
 
           cp -a "$modgame/." "$game/"
@@ -203,6 +202,7 @@ jobs:
       - name: Prepare the game folder
         run: |
           cp -a "$APP/base/game" work/proj/game
+          find work/proj/game -maxdepth 1 -type f \( -name "*.rpyc" -o -name "*.rpy" -o -name "*.rpa" \) -delete
           for rpa in "$MODGAME"/*.rpa; do
             python3 tools/inspect_rpa.py --nomes "$rpa" > work/nomes.txt
             while IFS= read -r nome; do

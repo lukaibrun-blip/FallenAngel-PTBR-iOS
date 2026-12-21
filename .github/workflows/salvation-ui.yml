@@ -55,6 +55,7 @@ jobs:
         run: |
           mkdir -p work/proj
           cp -a "$APP/base/game" work/proj/game
+          find work/proj/game -maxdepth 1 -type f \( -name "*.rpyc" -o -name "*.rpy" -o -name "*.rpa" \) -delete
           for rpa in "$MODGAME"/*.rpa; do
             python3 tools/inspect_rpa.py --nomes "$rpa" > work/nomes.txt
             while IFS= read -r nome; do
