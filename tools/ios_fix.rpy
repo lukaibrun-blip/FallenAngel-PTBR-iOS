@@ -29,10 +29,16 @@
 #    do arquivo, entao vale mesmo antes do gui.rpy do mod (init -2), que
 #    e quem le renpy.variant("small"). "touch" e "phone" continuam, so o
 #    tamanho de tela volta a ser o de PC.
+#
+#    O import precisa ser "as": no store, renpy e a fachada de funcoes que
+#    os arquivos comuns usam (@renpy.pure, renpy.variant...). Um
+#    "import renpy.config" simples rebindaria o nome renpy para o pacote,
+#    e o init -1600 de 00action_data.rpy quebrava com
+#    "'module' object has no attribute 'pure'" -- o app saia na abertura.
 python early:
-    import renpy.config
+    import renpy.config as _ios_config
 
-    renpy.config.variants = [ v for v in renpy.config.variants if v != "small" ]
+    _ios_config.variants = [ v for v in _ios_config.variants if v != "small" ]
 
 # 2. A resolucao virtual volta a ser a do mod. O porte de iOS calcula a
 #    tela a partir do tamanho fisico do aparelho (config.adjust_view_size),
