@@ -1,0 +1,10 @@
+game/script-poemgame.rpy:48: SyntaxWarning: name 'sayoriTime' is used prior to global declaration
+game/script-poemgame.rpy:58: SyntaxWarning: name 'natsukiTime' is used prior to global declaration
+game/script-poemgame.rpy:68: SyntaxWarning: name 'yuriTime' is used prior to global declaration
+game/script-poemgame.rpy:78: SyntaxWarning: name 'monikaTime' is used prior to global declaration
+
+The label splashscreen is defined twice, at File "script.rpyc", line 849:
+
+and File "game/splash.rpyc", line 201:
+
+

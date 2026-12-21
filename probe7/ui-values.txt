@@ -1,0 +1,108 @@
+
+===== variants de iPhone =====
+config.screen_width                1280
+config.screen_height               720
+config.variants                    ['phone', 'touch', 'ios', None]
+config.developer                   True
+config.adjust_view_size            None
+config.fade_music                  0.0
+gui.text_xpos                      u"<erro: 'StoreModule' object has no attribute 'text_xpos'>"
+gui.text_ypos                      u"<erro: 'StoreModule' object has no attribute 'text_ypos'>"
+gui.text_width                     u"<erro: 'StoreModule' object has no attribute 'text_width'>"
+gui.textbox_height                 182
+gui.textbox_yalign                 0.99
+gui.name_xpos                      350
+gui.name_ypos                      -3
+gui.name_xalign                    0.5
+gui.namebox_width                  168
+gui.namebox_height                 39
+gui.text_size                      24
+gui.choice_button_width            420
+gui.quick_button_text_size         14
+style.window.xpos                  None
+style.window.ypos                  None
+style.window.xsize                 u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.window.ysize                 u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.window.xfill                 False
+style.window.xalign                u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.window.yalign                u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.window.size                  22
+style.say_dialogue.xpos            None
+style.say_dialogue.ypos            None
+style.say_dialogue.xsize           u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.say_dialogue.ysize           u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.say_dialogue.xfill           False
+style.say_dialogue.xalign          u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.say_dialogue.yalign          u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.say_dialogue.size            22
+style.say_label.xpos               None
+style.say_label.ypos               None
+style.say_label.xsize              u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.say_label.ysize              u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.say_label.xfill              False
+style.say_label.xalign             u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.say_label.yalign             u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.say_label.size               22
+style.namebox                      u"<ausente: Style 'namebox' does not exist.>"
+style.default.xpos                 None
+style.default.ypos                 None
+style.default.xsize                u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.default.ysize                u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.default.xfill                False
+style.default.xalign               u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.default.yalign               u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.default.size                 22
+
+===== desktop =====
+config.screen_width                1280
+config.screen_height               720
+config.variants                    [u'large', u'pc', None]
+config.developer                   True
+config.adjust_view_size            None
+config.fade_music                  0.0
+gui.text_xpos                      u"<erro: 'StoreModule' object has no attribute 'text_xpos'>"
+gui.text_ypos                      u"<erro: 'StoreModule' object has no attribute 'text_ypos'>"
+gui.text_width                     u"<erro: 'StoreModule' object has no attribute 'text_width'>"
+gui.textbox_height                 182
+gui.textbox_yalign                 0.99
+gui.name_xpos                      350
+gui.name_ypos                      -3
+gui.name_xalign                    0.5
+gui.namebox_width                  168
+gui.namebox_height                 39
+gui.text_size                      24
+gui.choice_button_width            420
+gui.quick_button_text_size         14
+style.window.xpos                  None
+style.window.ypos                  None
+style.window.xsize                 u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.window.ysize                 u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.window.xfill                 False
+style.window.xalign                u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.window.yalign                u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.window.size                  22
+style.say_dialogue.xpos            None
+style.say_dialogue.ypos            None
+style.say_dialogue.xsize           u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.say_dialogue.ysize           u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.say_dialogue.xfill           False
+style.say_dialogue.xalign          u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.say_dialogue.yalign          u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.say_dialogue.size            22
+style.say_label.xpos               None
+style.say_label.ypos               None
+style.say_label.xsize              u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.say_label.ysize              u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.say_label.xfill              False
+style.say_label.xalign             u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.say_label.yalign             u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.say_label.size               22
+style.namebox                      u"<ausente: Style 'namebox' does not exist.>"
+style.default.xpos                 None
+style.default.ypos                 None
+style.default.xsize                u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xsize'>"
+style.default.ysize                u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'ysize'>"
+style.default.xfill                False
+style.default.xalign               u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'xalign'>"
+style.default.yalign               u"<erro: 'renpy.styledata.styleclass.Style' object has no attribute 'yalign'>"
+style.default.size                 22
