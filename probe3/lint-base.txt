@@ -1,0 +1,52 @@
+game/script-poemgame.rpy:48: SyntaxWarning: name 'sayoriTime' is used prior to global declaration
+game/script-poemgame.rpy:58: SyntaxWarning: name 'natsukiTime' is used prior to global declaration
+game/script-poemgame.rpy:68: SyntaxWarning: name 'yuriTime' is used prior to global declaration
+game/script-poemgame.rpy:78: SyntaxWarning: name 'monikaTime' is used prior to global declaration
+
+Full traceback:
+  File "game/zz_probe.rpy", line 2, in script
+    init 1000 python:
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
+    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
+    exec(bytecode, globals, locals)
+  File "game/zz_probe.rpy", line 30, in <module>
+    _alvo = getattr(style, _estilo, None)
+  File "style.pyx", line 216, in renpy.style.StyleManager.__getattr__
+  File "style.pyx", line 83, in renpy.style.get_style
+Exception: Style 'namebox' does not exist.
+
+While running game code:
+  File "game/zz_probe.rpy", line 2, in script
+    init 1000 python:
+  File "game/zz_probe.rpy", line 30, in <module>
+    _alvo = getattr(style, _estilo, None)
+Exception: Style 'namebox' does not exist.
+
+Full traceback:
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/bootstrap.py", line 331, in bootstrap
+    renpy.main.main()
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 560, in main
+    renpy.game.context().run(node)
+  File "game/zz_probe.rpy", line 2, in script
+    init 1000 python:
+  File "game/zz_probe.rpy", line 2, in script
+    init 1000 python:
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
+    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
+    exec(bytecode, globals, locals)
+  File "game/zz_probe.rpy", line 30, in <module>
+    _alvo = getattr(style, _estilo, None)
+  File "style.pyx", line 216, in renpy.style.StyleManager.__getattr__
+  File "style.pyx", line 83, in renpy.style.get_style
+Exception: Style 'namebox' does not exist.
+
+While running game code:
+  File "game/zz_probe.rpy", line 2, in script
+    init 1000 python:
+  File "game/zz_probe.rpy", line 2, in script
+    init 1000 python:
+  File "game/zz_probe.rpy", line 30, in <module>
+    _alvo = getattr(style, _estilo, None)
+Exception: Style 'namebox' does not exist.
