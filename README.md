@@ -23,9 +23,19 @@ O pacote PT-BR não é um jogo completo: é um mod para ser copiado **por cima**
 
 ## O ajuste de tela do iOS
 
-O mod posiciona o texto em coordenadas absolutas (`gui.text_xpos = 268`) e ancora a caixa de diálogo em `xalign 0.5` dentro de uma janela com `xfill True` (`screens.rpy`, `style window`). Isso só alinha enquanto a tela virtual tiver os 1280 px para os quais o mod foi desenhado — numa tela mais larga a caixa anda para o centro e o texto sai para fora dela.
+O mod foi desenhado em 1280×720 e posiciona o texto em coordenadas absolutas (`gui.text_xpos = 268`, `gui.text_width = 744`) numa janela de 182 px (`gui.textbox_height`), com a caixa (`textboxred.png`, 816×146) encostada no rodapé dessa janela (`screens.rpy`, `style window`).
 
-O build copia `tools/ios_fix.rpy` para o jogo, que volta a resolução virtual para 1280×720 e fixa a janela do diálogo nessa largura. Numa tela de 1280 o resultado é idêntico ao original.
+No iPhone o Ren'Py liga o variant `small` (`renpy/main.py`, `choose_variants`), e o `gui.rpy` do mod tem um bloco para ele que troca `textbox_height` para 240, `text_xpos` para 90 e `text_width` para 1100. Com a janela de 240 px o texto sai 32 px acima do topo da caixa e 140 px à esquerda dela — era o "texto fora da caixa". O DDLC base para iOS desliga esse bloco (deixa um `if False:` no `gui.rpy` dele).
+
+O build copia `tools/ios_fix.rpy` para o jogo, que:
+
+1. tira o variant `small` de `config.variants` num `python early:` (roda no parse, antes do `init -2` do `gui.rpy` do mod), devolvendo os valores de PC;
+2. volta a resolução virtual para 1280×720 (`config.adjust_view_size = None`);
+3. fixa a janela do diálogo em 1280 px centrada.
+
+O import do item 1 precisa ser `import renpy.config as ...`: no store, `renpy` é a fachada de funções que os arquivos comuns usam (`@renpy.pure`, `renpy.variant`…), e um `import renpy.config` simples rebindava esse nome — o init de `00action_data.rpy` quebrava com `'module' object has no attribute 'pure'` e o app saía na abertura.
+
+O ajuste é conferido no CI pelo workflow [Variant probe](.github/workflows/variant.yml): ele roda o jogo montado com `RENPY_VARIANT="small phone touch ios"` e compara os valores de interface com e sem o fix. Com o fix: `gui.text_xpos 268`, `gui.text_width 744`, `gui.textbox_height 182`, `gui.text_size 24`.
 
 ## O que foi conferido
 
