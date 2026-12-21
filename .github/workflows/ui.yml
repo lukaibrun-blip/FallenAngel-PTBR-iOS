@@ -63,12 +63,25 @@ jobs:
             exit 0
           fi
           cd unrpyc
+          ls -R . | head -40 >> ../probe3/unrpyc.log 2>&1 || true
+          entrada=""
+          for candidato in unrpyc.py decompile.py; do
+            if [ -f "$candidato" ]; then
+              entrada="$candidato"
+              break
+            fi
+          done
+          echo "entrada: $entrada" >> ../probe3/unrpyc.log
+          if [ -z "$entrada" ]; then
+            cd ..
+            exit 0
+          fi
           for arquivo in ../work/cmp/mod-*.rpyc; do
             [ -e "$arquivo" ] || continue
             for py in "../$SDK/lib/py2-linux-x86_64/python" "../$SDK/lib/py2-linux-x86_64/python2" \
                       "../$SDK/lib/py2-linux-x86_64/python2.7" python2 python2.7 python3; do
               if command -v "$py" >/dev/null 2>&1 || [ -x "$py" ]; then
-                if PYTHONPATH="../$SDK" "$py" decompile.py --clobber "$arquivo" >> ../probe3/unrpyc.log 2>&1; then
+                if PYTHONPATH="../$SDK" "$py" "$entrada" --clobber "$arquivo" >> ../probe3/unrpyc.log 2>&1; then
                   echo "ok com $py: $arquivo" | tee -a ../probe3/unrpyc.log
                   break
                 fi
@@ -161,9 +174,10 @@ jobs:
 
               for _estilo in ("window", "say_window", "say_label", "namebox",
                               "choice_button", "choice_vbox", "quick_button", "frame"):
-                  _alvo = getattr(style, _estilo, None)
-                  if _alvo is None:
-                      _valores.append(("style." + _estilo, "<ausente>"))
+                  try:
+                      _alvo = getattr(style, _estilo)
+                  except Exception as _erro:
+                      _valores.append(("style." + _estilo, "<ausente: %s>" % _erro))
                       continue
                   for _prop in ("xpos", "ypos", "xanchor", "yanchor", "xalign", "yalign",
                                 "xsize", "ysize", "xfill", "yfill", "background", "padding"):
