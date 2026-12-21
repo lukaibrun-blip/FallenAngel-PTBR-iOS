@@ -1,0 +1,38 @@
+=== musicas em main_menu / overrides / import_ddlc / script / splash ===
+probe5/chapter0.rpy:7:    stop music fadeout 2.0
+probe5/chapter0.rpy:10:    play music t2
+probe5/chapter0.rpy:61:    stop music fadeout 2.0
+probe5/chapter0.rpy:62:    play music t106
+probe5/chapter0.rpy:63:    scene bg act1
+probe5/chapter0.rpy:68:    stop music fadeout 2.0
+probe5/chapter0.rpy:77:    stop music fadeout 2.0
+probe5/chapter0.rpy:80:    play music t3
+probe5/chapter0.rpy:210:    stop music fadeout 2.0
+probe5/chapter0.rpy:264:    play music t3
+probe5/chapter0.rpy:592:    stop music fadeout 2.0
+probe5/chapter0.rpy:595:    play music t112
+probe5/chapter0.rpy:620:    stop music fadeout 2.0
+probe5/chapter0.rpy:623:    play music t8
+probe5/chapter0.rpy:743:    stop music fadeout 3.0
+probe5/import_ddlc.rpy:164:        if old_persistent._seen_audio is not None:
+probe5/import_ddlc.rpy:165:            persistent._seen_audio=old_persistent._seen_audio
+probe5/main_menu.rpy:1:screen main_menu():
+probe5/main_menu.rpy:6:    style_prefix "main_menu"
+probe5/main_menu.rpy:31:                style "main_menu_title"
+probe5/main_menu.rpy:34:                style "main_menu_version"
+probe5/main_menu.rpy:39:style main_menu_frame is empty
+probe5/main_menu.rpy:40:style main_menu_vbox is vbox
+probe5/main_menu.rpy:41:style main_menu_text is gui_text
+probe5/main_menu.rpy:42:style main_menu_title is main_menu_text
+probe5/main_menu.rpy:43:style main_menu_version is main_menu_text:
+probe5/main_menu.rpy:48:style main_menu_frame:
+probe5/main_menu.rpy:54:style main_menu_vbox:
+probe5/main_menu.rpy:61:style main_menu_text:
+probe5/main_menu.rpy:68:style main_menu_title:
+probe5/script.rpy:85:    stop music fadeout 2.0
+probe5/splash.rpy:7:    for archive in ['audio','images','scripts','fonts']:
+probe5/splash.rpy:262:    $ config.main_menu_music = "/mod_assets/Title_reorch.ogg"
+probe5/splash.rpy:263:    $ renpy.music.play(config.main_menu_music)
+probe5/splash.rpy:288:        stop music
+probe5/splash.rpy:311:        renpy.context()._main_menu = False
+probe5/splash.rpy:312:        main_menu = False
