@@ -62,6 +62,21 @@ Dois ajustes são necessários porque o APK é de Android e de um Ren'Py mais no
 
 O workflow é [salvation.yml](.github/workflows/salvation.yml); o lint do `.ipa` publicado é conferido por [salvation-check.yml](.github/workflows/salvation-check.yml). Os relatórios ficam em `probe6/` e `probe9/`.
 
+## O Doki Doki Blue Skies
+
+O repositório também monta o **Doki Doki Blue Skies 1.0.5 em português brasileiro** sobre a base iOS do DDLC, do mesmo jeito que o Salvation. O jogo PT-BR vem do pacote *Doki Doki Blue Skies 1.0.5 (Português)* do acervo *Doki Doki Android Mods PT-BR* no Internet Archive (um APK de Android, com o mesmo layout `assets/x-game/` com `x-` no começo de cada pedaço do caminho).
+
+O workflow [blueskies.yml](.github/workflows/blueskies.yml) baixa o APK e a base do Paisseon, decodifica o jogo (1556 arquivos: 40 `.rpyc`, imagens, áudio, fontes, os `.chr`), apaga os scripts soltos da base, leva os `.chr` para `base/characters/`, tira o `initextract.rpyc` (o `/sdcard` do Android), renomeia o app para **Blue Skies** com o bundle id `com.blueskies.ptbr` e ícone próprio, e publica o `.ipa` sem assinatura (tag `blueskies-N`).
+
+O `tools/ios_fix_blueskies.rpy` copiado para o jogo faz, além do que já é feito no Fallen Angel e no Salvation:
+
+- tira o variant `small`, desliga o `config.adjust_view_size` e fixa a janela do diálogo na largura da tela do mod (1280) — o `gui.rpy` do Blue Skies tem um bloco para `small` que trocaria a caixa para 240 px;
+- aceita e ignora o argumento de `HideInterface('window')`, que o 7.4.11 não aceita;
+- volta `config.savedir` para a pasta **Documents** do app antes do `savelocation.init`: o `options.rpy` do mod (do APK) grava `config.savedir = "/sdcard/Android/data/com.blueskies.ddlc/DDLC_Blue_Skies"`, e no iOS essa pasta não existe — sem isso o jogo não salva nem guarda o persistent;
+- mostra `open()` e `file()` para dentro da Documents quando o caminho começa com `/sdcard/`: no fim do dia 7 o `script.rpy` do mod grava `hxppy thxughts.png` em `/sdcard/...` num `open()` sem `try`, que derrubava o jogo.
+
+O lint do Ren'Py 7.4.11 no `.ipa` publicado é conferido por [blueskies-check.yml](.github/workflows/blueskies-check.yml), que também descompila os scripts do mod com o unrpyc. O relatório do jogo montado dá 44 356 blocos de diálogo, 422 568 palavras e 2 374 836 caracteres, com os avisos normais de conteúdo do mod. Os relatórios ficam em `probe10/`.
+
 ## Baixar o IPA pronto
 
 Cada build publica o `.ipa` na página de **[Releases](https://github.com/lukaibrun-blip/FallenAngel-PTBR-iOS/releases)** do repositório. Baixe o `.ipa` da build mais recente e instale.
