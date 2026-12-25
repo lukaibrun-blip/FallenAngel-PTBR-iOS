@@ -1,0 +1,362 @@
+﻿Ren'Py 7.4.11.2266 lint report, generated at: Fri Dec 25 21:35:20 2026
+
+game/cgs.rpyc:177 Image y_cg5_exp3 uses file 'mod_assets/y_cg5_exp3.png', which is not loadable.
+
+game/cgs.rpyc:178 Image y_cgh_2 uses file 'mod_assets/y_cgh_2.png', which is not loadable.
+
+game/credits.rpyc:4 Image credits_cg1 uses file '/mod_assets/coryinthehouse.jpg', which is not loadable.
+
+game/credits.rpyc:4 Image credits_cg1 uses file '/mod_assets/coryinthehouse.jpg', which is not loadable.
+
+game/credits.rpyc:10 Image credits_cg2 uses file '/mod_assets/courtyard.jpg', which is not loadable.
+
+game/credits.rpyc:10 Image credits_cg2 uses file '/mod_assets/courtyard.jpg', which is not loadable.
+
+game/credits.rpyc:16 Image credits_cg3 uses file '/mod_assets/library.png', which is not loadable.
+
+game/credits.rpyc:16 Image credits_cg3 uses file '/mod_assets/lr.jpg', which is not loadable.
+
+game/credits.rpyc:16 Image credits_cg3 uses file '/mod_assets/library.png', which is not loadable.
+
+game/credits.rpyc:16 Image credits_cg3 uses file '/mod_assets/lr.jpg', which is not loadable.
+
+game/credits.rpyc:22 Image credits_cg4 uses file '/mod_assets/piano.jpg', which is not loadable.
+
+game/credits.rpyc:22 Image credits_cg4 uses file '/mod_assets/piano.jpg', which is not loadable.
+
+game/credits.rpyc:28 Image credits_cg5 uses file '/mod_assets/roof_top.jpg', which is not loadable.
+
+game/credits.rpyc:28 Image credits_cg5 uses file '/mod_assets/roof_top.jpg', which is not loadable.
+
+game/credits.rpyc:34 Image credits_cg6 uses file '/mod_assets/school.jpg', which is not loadable.
+
+game/credits.rpyc:34 Image credits_cg6 uses file '/mod_assets/school.jpg', which is not loadable.
+
+game/credits.rpyc:40 Image credits_cg7 uses file '/mod_assets/school_kitchen.jpg', which is not loadable.
+
+game/credits.rpyc:40 Image credits_cg7 uses file '/mod_assets/school_kitchen.jpg', which is not loadable.
+
+game/credits.rpyc:46 Image credits_cg8 uses file '/mod_assets/street.jpg', which is not loadable.
+
+game/credits.rpyc:46 Image credits_cg8 uses file '/mod_assets/street.jpg', which is not loadable.
+
+game/credits.rpyc:52 Image credits_cg9 uses file '/mod_assets/paddedroom.jpg', which is not loadable.
+
+game/credits.rpyc:52 Image credits_cg9 uses file '/mod_assets/paddedroom.jpg', which is not loadable.
+
+game/credits.rpyc:64 Image credits_cg1_locked uses file '/mod_assets/coryinthehouse.jpg', which is not loadable.
+
+game/credits.rpyc:70 Image credits_cg2_locked uses file '/mod_assets/courtyard.jpg', which is not loadable.
+
+game/credits.rpyc:76 Image credits_cg3_locked uses file '/mod_assets/library.png', which is not loadable.
+
+game/credits.rpyc:82 Image credits_cg4_locked uses file '/mod_assets/piano.jpg', which is not loadable.
+
+game/credits.rpyc:88 Image credits_cg5_locked uses file '/mod_assets/roof_top.jpg', which is not loadable.
+
+game/credits.rpyc:94 Image credits_cg6_locked uses file '/mod_assets/school.jpg', which is not loadable.
+
+game/credits.rpyc:100 Image credits_cg7_locked uses file '/mod_assets/street.jpg', which is not loadable.
+
+game/credits.rpyc:106 Image credits_cg8_locked uses file '/mod_assets/paddedroom.jpg', which is not loadable.
+
+game/credits.rpyc:112 Image credits_cg9_locked uses file '/mod_assets/school_kitchen.jpg', which is not loadable.
+
+game/credits.rpyc:164 Image credits_logo uses file '/mod_assets/DDLCModTemplateLogo.png', which is not loadable.
+
+game/credits.rpyc:164 Image credits_logo uses file '/mod_assets/DDLCModTemplateLogo.png', which is not loadable.
+
+game/definitions.rpyc:103 define audio.hell already defined at game/definitions.rpyc:93
+
+game/definitions.rpyc:196 Image movieshow uses file '/mod_assets/coryinthehouse.jpg', which is not loadable.
+
+game/definitions.rpyc:1756 Image monika 4b_dark uses file 'mod_assets/monika/bd.png', which is not loadable.
+
+game/definitions.rpyc:3524 Image natsuki blackeye_end1 uses file 'mod_assets/natsuki/black_eye/blackeye_end1.png', which is not loadable.
+
+game/definitions.rpyc:3525 Image natsuki blackeye_end2 uses file 'mod_assets/natsuki/black_eye/blackeye_end2.png', which is not loadable.
+
+game/definitions.rpyc:3526 Image natsuki blackeye_end3 uses file 'mod_assets/natsuki/black_eye/blackeye_end3.png', which is not loadable.
+
+game/definitions.rpyc:3527 Image natsuki blackeye_end4 uses file 'mod_assets/natsuki/black_eye/blackeye_end4.png', which is not loadable.
+
+game/definitions.rpyc:3528 Image natsuki blackeye_end5 uses file 'mod_assets/natsuki/black_eye/blackeye_end5.png', which is not loadable.
+
+game/definitions.rpyc:3529 Image natsuki blackeye_end6 uses file 'mod_assets/natsuki/black_eye/blackeye_end6.png', which is not loadable.
+
+game/definitions.rpyc:3530 Image natsuki blackeye_end7 uses file 'mod_assets/natsuki/black_eye/blackeye_end7.png', which is not loadable.
+
+game/definitions.rpyc:3531 Image natsuki blackeye_end8 uses file 'mod_assets/natsuki/black_eye/blackeye_end8.png', which is not loadable.
+
+game/definitions.rpyc:3601 Image monika 6ba uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3602 Image monika 6bb uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3603 Image monika 6bc uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3604 Image monika 6bd uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3605 Image monika 6be uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3606 Image monika 6bf uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3607 Image monika 6bg uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3608 Image monika 6bh uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3609 Image monika 6bi uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3610 Image monika 6bj uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3611 Image monika 6bk uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3612 Image monika 6bl uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3613 Image monika 6bm uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3614 Image monika 6bn uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3615 Image monika 6bo uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3616 Image monika 6bp uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3617 Image monika 6bq uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3618 Image monika 6br uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3619 Image monika 6bs uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3620 Image monika 6bt uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3621 Image monika 6bu uses file 'mod_assets/monika/3ra.png', which is not loadable.
+
+game/definitions.rpyc:3856 Image sayori 1s_halloween uses file 'mod_assets/halloween/sayori/s.png', which is not loadable.
+
+game/definitions.rpyc:3857 Image sayori 1t_halloween uses file 'mod_assets/halloween/sayori/t.png', which is not loadable.
+
+game/definitions.rpyc:3860 Image sayori 1w_halloween uses file 'mod_assets/halloween/sayori/w.png', which is not loadable.
+
+game/definitions.rpyc:3883 Image sayori 2s_halloween uses file 'mod_assets/halloween/sayori/s.png', which is not loadable.
+
+game/definitions.rpyc:3884 Image sayori 2t_halloween uses file 'mod_assets/halloween/sayori/t.png', which is not loadable.
+
+game/definitions.rpyc:3887 Image sayori 2w_halloween uses file 'mod_assets/halloween/sayori/w.png', which is not loadable.
+
+game/definitions.rpyc:3910 Image sayori 3s_halloween uses file 'mod_assets/halloween/sayori/s.png', which is not loadable.
+
+game/definitions.rpyc:3911 Image sayori 3t_halloween uses file 'mod_assets/halloween/sayori/t.png', which is not loadable.
+
+game/definitions.rpyc:3914 Image sayori 3w_halloween uses file 'mod_assets/halloween/sayori/w.png', which is not loadable.
+
+game/definitions.rpyc:3937 Image sayori 4s_halloween uses file 'mod_assets/halloween/sayori/s.png', which is not loadable.
+
+game/definitions.rpyc:3938 Image sayori 4t_halloween uses file 'mod_assets/halloween/sayori/t.png', which is not loadable.
+
+game/definitions.rpyc:3941 Image sayori 4w_halloween uses file 'mod_assets/halloween/sayori/w.png', which is not loadable.
+
+game/definitions.rpyc:3946 Image natsuki 11_halloween uses file 'mod_assets/halloween/natsuki/1t.png', which is not loadable.
+
+game/definitions.rpyc:3958 Image natsuki 1l_halloween uses file 'mod_assets/halloween/natsuki/l.png', which is not loadable.
+
+game/definitions.rpyc:3962 Image natsuki 1p_halloween uses file 'mod_assets/halloween/natsuki/p.png', which is not loadable.
+
+game/definitions.rpyc:3964 Image natsuki 1r_halloween uses file 'mod_assets/halloween/natsuki/r.png', which is not loadable.
+
+game/definitions.rpyc:3967 Image natsuki 1u_halloween uses file 'mod_assets/halloween/natsuki/u.png', which is not loadable.
+
+game/definitions.rpyc:3974 Image natsuki 21_halloween uses file 'mod_assets/halloween/natsuki/1t.png', which is not loadable.
+
+game/definitions.rpyc:3986 Image natsuki 2l_halloween uses file 'mod_assets/halloween/natsuki/l.png', which is not loadable.
+
+game/definitions.rpyc:3990 Image natsuki 2p_halloween uses file 'mod_assets/halloween/natsuki/p.png', which is not loadable.
+
+game/definitions.rpyc:3992 Image natsuki 2r_halloween uses file 'mod_assets/halloween/natsuki/r.png', which is not loadable.
+
+game/definitions.rpyc:3995 Image natsuki 2u_halloween uses file 'mod_assets/halloween/natsuki/u.png', which is not loadable.
+
+game/definitions.rpyc:4002 Image natsuki 31_halloween uses file 'mod_assets/halloween/natsuki/1t.png', which is not loadable.
+
+game/definitions.rpyc:4014 Image natsuki 3l_halloween uses file 'mod_assets/halloween/natsuki/l.png', which is not loadable.
+
+game/definitions.rpyc:4018 Image natsuki 3p_halloween uses file 'mod_assets/halloween/natsuki/p.png', which is not loadable.
+
+game/definitions.rpyc:4020 Image natsuki 3r_halloween uses file 'mod_assets/halloween/natsuki/r.png', which is not loadable.
+
+game/definitions.rpyc:4023 Image natsuki 3u_halloween uses file 'mod_assets/halloween/natsuki/u.png', which is not loadable.
+
+game/definitions.rpyc:4030 Image natsuki 41_halloween uses file 'mod_assets/halloween/natsuki/1t.png', which is not loadable.
+
+game/definitions.rpyc:4042 Image natsuki 4l_halloween uses file 'mod_assets/halloween/natsuki/l.png', which is not loadable.
+
+game/definitions.rpyc:4046 Image natsuki 4p_halloween uses file 'mod_assets/halloween/natsuki/p.png', which is not loadable.
+
+game/definitions.rpyc:4048 Image natsuki 4r_halloween uses file 'mod_assets/halloween/natsuki/r.png', which is not loadable.
+
+game/definitions.rpyc:4051 Image natsuki 4u_halloween uses file 'mod_assets/halloween/natsuki/u.png', which is not loadable.
+
+game/definitions.rpyc:4062 Image yuri 4_halloween uses file 'mod_assets/halloween/yuri/3.png', which is not loadable.
+
+game/definitions.rpyc:4062 Image yuri 4_halloween uses file 'mod_assets/halloween/yuri/a2.png', which is not loadable.
+
+game/definitions.rpyc:4079 Image yuri 1p_halloween uses file 'mod_assets/halloween/yuri/p.png', which is not loadable.
+
+game/definitions.rpyc:4081 Image yuri 1r_halloween uses file 'mod_assets/halloween/yuri/r.png', which is not loadable.
+
+game/definitions.rpyc:4082 Image yuri 1s_halloween uses file 'mod_assets/halloween/yuri/s.png', which is not loadable.
+
+game/definitions.rpyc:4103 Image yuri 2p_halloween uses file 'mod_assets/halloween/yuri/p.png', which is not loadable.
+
+game/definitions.rpyc:4105 Image yuri 2r_halloween uses file 'mod_assets/halloween/yuri/r.png', which is not loadable.
+
+game/definitions.rpyc:4106 Image yuri 2s_halloween uses file 'mod_assets/halloween/yuri/s.png', which is not loadable.
+
+game/definitions.rpyc:4127 Image yuri 3p_halloween uses file 'mod_assets/halloween/yuri/p.png', which is not loadable.
+
+game/definitions.rpyc:4129 Image yuri 3r_halloween uses file 'mod_assets/halloween/yuri/r.png', which is not loadable.
+
+game/definitions.rpyc:4130 Image yuri 3s_halloween uses file 'mod_assets/halloween/yuri/s.png', which is not loadable.
+
+game/definitions.rpyc:4137 Image yuri 1y2_halloween uses file 'mod_assets/halloween/yuri/y2.png', which is not loadable.
+
+game/definitions.rpyc:4138 Image yuri 1y3_halloween uses file 'mod_assets/halloween/yuri/y3.png', which is not loadable.
+
+game/definitions.rpyc:4140 Image yuri 1y5_halloween uses file 'mod_assets/halloween/yuri/y5.png', which is not loadable.
+
+game/definitions.rpyc:4142 Image yuri 1y7_halloween uses file 'mod_assets/halloween/yuri/y7.png', which is not loadable.
+
+game/definitions.rpyc:4144 Image yuri 2y2_halloween uses file 'mod_assets/halloween/yuri/y2.png', which is not loadable.
+
+game/definitions.rpyc:4145 Image yuri 2y3_halloween uses file 'mod_assets/halloween/yuri/y3.png', which is not loadable.
+
+game/definitions.rpyc:4147 Image yuri 2y5_halloween uses file 'mod_assets/halloween/yuri/y5.png', which is not loadable.
+
+game/definitions.rpyc:4149 Image yuri 2y7_halloween uses file 'mod_assets/halloween/yuri/y7.png', which is not loadable.
+
+game/definitions.rpyc:4151 Image yuri 3y2_halloween uses file 'mod_assets/halloween/yuri/y2.png', which is not loadable.
+
+game/definitions.rpyc:4152 Image yuri 3y3_halloween uses file 'mod_assets/halloween/yuri/y3.png', which is not loadable.
+
+game/definitions.rpyc:4154 Image yuri 3y5_halloween uses file 'mod_assets/halloween/yuri/y5.png', which is not loadable.
+
+game/definitions.rpyc:4156 Image yuri 3y7_halloween uses file 'mod_assets/halloween/yuri/y7.png', which is not loadable.
+
+game/definitions.rpyc:4163 Image monika 5_halloween uses file 'mod_assets/halloween/monika/3a.png', which is not loadable.
+
+game/definitions.rpyc:4179 Image monika 1o_halloween uses file 'mod_assets/halloween/monika/o.png', which is not loadable.
+
+game/definitions.rpyc:4180 Image monika 1p_halloween uses file 'mod_assets/halloween/monika/p.png', which is not loadable.
+
+game/definitions.rpyc:4198 Image monika 2o_halloween uses file 'mod_assets/halloween/monika/o.png', which is not loadable.
+
+game/definitions.rpyc:4199 Image monika 2p_halloween uses file 'mod_assets/halloween/monika/p.png', which is not loadable.
+
+game/definitions.rpyc:4217 Image monika 3o_halloween uses file 'mod_assets/halloween/monika/o.png', which is not loadable.
+
+game/definitions.rpyc:4218 Image monika 3p_halloween uses file 'mod_assets/halloween/monika/p.png', which is not loadable.
+
+game/definitions.rpyc:4236 Image monika 4o_halloween uses file 'mod_assets/halloween/monika/o.png', which is not loadable.
+
+game/definitions.rpyc:4237 Image monika 4p_halloween uses file 'mod_assets/halloween/monika/p.png', which is not loadable.
+
+game/gallery.rpyc:77 The screen gallery has not been given a parameter list.
+This can be fixed by writing 'screen gallery():' instead.
+
+game/monika_exclusives.rpyc:615 Could not find image (girl 1b) corresponding to attributes on say statement.
+
+game/monika_exclusives.rpyc:619 Could not find image (girl 1a) corresponding to attributes on say statement.
+
+game/monika_exclusives.rpyc:629 Could not find image (girl 1a) corresponding to attributes on say statement.
+
+game/monika_exclusives.rpyc:639 Could not find image (girl 1a) corresponding to attributes on say statement.
+
+game/monika_exclusives.rpyc:642 Could not find image (girl 1b) corresponding to attributes on say statement.
+
+game/monika_exclusives.rpyc:658 Could not find image (girl 1a) corresponding to attributes on say statement.
+
+game/monika_exclusives.rpyc:660 Could not find image (girl 1b) corresponding to attributes on say statement.
+
+game/music.rpyc:205 The screen music_room has not been given a parameter list.
+
+game/nat_act3.rpyc:801 The image tag 'n_cg1_exp' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+game/nat_act3.rpyc:1326 One or more text tags were left open at the end of the string: 'i', 'i' (in "Tudo bem, vou fazer a pergunta que você está obviamente {i}querendo{i} responder.")
+
+game/nat_act3.rpyc:4921 Close text tag '/b' does not match open text tag 'i'. (in "Haha, não faz {i}tanto{/b} tempo.")
+
+game/nat_act3.rpyc:5248 The image tag 'shiroi' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+game/nat_act3.rpyc:7427 'natsuki 20' is not an image.
+
+game/nat_act3.rpyc:9037 'natsuki be4' is not an image.
+
+game/options.rpyc:21 define gui.show_name already defined at game/gui.rpyc:103
+
+game/poems_special.rpyc:21 Image poem_myend uses file '/mod_assets/poem_myend.jpg', which is not loadable.
+
+game/sayori_bad.rpyc:1247 Could not find image (yuri 11) corresponding to attributes on say statement.
+
+game/sayori_bad.rpyc:1254 Could not find image (yuri 11) corresponding to attributes on say statement.
+
+game/sayori_day13_16.rpyc:883 Close text tag '/ b' does not match open text tag 'b'. (in "Mas ficar com raiva dela era a {b} pior {/ b} coisa a se fazer.")
+
+game/sayori_day13_16.rpyc:933 Close text tag '/ i' does not match open text tag 'i'. (in "Eu só... nunca vi isso acontecer. Quer dizer, eu sabia que {i}algo{/ i} estava acontecendo com ela…")
+
+game/screens.rpyc:459 define config.narrator_menu already defined at game/screens.rpyc:413
+
+game/yuri_act2_day1_6.rpyc:284 Close text tag '/ i' does not match open text tag 'i'. (in "Céus, da próxima vez que você passar metade do tempo do clube do lado de fora e forçar um {i}membro de verdade{/ i} do clube a fazer o mesmo, não se incomode em vir.")
+
+game/yuri_act2_day1_6.rpyc:326 Close text tag '/ i' does not match open text tag 'i'. (in "Huhu... Eu não iria {i}tão{/ i} longe assim com essas coisas.")
+
+game/yuri_act2_day1_6.rpyc:407 Close text tag '/ I' does not match open text tag 'i'. (in "E então, no final, ela diria algo como: {i}Não é como se eu quisesse bater em você nem nada, você apenas pediu quando disse que mangá não é literatura!{/ I}")
+
+game/yuri_act2_day1_6.rpyc:1165 Close text tag '/ i' does not match open text tag 'i'. (in "Tente me convencer que {i}seu{/ i} mangá pode ser melhor que isso!")
+
+game/yuri_act2_day1_6.rpyc:1193 Close text tag '/ i' does not match open text tag 'i'. (in "Que livro eu poderia comprar para ela que ela ainda {i}não{/ i} leu?")
+
+game/yuri_act2_day1_6.rpyc:1212 Close text tag '/ i' does not match open text tag 'i'. (in "Eu faria se você {i}sempre{/ i} tivesse ideias boas.")
+
+game/yuri_act2_day1_6.rpyc:1399 Close text tag '/ i' does not match open text tag 'i'. (in "Eu {i}positivamente{/ i} sou mais positiva do que você, [player].")
+
+game/yuri_act2_day1_6.rpyc:1612 Close text tag '/ i' does not match open text tag 'i'. (in "Aha, Quer dizer, você {i}é{/ i} apaixonada por chá, não é?")
+
+game/yuri_act2_day1_6.rpyc:1848 Close text tag '/ i' does not match open text tag 'i'. (in "Ok [player], ela provavelmente quer dizer algo {i}muito{/ i} diferente do que você pensa.")
+
+game/yuri_act2_day8_15.rpyc:1233 Close text tag '/ i' does not match open text tag 'i'. (in "E isso vale para tudo o que aconteceu hoje também. Como seu amigo, {i}gosto{/ i} de ajudar você quando posso.")
+
+game/yuri_act2_day8_15.rpyc:1699 Close text tag '/ i' does not match open text tag 'i'. (in "Hmm... Eu {i} tenho {/ i} ainda sobrando alguns dumplings congelados…")
+
+game/yuri_act2_day8_15.rpyc:2140 Close text tag '/ i' does not match open text tag 'i'. (in "Sim, porque isso é {i}tão{/ i} fácil de fazer.")
+
+game/yuri_act2_day8_15.rpyc:2145 Close text tag '/ i' does not match open text tag 'i'. (in "Mas e se eu {i}quiser{/ i} dinheiro?")
+
+game/yuri_act2_day8_15.rpyc:2164 Close text tag '/ i' does not match open text tag 'i'. (in "Quem disse que os presentes {i}devem{/ i} durar para sempre?")
+
+game/yuri_act2_day8_15.rpyc:2344 Close text tag '/ i' does not match open text tag 'i'. (in "Tudo que eu disse foi que {i}eu{/ i} gosto de receber essas coisas como presentes!")
+
+game/yuri_act2_day8_15.rpyc:4146 Close text tag '/ i' does not match open text tag 'i'. (in "De certa forma, parece que eles são {i} nossos {/ i} fogos de artifício - nossa própria celebração não apenas do Ano Novo, mas uma celebração pessoal do relacionamento recém-descoberto entre a Yuri e eu.")
+
+game/yuri_act3_day1_14.rpyc:932 Close text tag '/ i' does not match open text tag 'i'. (in "Agora que penso nisso, porém, Yuri {i}já{/ i} mostrou uma propensão a comer doces antes.")
+
+game/yuri_act3_day1_14.rpyc:1121 Close text tag '/ i' does not match open text tag 'i'. (in "Sim, isso {i}é{/ i} o que eu estava pensando, mas suponho que não seja verdade?")
+
+game/yuri_act3_day1_14.rpyc:4199 'yuri thide' is not an image.
+
+game/yuri_act3_day1_14.rpyc:6612 Close text tag '/ b' does not match open text tag 'b'. (in "{b}Oh.{/ b}")
+
+game/yuri_act3_day1_14.rpyc:6885 Close text tag '/ i' does not match open text tag 'i'. (in "{i}O quê?{/ i}")
+
+game/yuri_bad.rpyc:548 'momc' is not an image.
+
+game/yuri_good.rpyc:1986 One or more text tags were left open at the end of the string: 'i' (in "E por esse motivo, {i}sou/i} eu quem está grato por ter conhecido uma garota tão maravilhosa e atenciosa.")
+
+
+Statistics:
+
+The game contains 44,356 dialogue blocks, containing 422,568 words and
+2,374,836 characters, for an average of 9.5 words and 54 characters per block.
+
+The game contains 48 menus, 3,622 images, and 30 screens.
+
+
+Lint is not a substitute for thorough testing. Remember to update Ren'Py
+before releasing. New releases fix bugs and improve compatibility.
