@@ -53,7 +53,50 @@ python early:
 
     _ios_savelocation.init = _ios_savelocation_init_com_ajuste
 
-# 3. A resolucao virtual fica a que o proprio mod define (config.screen_width
+    # 3. O script.rpy do mod (o do DDLC, com o caminho do Android no lugar)
+    #    escreve "hxppy thxughts.png" em /sdcard/Android/data/com.blueskies.ddlc
+    #    no fim do dia 7: tenta abrir com file() e, no erro, grava com open(),
+    #    que tambem nao tem try. No iOS /sdcard/ nao existe e o open() sem try
+    #    derrubava o jogo no fim do dia 7. Aqui open() e file() do store levam
+    #    qualquer caminho /sdcard/... para Documents/sdcard/... do app, criando
+    #    a pasta quando precisar; todo o resto passa igual para o Python.
+    import __builtin__ as _ios_builtins
+
+    _ios_open = _ios_builtins.open
+    _ios_file = _ios_builtins.file
+
+    def _ios_mapa_sdcard(nome):
+        if isinstance(nome, basestring) and nome.startswith("/sdcard/"):
+            return _ios_os.path.join(_ios_config.savedir, "sdcard", nome[len("/sdcard/"):])
+
+        return nome
+
+    def _ios_prepara_pasta(nome):
+        try:
+            pasta = _ios_os.path.dirname(nome)
+
+            if pasta and not _ios_os.path.isdir(pasta):
+                _ios_os.makedirs(pasta)
+        except Exception:
+            pass
+
+    def open(*args, **kwargs):
+        if args:
+            args = list(args)
+            args[0] = _ios_mapa_sdcard(args[0])
+            _ios_prepara_pasta(args[0])
+
+        return _ios_open(*args, **kwargs)
+
+    def file(*args, **kwargs):
+        if args:
+            args = list(args)
+            args[0] = _ios_mapa_sdcard(args[0])
+            _ios_prepara_pasta(args[0])
+
+        return _ios_file(*args, **kwargs)
+
+# 4. A resolucao virtual fica a que o proprio mod define (config.screen_width
 #    e config.screen_height do options.rpy: 1280x720). O porte de iOS calcula
 #    a tela a partir do tamanho fisico do aparelho
 #    (config.adjust_view_size), o que deixa a largura virtual diferente da do
@@ -61,7 +104,7 @@ python early:
 init 900 python:
     config.adjust_view_size = None
 
-# 4. Rede de seguranca: a janela do dialogo passa a ter a largura da tela do
+# 5. Rede de seguranca: a janela do dialogo passa a ter a largura da tela do
 #    mod e a ficar centrada, em vez de esticar ate a borda da tela. Numa tela
 #    com a largura do mod o resultado e identico ao do proprio mod.
 init 901:
@@ -70,7 +113,7 @@ init 901:
         xsize config.screen_width
         xalign 0.5
 
-# 5. As versoes mais novas do Ren'Py aceitam HideInterface(layer), que tira da
+# 6. As versoes mais novas do Ren'Py aceitam HideInterface(layer), que tira da
 #    tela so a camada pedida; no 7.4.11 o HideInterface nao aceita argumento
 #    ("TypeError: object() takes no parameters." no prepare das screens, e o
 #    jogo nao abre). Aqui ele passa a aceitar (e ignorar) o argumento.

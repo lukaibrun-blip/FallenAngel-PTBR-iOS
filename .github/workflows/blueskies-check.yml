@@ -1,6 +1,6 @@
 name: Blue Skies lint the published IPA
 
-# Descompacta o .ipa publicado (blueskies-2), lista o jogo que foi de fato
+# Descompacta o .ipa publicado (blueskies-3), lista o jogo que foi de fato
 # empacotado e roda o lint do Ren'Py 7.4.11 para conferir que ele carrega.
 # Descompila tambem os scripts do mod com o unrpyc, para olhar a resolucao, a
 # caixa de dialogo e qualquer sobra do Android nos scripts.
@@ -31,7 +31,7 @@ jobs:
       - name: Download the published IPA
         run: |
           mkdir -p dl work/ipa work/proj probe10
-          endereco="https://github.com/lukaibrun-blip/FallenAngel-PTBR-iOS/releases/download/blueskies-2/DokiDokiBlueSkies-ptbr-unsigned.ipa"
+          endereco="https://github.com/lukaibrun-blip/FallenAngel-PTBR-iOS/releases/download/blueskies-3/DokiDokiBlueSkies-ptbr-unsigned.ipa"
           # O build roda junto com este workflow; espera o .ipa aparecer.
           for i in $(seq 1 120); do
             if curl -fsIL "$endereco" >/dev/null; then break; fi
@@ -55,6 +55,17 @@ jobs:
           } > probe10/ipa-game.txt 2>&1
           cat probe10/ipa-game.txt
           cp -a "$app/base/game" work/proj/game
+
+      - name: Procurar caminhos do Android nos .rpyc
+        run: |
+          python3 - <<'PY' > probe10/sdcard-rpyc.txt 2>&1 || true
+          import glob, os, re
+          for fn in sorted(glob.glob("work/proj/game/*.rpyc")):
+              dados = open(fn, "rb").read()
+              for m in re.finditer(rb"/sdcard[^\x00\"']{0,70}", dados):
+                  print(os.path.basename(fn), m.group(0).decode("utf-8", "replace"))
+          PY
+          sort -u probe10/sdcard-rpyc.txt | head -40
 
       - name: Run Ren'Py 7.4.11 lint
         run: |
