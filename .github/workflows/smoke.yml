@@ -165,6 +165,14 @@ jobs:
 
 
           print("=== %s (build %s) ===" % (mod, build))
+          if tem_traceback and not no_menu:
+              print("resultado: FALHOU — traceback antes de chegar ao menu")
+          elif tem_traceback:
+              print("resultado: traceback depois de chegar ao menu")
+          elif no_menu:
+              print("resultado: ok — init inteiro e menu principal na tela, sem traceback")
+          else:
+              print("resultado: sem traceback, mas o menu principal nao apareceu na tela")
           print("init chegou ao fim: %s" % ("sim" if init_fim else "nao"))
           print("chegou ao menu principal: %s" % ("sim" if no_menu else "nao"))
           print("traceback: %s" % ("sim" if tem_traceback else "nao"))

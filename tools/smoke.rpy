@@ -3,9 +3,14 @@
 # O workflow smoke.yml copia este arquivo para dentro do jogo montado como
 # zz_smoke.rpy e roda o jogo sem tela por 30 segundos. A sonda anota, no
 # arquivo indicado por SMOKE_OUT, em que ponto o jogo chegou: se o init
-# terminou e se o menu principal apareceu na tela. Com isso o relatorio
-# distingue "morreu antes do menu" (tem traceback e nao tem a marca do menu)
-# de "chegou ao menu e ficou rodando ate o timeout".
+# terminou, se o contexto do menu principal entrou e se a tela do menu
+# principal apareceu. Com isso o relatorio distingue "morreu antes do menu"
+# (tem traceback e nao tem a marca do menu) de "chegou ao menu e ficou rodando
+# ate o timeout".
+#
+# A checagem vai num config.interact_callbacks e nao numa screen de overlay
+# porque o Ren'Py desliga o overlay dentro dos menus (suppress_overlay =
+# True em _enter_menu); o callback roda no comeco de cada interacao.
 
 init 2000 python:
     import io as _fumaca_io
@@ -24,14 +29,25 @@ init 2000 python:
         except Exception:
             pass
 
+    _fumaca_contexto = False
     _fumaca_no_menu = False
 
-    def _fumaca_marca_menu():
-        global _fumaca_no_menu
+    def _fumaca_checa():
+        global _fumaca_contexto, _fumaca_no_menu
 
-        if not _fumaca_no_menu:
-            _fumaca_no_menu = True
-            _fumaca_marca("MENU PRINCIPAL NA TELA (o jogo chegou ao menu sem erro)")
+        if not _fumaca_saida:
+            return
+
+        try:
+            if main_menu and not _fumaca_contexto:
+                _fumaca_contexto = True
+                _fumaca_marca("contexto do menu principal entrou")
+
+            if not _fumaca_no_menu and renpy.get_screen("main_menu") is not None:
+                _fumaca_no_menu = True
+                _fumaca_marca("MENU PRINCIPAL NA TELA (o jogo chegou ao menu sem erro)")
+        except Exception as _erro:
+            _fumaca_marca("a sonda falhou: %r" % (_erro,))
 
     _fumaca_marca("init 2000 rodou: o init do jogo chegou ao fim")
 
@@ -44,8 +60,4 @@ init 2000 python:
     except Exception:
         pass
 
-    config.overlay_screens.append("zz_fumaca")
-
-init 2000 screen zz_fumaca():
-    if _fumaca_saida and main_menu and not _fumaca_no_menu:
-        timer 0.1 action Function(_fumaca_marca_menu)
+    config.interact_callbacks.append(_fumaca_checa)
