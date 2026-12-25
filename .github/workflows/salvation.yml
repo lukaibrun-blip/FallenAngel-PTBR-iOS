@@ -111,7 +111,7 @@ jobs:
           from PIL import Image
 
           app = sys.argv[1]
-          icone = ".freemilk/icon.png"
+          icone = "tools/salvation_icon.png"
 
           # Icones do app a partir do icone do projeto (nada do icone da DDLC).
           larguras = {

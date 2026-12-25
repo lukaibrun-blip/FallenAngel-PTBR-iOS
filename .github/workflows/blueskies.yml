@@ -1,0 +1,312 @@
+name: Build Doki Doki Blue Skies iOS IPA
+
+# Monta o Doki Doki Blue Skies PT-BR sobre a base iOS do DDLC do Paisseon,
+# como o build do Fallen Angel e o do Salvation fazem, e publica o .ipa sem
+# assinatura na pagina de Releases.
+#
+# O jogo PT-BR vem do APK da comunidade (Doki Doki Blue Skies 1.0.5 Portugues,
+# do acervo Doki Doki Android Mods PT-BR no Internet Archive). O Ren'Py do
+# Android guarda o jogo em assets/x-game/ com "x-" na frente de cada pedaco do
+# caminho (x-gui/x-bar/x-bottom.png = gui/bar/bottom.png); o build decodifica
+# esses nomes e usa o jogo inteiro. Se o APK trouxer o jogo em assets/game/
+# sem o prefixo, o build usa como esta.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/blueskies.yml"
+      - "tools/ios_fix_blueskies.rpy"
+      - "tools/blueskies_icon.png"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip zip >/dev/null 2>&1 || true
+          python3 -m pip install --quiet pillow
+
+      - name: Download the PT-BR APK
+        run: |
+          mkdir -p dl work probe10
+          curl -fL --retry 3 --retry-delay 5 -o dl/blueskies-ptbr.apk \
+            "https://archive.org/download/doki-doki-blue-skies-1.0.5-portugues/DokiDokiBlueSkies_1.0.5_%28Portugu%C3%AAs%29.apk"
+          ls -l dl/blueskies-ptbr.apk
+          unzip -q dl/blueskies-ptbr.apk -d work/apk
+          ls -l work/apk/assets > probe10/apk-assets.txt 2>&1 || true
+          cat probe10/apk-assets.txt
+          echo "--- x-game"
+          ls work/apk/assets/x-game 2>/dev/null | head -40 || true
+
+      - name: Converter o jogo PT-BR
+        run: |
+          src=""
+          modo=""
+          if [ -d work/apk/assets/x-game ]; then
+            src="work/apk/assets/x-game"
+            modo="x-game"
+          elif [ -d work/apk/assets/game ]; then
+            src="work/apk/assets/game"
+            modo="game"
+          fi
+          echo "modo: $modo (origem: $src)"
+          if [ -z "$src" ]; then
+            echo "ERRO: nao achei assets/x-game nem assets/game no APK."
+            ls -l work/apk/assets
+            exit 1
+          fi
+
+          dst="work/jogo"
+          mkdir -p "$dst"
+          if [ "$modo" = "x-game" ]; then
+            ( cd "$src" && find . -type f -print ) | while IFS= read -r rel; do
+              rel="${rel#./}"
+              limpo=$(printf '%s' "$rel" | sed 's#\(^\|/\)x-#\1#g')
+              mkdir -p "$dst/$(dirname "$limpo")"
+              cp "$src/$rel" "$dst/$limpo"
+            done
+          else
+            cp -a "$src/." "$dst/"
+          fi
+
+          {
+            echo "=== arquivos do jogo PT-BR ==="
+            echo "total: $(find "$dst" -type f | wc -l)"
+            ls -l "$dst" | head -40
+            echo "--- .chr"
+            ls -l "$dst"/*.chr 2>/dev/null || true
+            echo "--- scripts"
+            ls -l "$dst"/*.rpyc 2>/dev/null || true
+            echo "--- .rpa"
+            ls -l "$dst"/*.rpa 2>/dev/null || true
+          } > probe10/blueskies.txt 2>&1
+          cat probe10/blueskies.txt
+
+      - name: Download and extract the iOS base
+        run: |
+          curl -fL --retry 3 --retry-delay 5 -o dl/ddlc.ipa \
+            https://github.com/Paisseon/DDLC/releases/download/v1.0-ddlc-ok15/DDLC.ipa
+          mkdir -p work/ipa
+          unzip -q dl/ddlc.ipa -d work/ipa
+          app=$(find work/ipa -maxdepth 2 -name "*.app" | head -1)
+          echo "APP=$app" >> "$GITHUB_ENV"
+          echo "app: $app"
+
+      - name: Merge the PT-BR game into the iOS base
+        run: |
+          game="$APP/base/game"
+          echo "antes: $(find "$game" -maxdepth 1 -type f | wc -l) arquivos na raiz"
+
+          # A base e' um DDLC 1.1.0 recompilado para o Ren'Py 7.4.11, com os
+          # scripts soltos; o jogo PT-BR ja e' completo, entao os scripts
+          # soltos da base saem para nao duplicar label.
+          find "$game" -maxdepth 1 -type f \( -name "*.rpyc" -o -name "*.rpy" -o -name "*.rpa" \) -delete
+
+          cp -a work/jogo/. "$game/"
+
+          # O initextract.rpyc do APK e' do Android: ele cria pastas em
+          # /sdcard no init e derruba o jogo no iOS (Permission denied).
+          rm -f "$game/initextract.rpyc"
+
+          # Os .chr ficam em characters/, uma pasta acima de game/, como na base.
+          mkdir -p "$APP/base/characters"
+          for chr in "$game"/*.chr; do
+            [ -e "$chr" ] || continue
+            mv "$chr" "$APP/base/characters/"
+          done
+
+          # Ajuste de tela do iPhone: tira o variant "small", desliga o
+          # adjust_view_size do iOS, fixa a janela do dialogo e aceita o
+          # HideInterface(layer) das versoes mais novas do Ren'Py.
+          cp tools/ios_fix_blueskies.rpy "$game/zz_ios_fix_blueskies.rpy"
+
+          echo "depois: $(find "$game" -maxdepth 1 -type f | wc -l) arquivos na raiz"
+          ls -l "$game" | head -40
+          ls -l "$APP/base/characters" || true
+
+      - name: Name the app and set the icon
+        run: |
+          python3 - "$APP" <<'PY'
+          import os, plistlib, sys
+          from PIL import Image
+
+          app = sys.argv[1]
+          icone = "tools/blueskies_icon.png"
+
+          # Icones do app a partir do icone do Blue Skies (nada do icone da DDLC).
+          larguras = {
+              "AppIcon60x60@1x.png": 60,
+              "AppIcon60x60@2x.png": 120,
+              "AppIcon60x60@3x.png": 180,
+              "AppIcon76x76@1x~ipad.png": 76,
+              "AppIcon76x76@2x~ipad.png": 152,
+              "AppIcon83.5@2x~ipad.png": 167,
+          }
+          base = Image.open(icone).convert("RGBA")
+          for nome, lado in larguras.items():
+              base.resize((lado, lado), Image.LANCZOS).save(os.path.join(app, nome))
+          print("icones:", ", ".join(sorted(larguras)))
+
+          caminho = os.path.join(app, "Info.plist")
+          with open(caminho, "rb") as f:
+              info = plistlib.load(f)
+
+          info["CFBundleDisplayName"] = "Blue Skies"
+          info["CFBundleName"] = "Blue Skies"
+          info["CFBundleIdentifier"] = "com.blueskies.ptbr"
+
+          # O Assets.car herdado trazia o AppIcon da DDLC; os PNGs acima ficam
+          # no lugar dele (CFBundleIconFiles).
+          for chave in ("CFBundleIcons", "CFBundleIcons~ipad", "CFBundleIconName",
+                        "CFBundleIconFiles", "CFBundleIconFiles~ipad"):
+              info.pop(chave, None)
+          info["CFBundleIconFiles"] = ["AppIcon60x60"]
+          info["CFBundleIcons"] = {"CFBundlePrimaryIcon": {"CFBundleIconFiles": ["AppIcon60x60"]}}
+          info["CFBundleIcons~ipad"] = {"CFBundlePrimaryIcon": {"CFBundleIconFiles": ["AppIcon60x60", "AppIcon76x76"]}}
+
+          with open(caminho, "wb") as f:
+              plistlib.dump(info, f)
+          print("nome:", info["CFBundleDisplayName"], "| id:", info["CFBundleIdentifier"])
+          PY
+          rm -f "$APP/Assets.car"
+          rm -rf "$APP/_CodeSignature"
+
+      - name: Pack the unsigned IPA
+        run: |
+          cd work/ipa
+          zip -qry ../DokiDokiBlueSkies-ptbr-unsigned.ipa Payload
+          cd ../..
+          ls -l work/DokiDokiBlueSkies-ptbr-unsigned.ipa
+          unzip -l work/DokiDokiBlueSkies-ptbr-unsigned.ipa | head -20
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: DokiDokiBlueSkies-unsigned-ipa
+          path: work/DokiDokiBlueSkies-ptbr-unsigned.ipa
+          if-no-files-found: error
+
+      - name: Publish the IPA on the releases page
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: blueskies-${{ github.run_number }}
+          name: Doki Doki Blue Skies PT-BR iOS — build ${{ github.run_number }}
+          body: |
+            Doki Doki Blue Skies em português brasileiro para iOS.
+
+            **O .ipa é sem assinatura.** Instale com LiveContainer, TrollStore,
+            SideStore, AltStore, KravaSign ou com a sua conta de desenvolvedor.
+
+            - Mod original: Doki Doki Blue Skies 1.0.5, de Sir Swampert.
+            - Tradução PT-BR (Android): pacote "Doki Doki Blue Skies 1.0.5 (Português)"
+              do acervo Doki Doki Android Mods PT-BR no Internet Archive.
+            - Porte de DDLC para iOS: Paisseon/DDLC (GPL-3.0).
+
+            DDLC e seus assets são de Team Salvato. Use a cópia que você já possui.
+          files: work/DokiDokiBlueSkies-ptbr-unsigned.ipa
+          fail_on_unmatched_files: true
+
+      - name: Commit the report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe10 || true
+          git commit -m "build: relatorio do Blue Skies PT-BR montado" || true
+          git push origin "HEAD:${GITHUB_REF_NAME:-main}" || true
+
+  lint:
+    runs-on: ubuntu-latest
+    needs: build
+    continue-on-error: true
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip >/dev/null 2>&1 || true
+
+      - name: Download the PT-BR APK
+        run: |
+          mkdir -p dl work/apk work/proj probe10
+          curl -fL --retry 3 --retry-delay 5 -o dl/blueskies-ptbr.apk \
+            "https://archive.org/download/doki-doki-blue-skies-1.0.5-portugues/DokiDokiBlueSkies_1.0.5_%28Portugu%C3%AAs%29.apk"
+          unzip -q dl/blueskies-ptbr.apk -d work/apk
+          ls work/apk/assets | head
+
+      - name: Download the iOS base
+        run: |
+          curl -fL --retry 3 --retry-delay 5 -o dl/ddlc.ipa \
+            https://github.com/Paisseon/DDLC/releases/download/v1.0-ddlc-ok15/DDLC.ipa
+          mkdir -p work/ipa
+          unzip -q dl/ddlc.ipa -d work/ipa
+          app=$(find work/ipa -maxdepth 2 -name "*.app" | head -1)
+          echo "APP=$app" >> "$GITHUB_ENV"
+          echo "app: $app"
+
+      - name: Prepare the game folder
+        run: |
+          src=""
+          modo=""
+          if [ -d work/apk/assets/x-game ]; then
+            src="work/apk/assets/x-game"
+            modo="x-game"
+          elif [ -d work/apk/assets/game ]; then
+            src="work/apk/assets/game"
+            modo="game"
+          fi
+          if [ -z "$src" ]; then
+            echo "ERRO: nao achei assets/x-game nem assets/game no APK."
+            exit 1
+          fi
+
+          dst="work/jogo"
+          mkdir -p "$dst"
+          if [ "$modo" = "x-game" ]; then
+            ( cd "$src" && find . -type f -print ) | while IFS= read -r rel; do
+              rel="${rel#./}"
+              limpo=$(printf '%s' "$rel" | sed 's#\(^\|/\)x-#\1#g')
+              mkdir -p "$dst/$(dirname "$limpo")"
+              cp "$src/$rel" "$dst/$limpo"
+            done
+          else
+            cp -a "$src/." "$dst/"
+          fi
+
+          cp -a "$APP/base/game" work/proj/game
+          find work/proj/game -maxdepth 1 -type f \( -name "*.rpyc" -o -name "*.rpy" -o -name "*.rpa" \) -delete
+          cp -a "$dst/." work/proj/game/
+          rm -f work/proj/game/initextract.rpyc
+          cp tools/ios_fix_blueskies.rpy work/proj/game/zz_ios_fix_blueskies.rpy
+          ls -l work/proj/game | head -25
+
+      - name: Run Ren'Py 7.4.11 lint
+        run: |
+          curl -fL --retry 3 -o dl/renpy.tar.bz2 https://www.renpy.org/dl/7.4.11/renpy-7.4.11-sdk.tar.bz2
+          tar xjf dl/renpy.tar.bz2
+          sdk=$(find . -maxdepth 1 -type d -name "renpy-7.4.11*" | head -1)
+          echo "sdk: $sdk"
+          ( cd "$sdk" && SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy ./renpy.sh "$GITHUB_WORKSPACE/work/proj" lint ) \
+            > probe10/lint-blueskies.txt 2>&1 || true
+          tail -60 probe10/lint-blueskies.txt || true
+
+      - name: Commit the lint report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe10 || true
+          git commit -m "lint: conferir o Blue Skies PT-BR montado com o Ren'Py 7.4.11" || true
+          git push origin "HEAD:${GITHUB_REF_NAME:-main}" || true
