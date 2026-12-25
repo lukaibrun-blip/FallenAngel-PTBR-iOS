@@ -1,0 +1,98 @@
+name: Blue Skies lint the published IPA
+
+# Descompacta o .ipa publicado (blueskies-1), lista o jogo que foi de fato
+# empacotado e roda o lint do Ren'Py 7.4.11 para conferir que ele carrega.
+# Descompila tambem options/gui/screens.rpyc com o unrpyc, para olhar a
+# resolucao e a caixa de dialogo do mod.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/blueskies-check.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip >/dev/null 2>&1 || true
+
+      - name: Download the published IPA
+        run: |
+          mkdir -p dl work/ipa work/proj probe10
+          curl -fL --retry 3 --retry-delay 5 -o dl/blueskies.ipa \
+            "https://github.com/lukaibrun-blip/FallenAngel-PTBR-iOS/releases/download/blueskies-1/DokiDokiBlueSkies-ptbr-unsigned.ipa"
+          ls -l dl/blueskies.ipa
+          unzip -q dl/blueskies.ipa -d work/ipa
+          app=$(find work/ipa -maxdepth 2 -name "*.app" | head -1)
+          echo "app: $app"
+          {
+            echo "=== o que foi empacotado ==="
+            ls -l "$app" | head -40
+            echo "--- base/game (raiz)"
+            ls -l "$app/base/game" | head -60
+            echo "--- pastas de base/game"
+            find "$app/base/game" -maxdepth 1 -type d | sort
+            echo "--- base/characters"
+            ls -l "$app/base/characters" || true
+            echo "--- total de arquivos em base/game: $(find "$app/base/game" -type f | wc -l)"
+          } > probe10/ipa-game.txt 2>&1
+          cat probe10/ipa-game.txt
+          cp -a "$app/base/game" work/proj/game
+
+      - name: Run Ren'Py 7.4.11 lint
+        run: |
+          curl -fL --retry 3 -o dl/renpy.tar.bz2 https://www.renpy.org/dl/7.4.11/renpy-7.4.11-sdk.tar.bz2
+          tar xjf dl/renpy.tar.bz2
+          sdk=$(find . -maxdepth 1 -type d -name "renpy-7.4.11*" | head -1)
+          echo "sdk: $sdk"
+          ( cd "$sdk" && SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy ./renpy.sh "$GITHUB_WORKSPACE/work/proj" lint ) \
+            > probe10/lint-ipa.txt 2>&1 || true
+          head -40 probe10/lint-ipa.txt || true
+
+      - name: Descompilar os scripts do jogo
+        run: |
+          SDK=$(find . -maxdepth 1 -type d -name "renpy-7.4.11*" | head -1)
+          git clone --depth 1 https://github.com/CensoredUsername/unrpyc.git unrpyc || true
+          entrada=""
+          for candidato in unrpyc/unrpyc.py unrpyc/decompile.py unrpyc/__main__.py; do
+            if [ -f "$candidato" ]; then entrada="$candidato"; break; fi
+          done
+          echo "entrada: $entrada"
+          for nome in options gui screens; do
+            arquivo="work/proj/game/$nome.rpyc"
+            [ -e "$arquivo" ] || continue
+            for py in "$SDK/lib/py2-linux-x86_64/python" "$SDK/lib/py2-linux-x86_64/python2" \
+                      "$SDK/lib/py2-linux-x86_64/python2.7" python2 python2.7 python3; do
+              if command -v "$py" >/dev/null 2>&1 || [ -x "$py" ]; then
+                if PYTHONPATH="$SDK" "$py" "$entrada" --clobber "$arquivo" >> probe10/unrpyc.log 2>&1; then
+                  echo "ok com $py: $arquivo" >> probe10/unrpyc.log
+                  break
+                fi
+              fi
+            done
+          done
+          for nome in options gui screens; do
+            cp "work/proj/game/$nome.rpy" probe10/ 2>/dev/null || true
+          done
+          ls -l probe10 || true
+
+      - name: Commit the lint report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe10 || true
+          git commit -m "lint: conferir o IPA PT-BR do Blue Skies publicado" || true
+          git push origin "HEAD:${GITHUB_REF_NAME:-main}" || true
