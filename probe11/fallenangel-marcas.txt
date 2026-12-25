@@ -1,2 +1,2 @@
-22:53:26 init 2000 rodou: o init do jogo chegou ao fim
-22:53:26 tela 1280x720, variants [large pc], renderer auto
+23:01:23 init 2000 rodou: o init do jogo chegou ao fim
+23:01:23 tela 1280x720, variants [large pc], renderer auto
