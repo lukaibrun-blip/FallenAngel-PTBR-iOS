@@ -1,2 +1,4 @@
-23:01:23 init 2000 rodou: o init do jogo chegou ao fim
-23:01:23 tela 1280x720, variants [large pc], renderer auto
+23:08:17 init 2000 rodou: o init do jogo chegou ao fim
+23:08:17 tela 1280x720, variants [large pc], renderer auto
+23:08:17 contexto do menu principal entrou
+23:08:17 MENU PRINCIPAL NA TELA (o jogo chegou ao menu sem erro)

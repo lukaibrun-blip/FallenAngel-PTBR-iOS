@@ -1,16 +1,18 @@
 === fallenangel (build ptbr-13) ===
+resultado: ok — init inteiro e menu principal na tela, sem traceback
 init chegou ao fim: sim
-chegou ao menu principal: nao
+chegou ao menu principal: sim
 traceback: nao
 fim da saida: codigo de saida: 124 (124 = ainda rodando depois dos 30 s)
 --- ultima marca ---
-23:01:23 tela 1280x720, variants [large pc], renderer auto
+23:08:17 MENU PRINCIPAL NA TELA (o jogo chegou ao menu sem erro)
 
 === salvation (build salvation-8) ===
+resultado: ok — init inteiro e menu principal na tela, sem traceback
 init chegou ao fim: sim
-chegou ao menu principal: nao
+chegou ao menu principal: sim
 traceback: nao
 fim da saida: codigo de saida: 124 (124 = ainda rodando depois dos 30 s)
 --- ultima marca ---
-23:02:01 tela 1280x720, variants [large pc], renderer auto
+23:08:54 MENU PRINCIPAL NA TELA (o jogo chegou ao menu sem erro)
 
