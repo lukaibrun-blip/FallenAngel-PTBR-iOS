@@ -1,0 +1,8 @@
+=== /sdcard, android, ios, variant nos scripts ===
+probe10/gui.rpy:418:    if renpy.variant("small"):
+probe10/options.rpy:132:    config.savedir = "/sdcard/Android/data/com.blueskies.ddlc/DDLC_Blue_Skies"
+probe10/screens.rpy:216:    if not renpy.variant("small"):
+probe10/screens.rpy:602:            if renpy.variant("pc"):
+probe10/screens.rpy:1072:                if renpy.variant("pc"):
+probe10/script.rpy:72:            try: file(os.path.realpath("/sdcard/Android/data/com.blueskies.ddlc/" + "hxppy thxughts.png"))
+probe10/script.rpy:73:            except: open(os.path.realpath("/sdcard/Android/data/com.blueskies.ddlc/" + "hxppy thxughts.png"), "wb").write(renpy.file("hxppy thxughts.png").read())

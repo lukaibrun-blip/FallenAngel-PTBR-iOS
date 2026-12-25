@@ -1,4 +1,4 @@
-﻿Ren'Py 7.4.11.2266 lint report, generated at: Fri Dec 25 21:35:20 2026
+﻿Ren'Py 7.4.11.2266 lint report, generated at: Fri Dec 25 22:07:31 2026
 
 game/cgs.rpyc:177 Image y_cg5_exp3 uses file 'mod_assets/y_cg5_exp3.png', which is not loadable.
 
