@@ -10,6 +10,12 @@ name: Smoke test the assembled games
 # zz_smoke.rpy, anota no relatorio se o init chegou ao fim e se o menu
 # principal apareceu na tela. RENPY_SKIP_SPLASHSCREEN=1 pula o splash, que
 # espera clique, para o jogo ir direto ao menu.
+#
+# O driver dummy do SDL nao tem OpenGL, e o pygame_sdl2 do Ren'Py sempre pede
+# uma janela com OpenGL (e' o erro "OpenGL support is either not configured in
+# SDL or not available in current SDL video driver (dummy)"). Com
+# PYGAME_SDL2_AVOID_GL=1 o pygame_sdl2 cria a janela sem OpenGL, e o
+# renderizador de software (RENPY_RENDERER=sw) desenha na superficie comum.
 
 on:
   workflow_dispatch:
@@ -91,6 +97,7 @@ jobs:
               SMOKE_OUT="$marca" \
               SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
               RENPY_RENDERER=sw \
+              PYGAME_SDL2_AVOID_GL=1 \
               RENPY_SKIP_SPLASHSCREEN=1 \
               RENPY_DISABLE_JOYSTICK=1 \
               timeout -k 5 30 ./renpy.sh "$GITHUB_WORKSPACE/work/jogo-$mod"
