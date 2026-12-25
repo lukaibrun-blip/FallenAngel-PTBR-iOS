@@ -77,6 +77,16 @@ O `tools/ios_fix_blueskies.rpy` copiado para o jogo faz, além do que já é fei
 
 O lint do Ren'Py 7.4.11 no `.ipa` publicado é conferido por [blueskies-check.yml](.github/workflows/blueskies-check.yml), que também descompila os scripts do mod com o unrpyc. O relatório do jogo montado dá 44 356 blocos de diálogo, 422 568 palavras e 2 374 836 caracteres, com os avisos normais de conteúdo do mod. Os relatórios ficam em `probe10/`.
 
+## O teste de fumaça (rodar o jogo no CI)
+
+O lint carrega o script e roda o init, mas não abre a tela nem passa pelo menu principal: um erro que só acontece em tempo de execução (no init depois do lint, ou na hora de mostrar o menu) passaria batido. O workflow [smoke.yml](.github/workflows/smoke.yml) pega o último `.ipa` publicado de cada mod (Fallen Angel e Salvation), monta a pasta do jogo e roda cada um sem tela por 30 segundos:
+
+- `SDL_VIDEODRIVER=dummy` e `SDL_AUDIODRIVER=dummy` (sem janela e sem som);
+- `RENPY_RENDERER=sw`, o renderizador de software do Ren'Py, com `PYGAME_SDL2_AVOID_GL=1` — o driver `dummy` do SDL não tem OpenGL, e sem esse hint o `pygame_sdl2` cai com *"OpenGL support is either not configured in SDL or not available in current SDL video driver (dummy)"*;
+- `RENPY_SKIP_SPLASHSCREEN=1`, porque o splash espera clique e o jogo ficaria parado nele.
+
+A sonda [tools/smoke.rpy](tools/smoke.rpy) (copiada para o jogo como `zz_smoke.rpy`, só no CI) anota no relatório se o init chegou ao fim, se o contexto do menu principal entrou e se a screen `main_menu` apareceu na tela — ela olha num `config.interact_callbacks` porque o Ren'Py desliga o overlay dentro dos menus. O relatório em `probe11/resumo.txt` dá uma linha de resultado por mod e, quando há traceback, aponta o trecho do erro. O último resultado, nas builds `ptbr-13` e `salvation-8`: os dois chegaram ao menu principal sem traceback e ficaram rodando até o timeout.
+
 ## Baixar o IPA pronto
 
 Cada build publica o `.ipa` na página de **[Releases](https://github.com/lukaibrun-blip/FallenAngel-PTBR-iOS/releases)** do repositório. Baixe o `.ipa` da build mais recente e instale.
