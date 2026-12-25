@@ -1,0 +1,194 @@
+name: Smoke test the assembled games
+
+# Roda o jogo montado (o .ipa publicado do Fallen Angel e o do Salvation) sem
+# tela, com SDL_VIDEODRIVER=dummy e o renderizador de software do Ren'Py, por
+# uns 30 segundos, e guarda a saida.
+#
+# O lint carrega o script e roda o init, mas nao abre a tela nem passa pelo
+# menu principal; um erro de init em tempo de execucao (ou na hora de mostrar
+# o menu) so aparece rodando. A sonda tools/smoke.rpy, copiada para o jogo como
+# zz_smoke.rpy, anota no relatorio se o init chegou ao fim e se o menu
+# principal apareceu na tela. RENPY_SKIP_SPLASHSCREEN=1 pula o splash, que
+# espera clique, para o jogo ir direto ao menu.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/smoke.yml"
+      - "tools/smoke.rpy"
+
+permissions:
+  contents: write
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip >/dev/null 2>&1 || true
+
+      - name: Baixar o SDK do Ren'Py 7.4.11
+        run: |
+          mkdir -p dl work probe11
+          curl -fL --retry 3 -o dl/renpy.tar.bz2 https://www.renpy.org/dl/7.4.11/renpy-7.4.11-sdk.tar.bz2
+          tar xjf dl/renpy.tar.bz2
+          find . -maxdepth 1 -type d -name "renpy-7.4.11*" | head -1 > sdk-dir.txt
+          echo "sdk: $(cat sdk-dir.txt)"
+
+      - name: Rodar o Fallen Angel e o Salvation por 30 segundos
+        run: |
+          SDK=$(cat sdk-dir.txt)
+          : > probe11/resumo.txt
+
+          for mod in fallenangel salvation; do
+            if [ "$mod" = "fallenangel" ]; then
+              prefixo="ptbr-"
+              arquivo="FallenAngel-PTBR-unsigned.ipa"
+            else
+              prefixo="salvation-"
+              arquivo="DokiDokiSalvation-ptbr-unsigned.ipa"
+            fi
+
+            # A build mais recente que foi publicada para este mod.
+            tag=$(gh release list --limit 100 --json tagName --jq '.[].tagName' \
+              | grep -E "^${prefixo}[0-9]+$" | head -1)
+            echo "$mod: build $tag"
+            echo "$tag" > "probe11/$mod-build.txt"
+
+            curl -fL --retry 3 --retry-delay 5 -o "dl/$mod.ipa" \
+              "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$arquivo"
+            ls -l "dl/$mod.ipa"
+
+            rm -rf "work/ipa-$mod" "work/jogo-$mod"
+            unzip -q "dl/$mod.ipa" -d "work/ipa-$mod"
+            app=$(find "work/ipa-$mod" -maxdepth 2 -name "*.app" | head -1)
+            mkdir -p "work/jogo-$mod"
+            cp -a "$app/base/game" "work/jogo-$mod/game"
+            cp tools/smoke.rpy "work/jogo-$mod/game/zz_smoke.rpy"
+
+            marca="$GITHUB_WORKSPACE/probe11/$mod-marcas.txt"
+            saida="$GITHUB_WORKSPACE/probe11/$mod-saida.txt"
+            renpy_txt="$GITHUB_WORKSPACE/probe11/$mod-renpy.txt"
+            : > "$marca"
+            : > "$saida"
+            : > "$renpy_txt"
+            rm -f "work/jogo-$mod/log.txt" "work/jogo-$mod/errors.txt" "work/jogo-$mod/traceback.txt"
+            rm -f "$SDK/log.txt" "$SDK/errors.txt" "$SDK/traceback.txt"
+
+            set +e
+            (
+              cd "$SDK"
+              SMOKE_OUT="$marca" \
+              SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
+              RENPY_RENDERER=sw \
+              RENPY_SKIP_SPLASHSCREEN=1 \
+              RENPY_DISABLE_JOYSTICK=1 \
+              timeout -k 5 30 ./renpy.sh "$GITHUB_WORKSPACE/work/jogo-$mod"
+            ) > "$saida" 2>&1
+            cod=$?
+            set -e
+            echo "codigo de saida: $cod (124 = ainda rodando depois dos 30 s)" >> "$saida"
+
+            for nome in log.txt errors.txt traceback.txt; do
+              for lugar in "work/jogo-$mod" "$SDK"; do
+                if [ -e "$lugar/$nome" ]; then
+                  {
+                    echo "--- $lugar/$nome ---"
+                    cat "$lugar/$nome"
+                    echo
+                  } >> "$renpy_txt"
+                fi
+              done
+            done
+
+            echo "--- saida do $mod ($tag) ---"
+            tail -30 "$saida" || true
+            echo "--- marcas do $mod ---"
+            cat "$marca" || true
+
+            python3 - "$mod" <<'PY' >> probe11/resumo.txt
+          import os
+          import sys
+
+          mod = sys.argv[1]
+          base = "probe11"
+
+
+          def ler(nome):
+              caminho = os.path.join(base, mod + "-" + nome)
+              if not os.path.exists(caminho):
+                  return ""
+              with open(caminho, "rb") as f:
+                  return f.read().decode("utf-8", "replace")
+
+
+          build = ler("build.txt").strip()
+          saida = ler("saida.txt")
+          marcas = ler("marcas.txt")
+          renpy_txt = ler("renpy.txt")
+          tudo = "\n".join([saida, marcas, renpy_txt])
+
+          sinais = [
+              "Traceback (most recent call last)",
+              "Full traceback",
+              "I'm sorry, but an uncaught exception occurred",
+              "While running game code",
+          ]
+          tem_traceback = any(s in tudo for s in sinais)
+          no_menu = "MENU PRINCIPAL NA TELA" in marcas
+          init_fim = "init 2000 rodou" in marcas
+
+
+          def trecho_do_erro(texto):
+              linhas = texto.splitlines()
+              for i, linha in enumerate(linhas):
+                  if linha in sinais or "Traceback" in linha or "uncaught exception" in linha:
+                      return "\n".join(linhas[i:i + 45])
+              return ""
+
+
+          print("=== %s (build %s) ===" % (mod, build))
+          print("init chegou ao fim: %s" % ("sim" if init_fim else "nao"))
+          print("chegou ao menu principal: %s" % ("sim" if no_menu else "nao"))
+          print("traceback: %s" % ("sim" if tem_traceback else "nao"))
+          print("fim da saida: %s" % (saida.strip().splitlines()[-1] if saida.strip() else "(vazia)"))
+
+          if tem_traceback:
+              for fonte, texto in (("renpy", renpy_txt), ("saida", saida)):
+                  pedaco = trecho_do_erro(texto)
+                  if pedaco:
+                      print("--- erro (%s) ---" % fonte)
+                      print(pedaco)
+                      break
+          else:
+              print("--- ultima marca ---")
+              print(marcas.strip().splitlines()[-1] if marcas.strip() else "(nenhuma)")
+
+          print()
+          PY
+          done
+
+          cat probe11/resumo.txt
+
+      - name: Commit the report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe11 || true
+          git commit -m "smoke: rodar o Fallen Angel e o Salvation sem tela por 30 s" || true
+          for i in 1 2 3; do
+            git fetch origin main || true
+            git rebase origin/main || { git rebase --abort || true; git merge -X ours --no-edit origin/main || true; }
+            git push origin "HEAD:main" && break || sleep 15
+          done
