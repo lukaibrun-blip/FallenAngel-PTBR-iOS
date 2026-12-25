@@ -1,9 +1,9 @@
 name: Blue Skies lint the published IPA
 
-# Descompacta o .ipa publicado (blueskies-1), lista o jogo que foi de fato
+# Descompacta o .ipa publicado (blueskies-2), lista o jogo que foi de fato
 # empacotado e roda o lint do Ren'Py 7.4.11 para conferir que ele carrega.
-# Descompila tambem options/gui/screens.rpyc com o unrpyc, para olhar a
-# resolucao e a caixa de dialogo do mod.
+# Descompila tambem os scripts do mod com o unrpyc, para olhar a resolucao, a
+# caixa de dialogo e qualquer sobra do Android nos scripts.
 
 on:
   workflow_dispatch:
@@ -31,8 +31,13 @@ jobs:
       - name: Download the published IPA
         run: |
           mkdir -p dl work/ipa work/proj probe10
-          curl -fL --retry 3 --retry-delay 5 -o dl/blueskies.ipa \
-            "https://github.com/lukaibrun-blip/FallenAngel-PTBR-iOS/releases/download/blueskies-1/DokiDokiBlueSkies-ptbr-unsigned.ipa"
+          endereco="https://github.com/lukaibrun-blip/FallenAngel-PTBR-iOS/releases/download/blueskies-2/DokiDokiBlueSkies-ptbr-unsigned.ipa"
+          # O build roda junto com este workflow; espera o .ipa aparecer.
+          for i in $(seq 1 120); do
+            if curl -fsIL "$endereco" >/dev/null; then break; fi
+            sleep 10
+          done
+          curl -fL --retry 3 --retry-delay 5 -o dl/blueskies.ipa "$endereco"
           ls -l dl/blueskies.ipa
           unzip -q dl/blueskies.ipa -d work/ipa
           app=$(find work/ipa -maxdepth 2 -name "*.app" | head -1)
@@ -70,7 +75,7 @@ jobs:
             if [ -f "$candidato" ]; then entrada="$candidato"; break; fi
           done
           echo "entrada: $entrada"
-          for nome in options gui screens; do
+          for nome in options gui screens import_ddlc overrides main_menu script splash extras gallery glitchtext effects music transforms snowblossom console script-poem_game_edited; do
             arquivo="work/proj/game/$nome.rpyc"
             [ -e "$arquivo" ] || continue
             for py in "$SDK/lib/py2-linux-x86_64/python" "$SDK/lib/py2-linux-x86_64/python2" \
@@ -83,9 +88,12 @@ jobs:
               fi
             done
           done
-          for nome in options gui screens; do
+          for nome in options gui screens import_ddlc overrides main_menu script splash extras gallery glitchtext effects music transforms snowblossom console script-poem_game_edited; do
             cp "work/proj/game/$nome.rpy" probe10/ 2>/dev/null || true
           done
+          echo "=== /sdcard, android, ios, variant nos scripts ===" > probe10/grep.txt
+          grep -nEi "/sdcard|android|renpy\.ios|variant\(" probe10/*.rpy >> probe10/grep.txt 2>&1 || true
+          cat probe10/grep.txt || true
           ls -l probe10 || true
 
       - name: Commit the lint report
