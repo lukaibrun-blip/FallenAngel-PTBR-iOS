@@ -211,6 +211,15 @@ def _limpa(renpy, jogo):
     comecar limpo, e escolhe a pasta de saves desse jogo.
     """
 
+    # init_system_styles e' posto pelo proprio Ren'Py ao carregar o
+    # _errorhandling, antes do init de qualquer jogo, e nao esta no estado
+    # inicial do config: guarda antes de devolver o config, senao a volta
+    # apaga ele e o main() do proximo jogo quebra em
+    # renpy.config.init_system_styles().
+    _init_system_styles = getattr(renpy.config, "init_system_styles", None)
+    if _init_system_styles is not None:
+        _config_inicial["init_system_styles"] = _init_system_styles
+
     _volta_config(renpy)
 
     # Uma pasta de saves por jogo: os dois mods sao DDLC, entao usam o mesmo
