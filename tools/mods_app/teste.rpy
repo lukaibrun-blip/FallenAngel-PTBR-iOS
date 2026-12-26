@@ -3,9 +3,10 @@
 # O workflow mods-app.yml copia esta sonda como zz_teste.rpy para os tres
 # jogos do app (a tela de escolha e os dois mods) e roda base/main.py com o
 # SDL sem tela. A sonda anota em SMOKE_OUT em que jogo o app esta, se a tela
-# de escolha apareceu, se o menu principal do mod apareceu e, depois de 2
-# segundos no menu do mod, aperta o "Voltar" sozinha para o teste ver a volta
-# para a tela de escolha.
+# de escolha apareceu, se o menu principal do mod apareceu e, 2 segundos
+# depois do menu do mod, aperta o "Voltar" sozinha (uma tela de teste com
+# timer, porque o menu fica esperando um toque) para o teste ver a volta para
+# a tela de escolha.
 
 init 2000 python:
     import io as _t_io
@@ -28,12 +29,19 @@ init 2000 python:
     _t_marca("init 2000 rodou no jogo %s" % _t_jogo)
 
     _t_viu = None
-    _t_quando = None
-    _t_voltou = False
     _t_interacoes = 0
+    _t_voltou = False
+
+    def _t_aperta_voltar():
+        global _t_voltou
+
+        if not _t_voltou:
+            _t_voltou = True
+            _t_marca("chamando o Voltar de dentro de %s" % _t_jogo)
+            ddlcmods_voltar()
 
     def _t_checa():
-        global _t_viu, _t_quando, _t_voltou, _t_interacoes
+        global _t_viu, _t_interacoes
 
         if not _t_saida:
             return
@@ -52,18 +60,17 @@ init 2000 python:
             if _t_viu is None:
                 if renpy.get_screen("main_menu") is not None:
                     _t_viu = "menu"
-                    _t_quando = _t_time.time()
                     _t_marca("MENU PRINCIPAL NA TELA no jogo %s" % _t_jogo)
+                    renpy.display.screen.show_screen("zz_teste_voltar")
                 elif renpy.get_screen("ddlcmods_escolha") is not None:
                     _t_viu = "escolha"
                     _t_marca("TELA DE ESCOLHA NA TELA no jogo %s" % _t_jogo)
-
-            if (_t_viu == "menu") and (not _t_voltou) and ((_t_time.time() - _t_quando) > 2.0):
-                _t_voltou = True
-                _t_marca("chamando o Voltar de dentro de %s" % _t_jogo)
-                ddlcmods_voltar()
-
         except Exception as _erro:
             _t_marca("a sonda falhou: %r" % (_erro,))
 
     config.interact_callbacks.append(_t_checa)
+
+
+init 2000 screen zz_teste_voltar():
+    zorder 400
+    timer 2.0 action Function(_t_aperta_voltar)
