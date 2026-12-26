@@ -22,7 +22,12 @@ init -1488 python:
     def _ddlcmods_mostra_voltar():
         try:
             if renpy.get_screen("ddlcmods_voltar") is None:
-                renpy.show_screen("ddlcmods_voltar")
+                # O show_screen interno do renpy.display.screen, e nao o
+                # renpy.show_screen: o renpy.show_screen pede restart da
+                # interacao, e reiniciar no meio de uma interacao que veio do
+                # ui.interact (como o _gl_test do comeco do jogo) perde o
+                # pausebehavior dele e a interacao fica parada.
+                renpy.display.screen.show_screen("ddlcmods_voltar")
         except Exception:
             pass
 
