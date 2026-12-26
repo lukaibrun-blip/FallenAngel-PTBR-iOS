@@ -220,6 +220,15 @@ def _limpa(renpy, jogo):
     if _init_system_styles is not None:
         _config_inicial["init_system_styles"] = _init_system_styles
 
+    # config.renderer e' gravado pelo get_draw_constructors com o renderizador
+    # em uso (o RENPY_RENDERER, quando ele existe). Sem guardar, a volta do
+    # config o devolve para "auto", e no jogo seguinte o _gl_performance_test
+    # ve' o renderizador de software sem ter sido pedido, abre a tela de aviso
+    # de desempenho e espera um toque que nunca vem.
+    _renderer = getattr(renpy.config, "renderer", None)
+    if _renderer is not None:
+        _config_inicial["renderer"] = _renderer
+
     _volta_config(renpy)
 
     # Uma pasta de saves por jogo: os dois mods sao DDLC, entao usam o mesmo
