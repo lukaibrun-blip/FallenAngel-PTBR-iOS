@@ -335,14 +335,6 @@ def _limpa(renpy, jogo):
     except Exception:
         pass
 
-    # As camadas do jogo que vai rodar so existem depois do init dele: ele
-    # guarda _arruma_camadas em config.start_callbacks, que o _start chama
-    # antes de qualquer cena.
-    try:
-        renpy.config.start_callbacks.append(_arruma_camadas)
-    except Exception:
-        pass
-
 
 def _arruma_camadas():
     """
@@ -454,6 +446,12 @@ def main():
     renpy.loader.init_importer()
 
     _guarda_config(renpy)
+
+    # O renpy.main.main() roda renpy.game.post_init depois do init do jogo e
+    # antes do _start: e' onde _arruma_camadas refaz as camadas da Interface
+    # (as do jogo que vai rodar; o config.start_callbacks nao serve porque o
+    # init do common recria ele a cada jogo).
+    renpy.game.post_init.append(_arruma_camadas)
 
     basedir = renpy_base
     jogo = PRIMEIRO
