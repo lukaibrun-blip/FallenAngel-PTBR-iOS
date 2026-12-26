@@ -1,0 +1,77 @@
+=== searchpath no codigo do Ren'Py 7.4.11 ===
+./renpy-7.4.11-sdk/renpy/loader.py:402:    for i in renpy.config.searchpath:
+./renpy-7.4.11-sdk/renpy/loader.py:867:    for d in renpy.config.searchpath:
+./renpy-7.4.11-sdk/renpy/config.py:129:searchpath = [ ]
+./renpy-7.4.11-sdk/renpy/main.py:305:def android_searchpath():
+./renpy-7.4.11-sdk/renpy/main.py:307:    Determines the searchpath on Android.
+./renpy-7.4.11-sdk/renpy/main.py:311:    renpy.config.searchpath = [ renpy.config.gamedir ]
+./renpy-7.4.11-sdk/renpy/main.py:318:            renpy.config.searchpath.insert(0, android_game)
+./renpy-7.4.11-sdk/renpy/main.py:337:                renpy.config.searchpath.append(dn)
+./renpy-7.4.11-sdk/renpy/main.py:339:    print("Android search paths:" , " ".join(renpy.config.searchpath))
+./renpy-7.4.11-sdk/renpy/main.py:376:    renpy.config.searchpath = [ renpy.config.gamedir ]
+./renpy-7.4.11-sdk/renpy/main.py:382:        renpy.config.searchpath.append(commondir)
+./renpy-7.4.11-sdk/renpy/main.py:389:        renpy.config.searchpath.extend(os.environ["RENPY_SEARCHPATH"].split("::"))
+./renpy-7.4.11-sdk/renpy/main.py:394:        android_searchpath()
+./renpy-7.4.11-sdk/renpy/main.py:397:    for dir in renpy.config.searchpath: # @ReservedAssignment
+./renpy-7.4.11-sdk/renpy/main.py:410:    for dn in renpy.config.searchpath:
+
+=== config.searchpath no config.py ===
+127-
+128-# Searchpath.
+129:searchpath = [ ]
+130-
+131-# If True, we will only try loading from archives.
+132-# Only useful for debugging Ren'Py, don't document.
+133-force_archives = False
+134-
+135-# Used to control the software mouse cursor.
+136-mouse = None
+137-
+
+=== loader.py: onde olha os arquivos ===
+95:# Files on disk should be checked before archives. Otherwise, among
+97:archives = [ ]
+99:# The value of renpy.config.archives the last time index_archives was
+101:old_config_archives = None
+112:    Archive handler handling RPAv3 archives.
+147:    Archive handler handling RPAv2 archives.
+173:    Archive handler handling RPAv1 archives.
+192:def index_archives():
+197:    # Index the archives.
+199:    global old_config_archives
+201:    if old_config_archives == renpy.config.archives:
+204:    old_config_archives = renpy.config.archives[:]
+211:    global archives
+212:    archives = [ ]
+227:    for prefix in renpy.config.archives:
+245:                                archives.append((prefix + ext, index))
+315:    Scans directories, archives, and apks and fills out game_files and
+402:    for i in renpy.config.searchpath:
+417:def scandirfiles_from_archives(add, seen):
+419:    Scans archives and fills out game_files.
+424:    for _prefix, index in archives:
+429:scandirfiles_callbacks.append(scandirfiles_from_archives)
+432:def listdirfiles(common=True):
+653:    if not renpy.config.force_archives:
+691:    for prefix, index in archives:
+781:def load(name, tl=True):
+801:def loadable_core(name):
+824:    for _prefix, index in archives:
+837:def loadable(name):
+867:    for d in renpy.config.searchpath:
+
+=== .rpyb (ast cache?) e sobras nos mods ===
+-rw-r--r-- 1 runner runner 169691 Dec 25 22:20 work/bs/Payload/Doki Doki Literature Club!.app/base/game/cache/pyanalysis.rpyb
+-rw-r--r-- 1 runner runner 63114 Dec 25 22:20 work/bs/Payload/Doki Doki Literature Club!.app/base/game/cache/screens.rpyb
+-rw-r--r-- 1 runner runner 377280 Dec 25 22:20 work/bs/Payload/Doki Doki Literature Club!.app/base/game/cache/bytecode.rpyb
+-rw-r--r-- 1 runner runner 1215985 Dec 25 22:20 work/bs/Payload/Doki Doki Literature Club!.app/base/game/mod_assets/lewds/yuri.zip
+-rw-r--r-- 1 runner runner 667648 Dec 25 22:20 work/bs/Payload/Doki Doki Literature Club!.app/base/game/mod_assets/shiori_sprites/shi.sai
+-rw-r--r-- 1 runner runner 11811293 Dec 25 22:20 work/bs/Payload/Doki Doki Literature Club!.app/base/game/mod_assets/phone/DDBS Phone.psd
+-rw-r--r-- 1 runner runner 1024470 Dec 25 22:20 work/bs/Payload/Doki Doki Literature Club!.app/base/game/mod_assets/natsuki/black_eye/black eye.psd
+--- cache/ ---
+total 612
+drwxr-xr-x  2 runner runner   4096 Dec 25 22:20 .
+drwxr-xr-x 10 runner runner   4096 Dec 25 22:20 ..
+-rw-r--r--  1 runner runner 377280 Dec 25 22:20 bytecode.rpyb
+-rw-r--r--  1 runner runner 169691 Dec 25 22:20 pyanalysis.rpyb
+-rw-r--r--  1 runner runner  63114 Dec 25 22:20 screens.rpyb

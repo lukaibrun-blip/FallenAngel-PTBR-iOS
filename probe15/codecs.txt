@@ -1,0 +1,22 @@
+=== C. videos dos mods ===
+--- work/amethyst.webm (190537825 bytes)
+stream|codec_name=vp8|width=1920|height=1080|bit_rate=N/A
+stream|codec_name=vorbis|sample_rate=44100|channels=2|bit_rate=N/A
+format|duration=378.996000|bit_rate=4021949
+
+=== C2. audio (amostra) ===
+--- work/amethyst.ogg (4839691 bytes)
+stream|codec_name=vorbis|sample_rate=44100|channels=2
+format|duration=374.386939|bit_rate=103415
+--- work/fa_m1.ogg (4864753 bytes)
+stream|codec_name=vorbis|sample_rate=44100|channels=2
+format|duration=231.052018|bit_rate=168438
+--- work/bs/Payload/Doki Doki Literature Club!.app/base/game/mod_assets/music/a_path_in_the_snow.ogg (7551955 bytes)
+stream|codec_name=vorbis|sample_rate=44100|channels=2
+format|duration=186.446440|bit_rate=324037
+--- work/bs/Payload/Doki Doki Literature Club!.app/base/game/bgm/m1.ogg (4864753 bytes)
+stream|codec_name=vorbis|sample_rate=44100|channels=2
+format|duration=231.052018|bit_rate=168438
+--- work/bs/Payload/Doki Doki Literature Club!.app/base/game/mod_assets/music/orange_tinted_sky.ogg (5370429 bytes)
+stream|codec_name=vorbis|sample_rate=44100|channels=2
+format|duration=132.727937|bit_rate=323695

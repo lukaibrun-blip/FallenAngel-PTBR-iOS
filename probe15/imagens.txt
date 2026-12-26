@@ -1,0 +1,6 @@
+normal.png: ok (pgrender) 640x360
+paleta.png: ok (pgrender) 640x360
+webp_dentro.png: ok (pgrender) 640x360
+jpg_dentro.png: ok (pgrender) 640x360
+webp_real.webp: ok (pgrender) 640x360
+jpg_real.jpg: ok (pgrender) 640x360

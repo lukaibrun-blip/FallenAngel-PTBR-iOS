@@ -1,0 +1,122 @@
+=== binario: work/ipa/Payload/Doki Doki Literature Club!.app/Doki Doki Literature Club! ===
+-rwxr-xr-x 1 runner runner 17195968 Apr 28  2022 work/ipa/Payload/Doki Doki Literature Club!.app/Doki Doki Literature Club!
+--- strings: webp, vpx, theora, vorbis, opus, av1 ---
+ Vorbis id header packet corrupt (framing flag not set). 
+ Vorbis id header packet corrupt (illegal blocksize). 
+ Vorbis id header packet corrupt (no vorbis signature). 
+ Vorbis setup header packet corrupt (codebooks). 
+ Vorbis setup header packet corrupt (floors). 
+ Vorbis setup header packet corrupt (framing flag). 
+ Vorbis setup header packet corrupt (mappings). 
+ Vorbis setup header packet corrupt (modes). 
+ Vorbis setup header packet corrupt (no vorbis signature). 
+ Vorbis setup header packet corrupt (residues). 
+ Vorbis setup header packet corrupt (time domain transforms). 
+./libavcodec/bytestream.h
+A rangebits value of 0 is not compliant with the Vorbis I specification.
+A_OPUS
+A_OPUS/EXPERIMENTAL
+A_VORBIS
+Alliance for Open Media AV1
+Canopus HQ/HQA
+Canopus HQX
+Canopus Lossless Codec
+Character encoding subtitles conversion needs a libavcodec built with iconv support for this codec
+Empty AV1 Codec Configuration Box
+Error decoding an Opus frame.
+FFmpeg v%d.%d.%d / libavcodec build: %d
+Failed to allocate enough buffer for WEBP
+Failed to decode WEBP
+Failed to read WEBP
+Google VP9
+Invalid OggVP8 header packet
+Invalid WEBP
+Invalid codebook in vorbis_floor_decode.
+Invalid time base in theora stream, assuming 25 FPS
+NULL VP8Io parameter in VP8Decode().
+Not a Vorbis I audio packet.
+OVP80
+Old (<alpha3) Theora bitstream, flipped image
+On2 VP8
+Opus (Opus Interactive Audio Codec)
+Opus Decoder
+Opus in MPEG-TS - channel_config_code > 0x8
+OpusHead
+Other mappings than type 0 are not compliant with the Vorbis I specification. 
+Square polar channel mapping with less than two channels is not compliant with the Vorbis I specification.
+Theora
+Theora bitstream version %X
+Too many channels in vorbis_floor_decode.
+Too old or unsupported Theora (%x)
+Unknown OggVP8 version %d.%d
+Unknown Theora config packet: %d
+Unknown VP8 header type 0x%02X
+V_AV1
+V_THEORA
+V_VP8
+V_VP9
+Vorbis
+Vorbis parser
+Vorbis time domain transform data nonzero. 
+WEBP_RW
+WebPGetFeatures has failed
+_IMG_InitWEBP
+_IMG_LoadWEBP_RW
+_IMG_QuitWEBP
+_IMG_isWEBP
+_VP8GetCPUInfo
+_VP8GetInfo
+_VP8LCheckSignature
+_VP8LGetInfo
+_WebPDecodeRGBAInto
+_WebPDecodeRGBInto
+_WebPFreeDecBuffer
+_WebPGetFeaturesInternal
+_WebPGetWorkerInterface
+_WebPInitDecBufferInternal
+_WebPSafeCalloc
+_WebPSafeFree
+_WebPSafeMalloc
+_av_vorbis_parse_frame_flags
+_av_vorbis_parse_free
+_av_vorbis_parse_init
+_av_vorbis_parse_reset
+
+=== base/lib ===
+total 12
+drwxr-xr-x  3 runner runner 4096 Apr 28  2022 .
+drwxr-xr-x  6 runner runner 4096 Apr 28  2022 ..
+drwxr-xr-x 31 runner runner 4096 Apr 28  2022 python2.7
+1
+
+=== base/renpy ===
+__init__.pyo
+add_from.pyo
+angle
+arguments.pyo
+ast.pyo
+atl.pyo
+audio
+bootstrap.pyo
+character.pyo
+color.pyo
+common
+compat
+config.pyo
+curry.pyo
+debug.pyo
+defaultstore.pyo
+display
+dump.pyo
+easy.pyo
+editor.pyo
+error.pyo
+execution.pyo
+exports.pyo
+game.pyo
+gl
+gl2
+lint.pyo
+loader.pyo
+loadsave.pyo
+log.pyo
