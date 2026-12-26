@@ -1,10 +1,10 @@
-04:35:25 init 2000 rodou no jogo game
-04:35:25 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
-04:35:25 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
-04:35:25 TELA DE ESCOLHA NA TELA no jogo game
-04:35:28 init 2000 rodou no jogo game_fallenangel
-04:35:28 interacao 1 no jogo game_fallenangel (telas: menu=False escolha=False voltar=True)
-04:35:28 interacao 2 no jogo game_fallenangel (telas: menu=False escolha=False voltar=True)
-04:35:28 interacao 3 no jogo game_fallenangel (telas: menu=True escolha=False voltar=True)
-04:35:28 MENU PRINCIPAL NA TELA no jogo game_fallenangel
-04:35:28 interacao 4 no jogo game_fallenangel (telas: menu=False escolha=False voltar=True)
+04:45:21 init 2000 rodou no jogo game
+04:45:21 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+04:45:21 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+04:45:21 TELA DE ESCOLHA NA TELA no jogo game
+04:45:24 init 2000 rodou no jogo game_fallenangel
+04:45:24 interacao 1 no jogo game_fallenangel (telas: menu=False escolha=False voltar=True)
+04:45:24 interacao 2 no jogo game_fallenangel (telas: menu=False escolha=False voltar=True)
+04:45:24 interacao 3 no jogo game_fallenangel (telas: menu=True escolha=False voltar=True)
+04:45:24 MENU PRINCIPAL NA TELA no jogo game_fallenangel
+04:45:24 interacao 4 no jogo game_fallenangel (telas: menu=False escolha=False voltar=True)
