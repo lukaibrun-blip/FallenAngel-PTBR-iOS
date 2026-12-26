@@ -335,6 +335,44 @@ def _limpa(renpy, jogo):
     except Exception:
         pass
 
+    # As camadas do jogo que vai rodar so existem depois do init dele: ele
+    # guarda _arruma_camadas em config.start_callbacks, que o _start chama
+    # antes de qualquer cena.
+    try:
+        renpy.config.start_callbacks.append(_arruma_camadas)
+    except Exception:
+        pass
+
+
+def _arruma_camadas():
+    """
+    A Interface e' a mesma desde a tela de escolha, e ela guarda as
+    propriedades das camadas de quando foi criada. Cada jogo tem as suas
+    camadas (config.layers, como a "front" do DDLC/Fallen Angel), entao elas
+    sao refeitas logo depois do init do jogo, antes da primeira cena.
+    """
+
+    import renpy
+
+    ui = renpy.game.interface
+
+    if ui is None:
+        return
+
+    props = { }
+
+    for layer in renpy.config.layers + renpy.config.top_layers:
+        if layer in renpy.config.layer_clipping:
+            x, y, w, h = renpy.config.layer_clipping[layer]
+            props[layer] = dict(
+                xpos=x, xanchor=0, ypos=y, yanchor=0,
+                xmaximum=w, ymaximum=h, xminimum=w, yminimum=h,
+                clipping=True)
+        else:
+            props[layer] = dict()
+
+    ui.layer_properties = props
+
 
 def _roda(renpy, renpy_base, basedir, args, jogo):
     """
