@@ -1,32 +1,43 @@
 === app DDLC Mods PT-BR ===
-resultado: ok — tela de escolha, os dois mods e o Voltar, sem traceback
-tela de escolha na tela (vezes): 3
+resultado: ok — tela de escolha, os tres mods e o Voltar, sem traceback
+tela de escolha na tela (vezes): 4
 Fallen Angel: menu principal sim, Voltar sim
 Salvation: menu principal sim, Voltar sim
+Blue Skies: menu principal sim, Voltar sim
 saiu sozinho (codigo 0): sim
 traceback: nao
 
 --- marcas ---
-05:35:29 init 2000 rodou no jogo game
-05:35:29 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
-05:35:29 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
-05:35:29 TELA DE ESCOLHA NA TELA no jogo game
-05:35:32 init 2000 rodou no jogo game_fallenangel
-05:35:32 interacao 1 no jogo game_fallenangel (telas: menu=False escolha=False voltar=True)
-05:35:32 interacao 2 no jogo game_fallenangel (telas: menu=True escolha=False voltar=True)
-05:35:32 MENU PRINCIPAL NA TELA no jogo game_fallenangel
-05:35:34 chamando o Voltar de dentro de game_fallenangel
-05:35:35 init 2000 rodou no jogo game
-05:35:35 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
-05:35:35 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
-05:35:35 TELA DE ESCOLHA NA TELA no jogo game
-05:35:37 init 2000 rodou no jogo game_salvation
-05:35:37 interacao 1 no jogo game_salvation (telas: menu=False escolha=False voltar=True)
-05:35:37 interacao 2 no jogo game_salvation (telas: menu=True escolha=False voltar=True)
-05:35:37 MENU PRINCIPAL NA TELA no jogo game_salvation
-05:35:39 chamando o Voltar de dentro de game_salvation
-05:35:40 init 2000 rodou no jogo game
-05:35:40 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
-05:35:40 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
-05:35:40 TELA DE ESCOLHA NA TELA no jogo game
+06:58:39 init 2000 rodou no jogo game
+06:58:39 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+06:58:39 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+06:58:39 TELA DE ESCOLHA NA TELA no jogo game
+06:58:42 init 2000 rodou no jogo game_fallenangel
+06:58:42 interacao 1 no jogo game_fallenangel (telas: menu=False escolha=False voltar=True)
+06:58:42 interacao 2 no jogo game_fallenangel (telas: menu=True escolha=False voltar=True)
+06:58:42 MENU PRINCIPAL NA TELA no jogo game_fallenangel
+06:58:44 chamando o Voltar de dentro de game_fallenangel
+06:58:44 init 2000 rodou no jogo game
+06:58:45 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+06:58:45 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+06:58:45 TELA DE ESCOLHA NA TELA no jogo game
+06:58:46 init 2000 rodou no jogo game_salvation
+06:58:47 interacao 1 no jogo game_salvation (telas: menu=False escolha=False voltar=True)
+06:58:47 interacao 2 no jogo game_salvation (telas: menu=True escolha=False voltar=True)
+06:58:47 MENU PRINCIPAL NA TELA no jogo game_salvation
+06:58:49 chamando o Voltar de dentro de game_salvation
+06:58:49 init 2000 rodou no jogo game
+06:58:49 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+06:58:49 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+06:58:49 TELA DE ESCOLHA NA TELA no jogo game
+06:58:53 init 2000 rodou no jogo game_blueskies
+06:58:53 interacao 1 no jogo game_blueskies (telas: menu=False escolha=False voltar=True)
+06:58:53 interacao 2 no jogo game_blueskies (telas: menu=True escolha=False voltar=True)
+06:58:53 MENU PRINCIPAL NA TELA no jogo game_blueskies
+06:58:53 interacao 3 no jogo game_blueskies (telas: menu=True escolha=False voltar=True)
+06:58:55 chamando o Voltar de dentro de game_blueskies
+06:58:55 init 2000 rodou no jogo game
+06:58:56 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+06:58:56 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+06:58:56 TELA DE ESCOLHA NA TELA no jogo game
 
