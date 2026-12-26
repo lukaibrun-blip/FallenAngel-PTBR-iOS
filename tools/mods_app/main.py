@@ -315,9 +315,23 @@ def _limpa(renpy, jogo):
         pass
 
     # Os default statements acumulam os de todos os scripts carregados no
-    # processo; os do jogo anterior nao valem para o proximo.
+    # processo; os do jogo anterior nao valem para o proximo. E o store guarda
+    # em "_defaults_set" os nomes que ja' receberam default: sem esquecer, o
+    # jogo seguinte que da' default na mesma variavel (quick_menu, nos dois
+    # mods) cai em "store.quick_menu is being given a default a second time".
     try:
         del renpy.ast.default_statements[:]
+    except Exception:
+        pass
+
+    try:
+        for _d in renpy.python.store_dicts.values():
+            _d.pop("_defaults_set", None)
+    except Exception:
+        pass
+
+    try:
+        del renpy.ast.define_statements[:]
     except Exception:
         pass
 
