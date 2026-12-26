@@ -1,15 +1,22 @@
-05:09:19 init 2000 rodou no jogo game
-05:09:19 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
-05:09:19 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
-05:09:19 TELA DE ESCOLHA NA TELA no jogo game
-05:09:22 init 2000 rodou no jogo game_fallenangel
-05:09:22 interacao 1 no jogo game_fallenangel (telas: menu=False escolha=False voltar=True)
-05:09:22 interacao 2 no jogo game_fallenangel (telas: menu=True escolha=False voltar=True)
-05:09:22 MENU PRINCIPAL NA TELA no jogo game_fallenangel
-05:09:25 chamando o Voltar de dentro de game_fallenangel
-05:09:25 init 2000 rodou no jogo game
-05:09:25 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
-05:09:25 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
-05:09:25 TELA DE ESCOLHA NA TELA no jogo game
-05:09:27 init 2000 rodou no jogo game_salvation
-05:09:28 interacao 1 no jogo game_salvation (telas: menu=False escolha=False voltar=True)
+05:22:39 init 2000 rodou no jogo game
+05:22:40 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+05:22:40 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+05:22:40 TELA DE ESCOLHA NA TELA no jogo game
+05:22:42 init 2000 rodou no jogo game_fallenangel
+05:22:42 interacao 1 no jogo game_fallenangel (telas: menu=False escolha=False voltar=True)
+05:22:42 interacao 2 no jogo game_fallenangel (telas: menu=True escolha=False voltar=True)
+05:22:42 MENU PRINCIPAL NA TELA no jogo game_fallenangel
+05:22:45 chamando o Voltar de dentro de game_fallenangel
+05:22:45 init 2000 rodou no jogo game
+05:22:45 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+05:22:45 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+05:22:45 TELA DE ESCOLHA NA TELA no jogo game
+05:22:47 init 2000 rodou no jogo game_salvation
+05:22:47 interacao 1 no jogo game_salvation (telas: menu=False escolha=False voltar=True)
+05:22:47 interacao 2 no jogo game_salvation (telas: menu=True escolha=False voltar=True)
+05:22:47 MENU PRINCIPAL NA TELA no jogo game_salvation
+05:22:49 chamando o Voltar de dentro de game_salvation
+05:22:49 init 2000 rodou no jogo game
+05:22:49 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+05:22:49 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+05:22:49 TELA DE ESCOLHA NA TELA no jogo game

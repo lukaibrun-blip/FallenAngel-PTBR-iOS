@@ -863,3 +863,81 @@ Loading analysis data took 0.00s
 05:09:27 init 2000 rodou no jogo game_salvation
 05:09:28 interacao 1 no jogo game_salvation (telas: menu=False escolha=False voltar=True)
 
+=== app DDLC Mods PT-BR ===
+resultado: FALHOU
+tela de escolha na tela (vezes): 3
+Fallen Angel: menu principal sim, Voltar sim
+Salvation: menu principal sim, Voltar sim
+saiu sozinho (codigo 0): sim
+traceback: sim
+--- erro ---
+Full traceback:
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 390, in script
+    $ __gl_test()
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
+    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
+    exec(bytecode, globals, locals)
+  File "renpy/common/00gltest.rpy", line 390, in <module>
+    $ __gl_test()
+  File "renpy/common/00gltest.rpy", line 317, in _m1_00gltest__gl_test
+    _gl_performance_test()
+  File "renpy/common/00gltest.rpy", line 342, in _gl_performance_test
+    ui.interact(suppress_underlay=True, suppress_overlay=True)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ui.py", line 298, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 3296, in interact
+    renpy.bootstrap.report_error = None
+AttributeError: 'module' object has no attribute 'bootstrap'
+
+While running game code:
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 390, in script
+    $ __gl_test()
+  File "renpy/common/00gltest.rpy", line 390, in <module>
+    $ __gl_test()
+  File "renpy/common/00gltest.rpy", line 317, in _m1_00gltest__gl_test
+    _gl_performance_test()
+  File "renpy/common/00gltest.rpy", line 342, in _gl_performance_test
+    ui.interact(suppress_underlay=True, suppress_overlay=True)
+AttributeError: 'module' object has no attribute 'bootstrap'
+While handling exception:
+Traceback (most recent call last):
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/error.py", line 145, in report_exception
+    traceback_fn=traceback_fn,
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/game.py", line 284, in invoke_in_new_context
+    return callable(*args, **kwargs)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/error.py", line 46, in call_exception_screen
+    return renpy.ui.interact(mouse="screen", type="screen", suppress_overlay=True, suppress_underlay=True)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ui.py", line 298, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 3296, in interact
+    renpy.bootstrap.report_error = None
+
+--- marcas ---
+05:22:39 init 2000 rodou no jogo game
+05:22:40 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+05:22:40 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+05:22:40 TELA DE ESCOLHA NA TELA no jogo game
+05:22:42 init 2000 rodou no jogo game_fallenangel
+05:22:42 interacao 1 no jogo game_fallenangel (telas: menu=False escolha=False voltar=True)
+05:22:42 interacao 2 no jogo game_fallenangel (telas: menu=True escolha=False voltar=True)
+05:22:42 MENU PRINCIPAL NA TELA no jogo game_fallenangel
+05:22:45 chamando o Voltar de dentro de game_fallenangel
+05:22:45 init 2000 rodou no jogo game
+05:22:45 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+05:22:45 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+05:22:45 TELA DE ESCOLHA NA TELA no jogo game
+05:22:47 init 2000 rodou no jogo game_salvation
+05:22:47 interacao 1 no jogo game_salvation (telas: menu=False escolha=False voltar=True)
+05:22:47 interacao 2 no jogo game_salvation (telas: menu=True escolha=False voltar=True)
+05:22:47 MENU PRINCIPAL NA TELA no jogo game_salvation
+05:22:49 chamando o Voltar de dentro de game_salvation
+05:22:49 init 2000 rodou no jogo game
+05:22:49 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+05:22:49 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+05:22:49 TELA DE ESCOLHA NA TELA no jogo game
+
