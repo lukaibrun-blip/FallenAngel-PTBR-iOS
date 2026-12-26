@@ -1,0 +1,270 @@
+name: Tamanho do app DDLC Mods PT-BR
+
+# Sonda do peso: baixa o ultimo .ipa publicado do app "DDLC Mods PT-BR" e
+# escreve em probe14/tamanho.txt onde estao os bytes: pastas, extensoes,
+# maiores arquivos, o que ha dentro dos .rpa, arquivos repetidos entre os
+# tres mods e o bitrate dos audios. Serve para decidir o que da' para cortar
+# sem quebrar os jogos.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/mods-app-size.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip ffmpeg >/dev/null 2>&1 || true
+
+      - name: Baixar o ultimo .ipa do app
+        run: |
+          mkdir -p dl work/ipa probe14
+          tag=$(gh release list --limit 100 --json tagName --jq '.[].tagName' \
+            | grep -E "^modsapp-[0-9]+$" | sort -t- -k2 -n | tail -1)
+          echo "ultimo app: $tag"
+          echo "$tag" > probe14/tag.txt
+          curl -fL --retry 3 --retry-delay 5 -o dl/app.ipa \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/DDLCModsPTBR-unsigned.ipa"
+          ls -l dl/app.ipa
+          unzip -q dl/app.ipa -d work/ipa
+
+      - name: Medir
+        run: |
+          app=$(find work/ipa -maxdepth 2 -name "*.app" | head -1)
+          echo "app: $app"
+          python3 - "$app" > probe14/tamanho.txt 2>&1 <<'PY'
+          import collections
+          import hashlib
+          import os
+          import subprocess
+          import sys
+
+          sys.path.insert(0, "tools")
+          import inspect_rpa as rpa
+
+          APP = sys.argv[1]
+          BASE = os.path.join(APP, "base")
+
+
+          def hb(n):
+              if n >= 1024 ** 3:
+                  return "%.2f GB" % (n / 1024.0 ** 3)
+              if n >= 1024 ** 2:
+                  return "%.1f MB" % (n / 1024.0 ** 2)
+              return "%.0f KB" % (n / 1024.0)
+
+
+          def arquivos(raiz):
+              for r, d, fs in os.walk(raiz):
+                  for f in fs:
+                      p = os.path.join(r, f)
+                      if os.path.isfile(p) and not os.path.islink(p):
+                          yield p, os.path.getsize(p)
+
+
+          def total(raiz):
+              n = 0
+              t = 0
+              for _, s in arquivos(raiz):
+                  n += 1
+                  t += s
+              return t, n
+
+
+          print("=== 1. totais ===")
+          print("ipa: %s (%d bytes)" % (hb(os.path.getsize("dl/app.ipa")), os.path.getsize("dl/app.ipa")))
+          todos = list(arquivos(APP))
+          print("app descompactado: %s (%d arquivos)" % (hb(sum(s for _, s in todos)), len(todos)))
+
+          print()
+          print("=== 2. pastas ===")
+          print("Payload/<app>/:")
+          for nome in sorted(os.listdir(APP)):
+              p = os.path.join(APP, nome)
+              if os.path.isdir(p):
+                  t, n = total(p)
+                  print("  %-18s %10s  (%d arquivos)" % (nome + "/", hb(t), n))
+              else:
+                  print("  %-18s %10s" % (nome, hb(os.path.getsize(p))))
+          print("base/:")
+          for nome in sorted(os.listdir(BASE)):
+              p = os.path.join(BASE, nome)
+              if os.path.isdir(p):
+                  t, n = total(p)
+                  print("  %-22s %10s  (%d arquivos)" % (nome + "/", hb(t), n))
+              else:
+                  print("  %-22s %10s" % (nome, hb(os.path.getsize(p))))
+          print("primeiro nivel de cada jogo:")
+          for jogo in ("game", "game_fallenangel", "game_salvation", "game_blueskies"):
+              p = os.path.join(BASE, jogo)
+              if not os.path.isdir(p):
+                  continue
+              print("  %s:" % jogo)
+              for nome in sorted(os.listdir(p)):
+                  q = os.path.join(p, nome)
+                  if os.path.isdir(q):
+                      t, n = total(q)
+                      print("    %-20s %10s  (%d arquivos)" % (nome + "/", hb(t), n))
+                  else:
+                      print("    %-20s %10s" % (nome, hb(os.path.getsize(q))))
+
+          print()
+          print("=== 3. extensoes (app inteiro) ===")
+          ext = collections.Counter()
+          cont = collections.Counter()
+          for p, s in todos:
+              e = os.path.splitext(p)[1].lower() or "(sem)"
+              ext[e] += s
+              cont[e] += 1
+          for e, s in ext.most_common(20):
+              print("  %-10s %10s  (%d arquivos)" % (e, hb(s), cont[e]))
+
+          print()
+          print("=== 4. maiores arquivos ===")
+          for p, s in sorted(todos, key=lambda x: -x[1])[:40]:
+              print("  %10s  %s" % (hb(s), os.path.relpath(p, APP)))
+
+          print()
+          print("=== 5. dentro dos .rpa ===")
+          membros = []
+          for p, s in sorted(todos, key=lambda x: -x[1]):
+              if not p.lower().endswith(".rpa"):
+                  continue
+              try:
+                  versao, chave, indice = rpa.ler_indice(p)
+              except Exception as erro:
+                  print("  ERRO %s: %s" % (p, erro))
+                  continue
+              limite = os.path.getsize(p)
+              total_m = sum(rpa.tamanho_do_rpa(entrada, chave, limite) for entrada in indice.values())
+              print("  %s: %s, %d arquivos, membros somam %s" % (
+                  os.path.relpath(p, APP), hb(s), len(indice), hb(total_m)))
+              for nome, entrada in indice.items():
+                  membros.append((rpa.tamanho_do_rpa(entrada, chave, limite), os.path.relpath(p, APP), nome))
+          ext_m = collections.Counter()
+          for tam, arq, nome in membros:
+              ext_m[os.path.splitext(nome)[1].lower() or "(sem)"] += tam
+          print("  membros por extensao:", ", ".join("%s %s" % (e, hb(s)) for e, s in ext_m.most_common(12)))
+          print("  maiores arquivos dentro dos .rpa:")
+          for tam, arq, nome in sorted(membros, reverse=True)[:30]:
+              print("    %10s  %s :: %s" % (hb(tam), arq, nome))
+
+          print()
+          print("=== 6. arquivos repetidos entre os tres mods ===")
+          mods = ["game_fallenangel", "game_salvation", "game_blueskies"]
+          por_tam = collections.defaultdict(list)
+          for jogo in mods:
+              for p, s in arquivos(os.path.join(BASE, jogo)):
+                  if s >= 32768:
+                      por_tam[s].append(p)
+
+          def md5(p):
+              h = hashlib.md5()
+              with open(p, "rb") as f:
+                  for bloco in iter(lambda: f.read(1024 * 1024), b""):
+                      h.update(bloco)
+              return h.hexdigest()
+
+          grupos = collections.defaultdict(list)
+          for s, lista in por_tam.items():
+              if len(lista) < 2:
+                  continue
+              for p in lista:
+                  grupos[(s, md5(p))].append(p)
+          repetidos = [(s, lista) for (s, h), lista in grupos.items() if len(lista) > 1]
+          repetidos.sort(key=lambda x: -x[0] * (len(x[1]) - 1))
+          economia = sum(s * (len(lista) - 1) for s, lista in repetidos)
+          print("  grupos repetidos: %d | copias a mais: %d | daria para economizar: %s" % (
+              len(repetidos), sum(len(l) - 1 for _, l in repetidos), hb(economia)))
+          for s, lista in repetidos[:20]:
+              print("    %10s x%d: %s" % (
+                  hb(s), len(lista), ", ".join(os.path.relpath(p, BASE) for p in sorted(lista))))
+
+          print()
+          print("=== 7. audio ===")
+          audios = [(p, s) for p, s in todos if os.path.splitext(p)[1].lower() in (".ogg", ".opus", ".mp3", ".wav", ".flac", ".m4a")]
+          total_audio = sum(s for _, s in audios)
+          print("  arquivos de audio: %d, %s" % (len(audios), hb(total_audio)))
+          por_ext = collections.Counter()
+          for p, s in audios:
+              por_ext[os.path.splitext(p)[1].lower()] += s
+          print("  por extensao:", ", ".join("%s %s" % (e, hb(s)) for e, s in por_ext.most_common()))
+          amostra = sorted(audios, key=lambda x: -x[1])[:300]
+          duracao = 0.0
+          ok = 0
+          for p, s in amostra:
+              try:
+                  r = subprocess.run(
+                      ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                       "-of", "default=nw=1:nk=1", p],
+                      capture_output=True, text=True, timeout=20)
+                  if r.stdout.strip():
+                      duracao += float(r.stdout.strip())
+                      ok += 1
+              except Exception:
+                  pass
+          bytes_amostra = sum(s for p, s in amostra)
+          print("  amostra: %d arquivos, %s, %.0f s" % (ok, hb(bytes_amostra), duracao))
+          if duracao > 0:
+              kbps = bytes_amostra * 8.0 / duracao / 1000.0
+              duracao_total = duracao * total_audio / bytes_amostra
+              print("  bitrate medio: %.0f kbps | duracao estimada de todo o audio: %.0f min (%.0f h)" % (
+                  kbps, duracao_total / 60.0, duracao_total / 3600.0))
+              for alvo in (128, 96, 64):
+                  sobra = total_audio - alvo * duracao_total / 8.0
+                  print("  se todo o audio virasse %d kbps: %s (economia de %s)" % (alvo, hb(alvo * duracao_total / 8.0), hb(sobra)))
+
+          print()
+          print("=== 8. imagens ===")
+          imgs = collections.Counter()
+          c_imgs = collections.Counter()
+          for p, s in todos:
+              e = os.path.splitext(p)[1].lower()
+              if e in (".png", ".jpg", ".jpeg", ".webp", ".bmp", ".svg"):
+                  imgs[e] += s
+                  c_imgs[e] += 1
+          for e, s in imgs.most_common():
+              print("  %-8s %10s  (%d arquivos)" % (e, hb(s), c_imgs[e]))
+
+          print()
+          print("=== 9. fontes e sobras ===")
+          fontes = [(p, s) for p, s in todos if os.path.splitext(p)[1].lower() in (".ttf", ".otf", ".ttc")]
+          print("  fontes: %d arquivos, %s" % (len(fontes), hb(sum(s for _, s in fontes))))
+          for p, s in sorted(fontes, key=lambda x: -x[1])[:10]:
+              print("    %10s  %s" % (hb(s), os.path.relpath(p, APP)))
+          sobra = [(p, s) for p, s in todos if "/__pycache__/" in p or p.endswith((".pyo", ".pyc"))]
+          print("  .pyc/.pyo: %d arquivos, %s" % (len(sobra), hb(sum(s for _, s in sobra))))
+          rpy = [(p, s) for p, s in todos if p.endswith((".rpy", ".rpyc"))]
+          print("  .rpy + .rpyc soltos: %d arquivos, %s" % (len(rpy), hb(sum(s for _, s in rpy))))
+          print()
+          print("fim")
+          PY
+          wc -l probe14/tamanho.txt
+          head -80 probe14/tamanho.txt
+
+      - name: Commit report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe14 || true
+          git commit -m "probe: onde estao os bytes do app DDLC Mods PT-BR" || true
+          for i in 1 2 3; do
+            git fetch origin main || true
+            git rebase origin/main || { git rebase --abort || true; git merge -X ours --no-edit origin/main || true; }
+            git push origin "HEAD:main" && break || sleep 15
+          done
