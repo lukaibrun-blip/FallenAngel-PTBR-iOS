@@ -1,0 +1,321 @@
+name: Build DDLC Mods PT-BR iOS IPA
+
+# Monta o app "DDLC Mods PT-BR": um app so' que abre uma tela de escolha e
+# roda o Fallen Angel PT-BR ou o Salvation PT-BR, cada um com o jogo inteiro
+# que ja' foi montado no .ipa dele (com o ajuste de tela junto).
+#
+# O app e' a base iOS do DDLC do Paisseon com tres jogos dentro de base/:
+#
+#   base/game              a tela de escolha (tools/mods_app/escolha)
+#   base/game_fallenangel  o jogo do .ipa do Fallen Angel
+#   base/game_salvation    o jogo do .ipa do Salvation
+#
+# e um base/main.py proprio (tools/mods_app/main.py), que troca de um jogo
+# para o outro no mesmo processo do Ren'Py. A tela de escolha (e o botao
+# "Voltar" dentro de cada mod, tools/mods_app/voltar.rpy) escreve o nome do
+# proximo jogo em DDLCMODS_PROXIMO e chama renpy.quit(); o main.py le isso e
+# roda o jogo pedido.
+#
+# O job tambem roda o app montado no CI (sonda tools/mods_app/teste.rpy, com o
+# Ren'Py 7.4.11 do SDK, SDL sem tela): tela de escolha -> Fallen Angel (menu
+# principal) -> Voltar -> tela de escolha -> Salvation (menu principal) ->
+# Voltar -> tela de escolha -> sai. O relatorio fica em probe13/.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/mods-app.yml"
+      - "tools/mods_app/main.py"
+      - "tools/mods_app/escolha/**"
+      - "tools/mods_app/voltar.rpy"
+      - "tools/mods_app/teste.rpy"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip zip >/dev/null 2>&1 || true
+          python3 -m pip install --quiet pillow
+
+      - name: Baixar a base e os dois mods publicados
+        run: |
+          mkdir -p dl work
+
+          # A base iOS do DDLC (Paisseon).
+          curl -fL --retry 3 --retry-delay 5 -o dl/ddlc.ipa \
+            https://github.com/Paisseon/DDLC/releases/download/v1.0-ddlc-ok15/DDLC.ipa
+          mkdir -p work/ipa work/fa work/sal
+          unzip -q dl/ddlc.ipa -d work/ipa
+
+          # A build mais recente de cada mod.
+          fa_tag=$(gh release list --limit 100 --json tagName --jq '.[].tagName' \
+            | grep -E "^ptbr-[0-9]+$" | head -1)
+          sal_tag=$(gh release list --limit 100 --json tagName --jq '.[].tagName' \
+            | grep -E "^salvation-[0-9]+$" | head -1)
+          echo "fallenangel: $fa_tag | salvation: $sal_tag"
+          echo "FA_TAG=$fa_tag" >> "$GITHUB_ENV"
+          echo "SAL_TAG=$sal_tag" >> "$GITHUB_ENV"
+
+          curl -fL --retry 3 --retry-delay 5 -o dl/fa.ipa \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$fa_tag/FallenAngel-PTBR-unsigned.ipa"
+          curl -fL --retry 3 --retry-delay 5 -o dl/sal.ipa \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$sal_tag/DokiDokiSalvation-ptbr-unsigned.ipa"
+          unzip -q dl/fa.ipa -d work/fa
+          unzip -q dl/sal.ipa -d work/sal
+          ls -d work/ipa/Payload/*.app work/fa/Payload/*.app work/sal/Payload/*.app
+
+      - name: Montar o app DDLC Mods PT-BR
+        run: |
+          app=$(find work/ipa -maxdepth 2 -name "*.app" | head -1)
+          fa_app=$(find work/fa -maxdepth 2 -name "*.app" | head -1)
+          sal_app=$(find work/sal -maxdepth 2 -name "*.app" | head -1)
+          echo "APP=$app" >> "$GITHUB_ENV"
+
+          # A tela de escolha e' o jogo do base/game: sai o DDLC da base e
+          # entra ela, com os dois icones dos cartoes.
+          rm -rf "$app/base/game"
+          mkdir -p "$app/base/game/icones"
+          cp -a tools/mods_app/escolha/. "$app/base/game/"
+          cp tools/fallenangel_icon.png "$app/base/game/icones/fallenangel.png"
+          cp tools/salvation_icon.png "$app/base/game/icones/salvation.png"
+
+          # Os dois mods, inteiros, com o ajuste de tela que ja' vem no .ipa
+          # de cada um.
+          rm -rf "$app/base/game_fallenangel" "$app/base/game_salvation"
+          cp -a "$fa_app/base/game" "$app/base/game_fallenangel"
+          cp -a "$sal_app/base/game" "$app/base/game_salvation"
+
+          # O botao "Voltar" para a tela de escolha, so' no app combinado.
+          cp tools/mods_app/voltar.rpy "$app/base/game_fallenangel/zz_ddlcmods.rpy"
+          cp tools/mods_app/voltar.rpy "$app/base/game_salvation/zz_ddlcmods.rpy"
+
+          # O main.py do app.
+          cp tools/mods_app/main.py "$app/base/main.py"
+
+          ls -l "$app/base"
+          echo "--- tela de escolha"
+          ls -l "$app/base/game"
+          echo "--- Fallen Angel"
+          ls -l "$app/base/game_fallenangel" | head -20
+          echo "--- Salvation"
+          ls -l "$app/base/game_salvation" | head -20
+
+      - name: Nome, id e icone do app
+        run: |
+          python3 - "$APP" <<'PY'
+          import os, plistlib, sys
+          from PIL import Image
+
+          app = sys.argv[1]
+
+          # O icone do app e' os dois icones dos mods lado a lado, no fundo
+          # escuro da tela de escolha.
+          icone = Image.new("RGBA", (1024, 1024), "#121212")
+          for nome, x in (("tools/fallenangel_icon.png", 48), ("tools/salvation_icon.png", 536)):
+              mod = Image.open(nome).convert("RGBA").resize((440, 440), Image.LANCZOS)
+              icone.paste(mod, (x, 292))
+
+          larguras = {
+              "AppIcon60x60@1x.png": 60,
+              "AppIcon60x60@2x.png": 120,
+              "AppIcon60x60@3x.png": 180,
+              "AppIcon76x76@1x~ipad.png": 76,
+              "AppIcon76x76@2x~ipad.png": 152,
+              "AppIcon83.5@2x~ipad.png": 167,
+          }
+          for nome, lado in larguras.items():
+              icone.resize((lado, lado), Image.LANCZOS).save(os.path.join(app, nome))
+          print("icones:", ", ".join(sorted(larguras)))
+
+          caminho = os.path.join(app, "Info.plist")
+          with open(caminho, "rb") as f:
+              info = plistlib.load(f)
+
+          info["CFBundleDisplayName"] = "DDLC Mods PT-BR"
+          info["CFBundleName"] = "DDLC Mods PT-BR"
+          info["CFBundleIdentifier"] = "com.ddlcmods.ptbr"
+
+          for chave in ("CFBundleIcons", "CFBundleIcons~ipad", "CFBundleIconName",
+                        "CFBundleIconFiles", "CFBundleIconFiles~ipad"):
+              info.pop(chave, None)
+          info["CFBundleIconFiles"] = ["AppIcon60x60"]
+          info["CFBundleIcons"] = {"CFBundlePrimaryIcon": {"CFBundleIconFiles": ["AppIcon60x60"]}}
+          info["CFBundleIcons~ipad"] = {"CFBundlePrimaryIcon": {"CFBundleIconFiles": ["AppIcon60x60", "AppIcon76x76"]}}
+
+          with open(caminho, "wb") as f:
+              plistlib.dump(info, f)
+          print("nome:", info["CFBundleDisplayName"], "| id:", info["CFBundleIdentifier"])
+          PY
+          rm -f "$APP/Assets.car"
+          rm -rf "$APP/_CodeSignature"
+
+      - name: Pack the unsigned IPA
+        run: |
+          cd work/ipa
+          zip -qry ../DDLCModsPTBR-unsigned.ipa Payload
+          cd ../..
+          ls -l work/DDLCModsPTBR-unsigned.ipa
+          unzip -l work/DDLCModsPTBR-unsigned.ipa | head -20
+
+      - name: Rodar o app montado no CI (tela de escolha, Fallen Angel, Voltar, Salvation, Voltar)
+        run: |
+          mkdir -p probe13
+          curl -fL --retry 3 -o dl/renpy.tar.bz2 https://www.renpy.org/dl/7.4.11/renpy-7.4.11-sdk.tar.bz2
+          tar xjf dl/renpy.tar.bz2
+          sdk=$(find . -maxdepth 1 -type d -name "renpy-7.4.11*" | head -1)
+          echo "sdk: $sdk"
+
+          # O mesmo base/ do app, com o SDK no lugar do Ren'Py do iOS: o
+          # renpy.py do SDK passa a ser o main.py do app, e os tres jogos
+          # entram como links para o que foi montado.
+          cp "$sdk/renpy.py" work/renpy.py.do-sdk
+          cp tools/mods_app/main.py "$sdk/renpy.py"
+          ln -sfn "$GITHUB_WORKSPACE/$APP/base/game" "$sdk/game"
+          ln -sfn "$GITHUB_WORKSPACE/$APP/base/game_fallenangel" "$sdk/game_fallenangel"
+          ln -sfn "$GITHUB_WORKSPACE/$APP/base/game_salvation" "$sdk/game_salvation"
+
+          # A sonda do teste nos tres jogos (so' nesta copia; o .ipa ja' foi
+          # empacotado sem ela).
+          for jogo in game game_fallenangel game_salvation; do
+            cp tools/mods_app/teste.rpy "$GITHUB_WORKSPACE/$APP/base/$jogo/zz_teste.rpy"
+          done
+
+          mkdir -p work/home
+          saida="$GITHUB_WORKSPACE/probe13/saida.txt"
+          marcas="$GITHUB_WORKSPACE/probe13/marcas.txt"
+          : > "$marcas"
+
+          set +e
+          (
+            cd "$sdk"
+            HOME="$GITHUB_WORKSPACE/work/home" \
+            SMOKE_OUT="$marcas" \
+            DDLCMODS_TESTE="fallenangel,salvation,sair" \
+            SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
+            RENPY_RENDERER=sw \
+            PYGAME_SDL2_AVOID_GL=1 \
+            RENPY_SKIP_SPLASHSCREEN=1 \
+            RENPY_DISABLE_JOYSTICK=1 \
+            timeout -k 5 180 ./renpy.sh
+          ) > "$saida" 2>&1
+          cod=$?
+          set -e
+          echo "codigo de saida: $cod" >> "$saida"
+
+          echo "--- marcas ---"
+          cat "$marcas" || true
+          echo "--- saida (fim) ---"
+          tail -30 "$saida" || true
+
+          # Logs e erros que o Ren'Py escreveu no $sdk e na pasta de saves.
+          for nome in log.txt errors.txt traceback.txt; do
+            [ -e "$sdk/$nome" ] && cat "$sdk/$nome" >> "$GITHUB_WORKSPACE/probe13/renpy.txt" || true
+          done
+          find work/home -name "*.txt" -o -name "log.txt" 2>/dev/null | head -5 || true
+
+          python3 - <<'PY' >> probe13/resumo.txt
+          import os, re
+
+          marcas = open("probe13/marcas.txt", "rb").read().decode("utf-8", "replace")
+          saida = open("probe13/saida.txt", "rb").read().decode("utf-8", "replace")
+          renpy_txt = ""
+          if os.path.exists("probe13/renpy.txt"):
+              renpy_txt = open("probe13/renpy.txt", "rb").read().decode("utf-8", "replace")
+
+          tudo = "\n".join([marcas, saida, renpy_txt])
+
+          sinais = [
+              "Traceback (most recent call last)",
+              "Full traceback",
+              "I'm sorry, but an uncaught exception occurred",
+              "While running game code",
+          ]
+          tem_traceback = any(s in tudo for s in sinais)
+
+          def quantas(texto):
+              return marcas.count(texto)
+
+          escolha_vezes = quantas("TELA DE ESCOLHA NA TELA")
+          fa_menu = "MENU PRINCIPAL NA TELA no jogo game_fallenangel" in marcas
+          sal_menu = "MENU PRINCIPAL NA TELA no jogo game_salvation" in marcas
+          fa_voltou = "chamando o Voltar de dentro de game_fallenangel" in marcas
+          sal_voltou = "chamando o Voltar de dentro de game_salvation" in marcas
+          saiu = "codigo de saida: 0" in saida
+
+          print("=== app DDLC Mods PT-BR ===")
+          print("tela de escolha na tela (vezes): %d" % escolha_vezes)
+          print("Fallen Angel: menu principal %s, Voltar %s" % ("sim" if fa_menu else "nao", "sim" if fa_voltou else "nao"))
+          print("Salvation: menu principal %s, Voltar %s" % ("sim" if sal_menu else "nao", "sim" if sal_voltou else "nao"))
+          print("saiu sozinho (codigo 0): %s" % ("sim" if saiu else "nao"))
+          print("traceback: %s" % ("sim" if tem_traceback else "nao"))
+
+          if tem_traceback:
+              linhas = tudo.splitlines()
+              for i, linha in enumerate(linhas):
+                  if any(s in linha for s in sinais):
+                      print("--- erro ---")
+                      print("\n".join(linhas[i:i + 45]))
+                      break
+          print()
+
+          print("--- marcas ---")
+          print(marcas)
+          PY
+          cat probe13/resumo.txt
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: DDLCModsPTBR-unsigned-ipa
+          path: work/DDLCModsPTBR-unsigned.ipa
+          if-no-files-found: error
+
+      - name: Publicar o IPA em Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: modsapp-${{ github.run_number }}
+          name: DDLC Mods PT-BR iOS — build ${{ github.run_number }}
+          body: |
+            **DDLC Mods PT-BR** — um app só com o Fallen Angel PT-BR e o Salvation PT-BR.
+
+            Abre na tela de escolha: toque no cartão do mod para jogar; dentro do
+            mod, o botão **Voltar** no canto superior esquerdo retorna à escolha.
+            Cada mod roda o jogo dele inteiro, com o ajuste de tela do iPhone e os
+            saves numa pasta própria.
+
+            **O .ipa é sem assinatura.** Instale com LiveContainer, TrollStore,
+            SideStore, AltStore, KravaSign ou com a sua conta de desenvolvedor.
+
+            - Fallen Angel (build ${{ env.FA_TAG }}): mod de Noa-AT, tradução PT-BR de BisDBr.
+            - Salvation (build ${{ env.SAL_TAG }}): mod de 12gizguy6, tradução PT-BR (Android) de JEAN474.
+            - Porte de DDLC para iOS: Paisseon/DDLC (GPL-3.0).
+
+            DDLC e seus assets são de Team Salvato. Use a cópia que você já possui.
+          files: work/DDLCModsPTBR-unsigned.ipa
+          fail_on_unmatched_files: true
+
+      - name: Commit the report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe13 || true
+          git commit -m "build: relatorio do app DDLC Mods PT-BR montado e rodado" || true
+          for i in 1 2 3; do
+            git fetch origin main || true
+            git rebase origin/main || { git rebase --abort || true; git merge -X ours --no-edit origin/main || true; }
+            git push origin "HEAD:main" && break || sleep 15
+          done
