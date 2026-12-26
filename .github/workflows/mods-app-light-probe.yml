@@ -1,0 +1,226 @@
+name: Sonda de leveza do app DDLC Mods PT-BR
+
+# Sonda para decidir como enxugar o app sem quebrar os mods. Mede:
+#   A. se o binario iOS do Ren'Py 7.4.11 do Paisseon tem WebP e quais
+#      codecs de video/audio (strings no binario);
+#   B. se o Ren'Py 7.4.11 carrega imagem WebP/JPEG que esta' num arquivo
+#      com nome .png, e PNG de paleta (PNG8);
+#   C. codec, resolucao e bitrate dos .webm/.ogv e de uma amostra dos .ogg
+#      dos mods;
+#   D. se o loader do Ren'Py 7.4.11 procura arquivos em mais de uma pasta
+#      (config.searchpath), para poder compartilhar arquivos repetidos.
+# Relatorio em probe15/.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/mods-app-light-probe.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip ffmpeg binutils >/dev/null 2>&1 || true
+          python3 -m pip install --quiet pillow
+
+      - name: Base iOS, SDK, e os IPAs do Fallen Angel e do Blue Skies
+        run: |
+          mkdir -p dl work probe15
+          curl -fL --retry 3 --retry-delay 5 -o dl/ddlc.ipa \
+            https://github.com/Paisseon/DDLC/releases/download/v1.0-ddlc-ok15/DDLC.ipa
+          unzip -q dl/ddlc.ipa -d work/ipa
+
+          fa_tag=$(gh release list --limit 100 --json tagName --jq '.[].tagName' \
+            | grep -E "^ptbr-[0-9]+$" | head -1)
+          bs_tag=$(gh release list --limit 100 --json tagName --jq '.[].tagName' \
+            | grep -E "^blueskies-[0-9]+$" | head -1)
+          echo "fa: $fa_tag | bs: $bs_tag"
+          echo "$fa_tag $bs_tag" > probe15/tags.txt
+
+          curl -fL --retry 3 --retry-delay 5 -o dl/fa.ipa \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$fa_tag/FallenAngel-PTBR-unsigned.ipa"
+          curl -fL --retry 3 --retry-delay 5 -o dl/bs.ipa \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$bs_tag/DokiDokiBlueSkies-ptbr-unsigned.ipa"
+          mkdir -p work/fa work/bs
+          unzip -q dl/fa.ipa -d work/fa
+          unzip -q dl/bs.ipa -d work/bs
+          ls -d work/ipa/Payload/*.app work/fa/Payload/*.app work/bs/Payload/*.app
+
+          curl -fL --retry 3 -o dl/renpy.tar.bz2 https://www.renpy.org/dl/7.4.11/renpy-7.4.11-sdk.tar.bz2
+          tar xjf dl/renpy.tar.bz2
+          ls -d renpy-7.4.11*
+
+      - name: "A. Codecs no binario iOS"
+        run: |
+          app=$(find work/ipa -maxdepth 2 -name "*.app" | head -1)
+          bin="$app/Doki Doki Literature Club!"
+          {
+            echo "=== binario: $bin ==="
+            ls -l "$bin"
+            echo "--- strings: webp, vpx, theora, vorbis, opus, av1 ---"
+            strings -n 5 "$bin" | grep -i -E "webp|vp8|vp9|libvpx|theora|vorbis|opus|libavcodec|av1" | sort -u | head -80
+            echo
+            echo "=== base/lib ==="
+            ls -la "$app/base/lib" | head -30
+            ls "$app/base/lib" | wc -l
+            echo
+            echo "=== base/renpy ==="
+            ls "$app/base/renpy" | head -30
+          } > probe15/tecnico.txt 2>&1
+          cat probe15/tecnico.txt
+
+      - name: "B. Ren'Py 7.4.11 do SDK carrega WebP/JPEG com nome .png?"
+        run: |
+          sdk=$(find . -maxdepth 1 -type d -name "renpy-7.4.11*" | head -1)
+          echo "sdk: $sdk"
+          mkdir -p work/proj/game
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw
+
+          im = Image.new("RGBA", (640, 360), (20, 40, 80, 255))
+          d = ImageDraw.Draw(im)
+          for i in range(360):
+              d.line([(0, i), (640, i)], fill=(i % 256, (i * 2) % 256, (i * 3) % 256, 255))
+          d.ellipse((200, 100, 440, 260), fill=(230, 200, 40, 255))
+          d.rectangle((10, 10, 120, 120), fill=(200, 40, 40, 128))
+
+          g = "work/proj/game/"
+          im.save(g + "normal.png")
+          im.convert("RGB").save(g + "jpg_real.jpg", quality=88)
+          im.save(g + "webp_real.webp", quality=88)
+          im.save(g + "webp_dentro.png", format="WEBP", quality=88)
+          im.convert("RGB").save(g + "jpg_dentro.png", format="JPEG", quality=88)
+          im.quantize(colors=128).save(g + "paleta.png")
+
+          import os
+          for n in sorted(os.listdir(g)):
+              print("  %-20s %7d bytes" % (n, os.path.getsize(g + n)))
+          PY
+          cat > work/proj/game/options.rpy <<'EOF'
+          define config.name = "Probe"
+          define config.version = "1.0"
+          define config.save_directory = "ProbeLeveza"
+          define config.screen_width = 1280
+          define config.screen_height = 720
+          define config.window = "hide"
+          EOF
+          cat > work/proj/game/zz_probe.rpy <<'EOF'
+          init 999 python:
+              import os, traceback
+              _linhas = []
+              for _n in ("normal.png", "paleta.png", "webp_dentro.png", "jpg_dentro.png",
+                         "webp_real.webp", "jpg_real.jpg"):
+                  _erro1 = ""
+                  try:
+                      _s = renpy.display.pgrender.load_image(renpy.loader.load(_n), _n)
+                      _linhas.append("%s: ok (pgrender) %dx%d" % (_n, _s.get_width(), _s.get_height()))
+                      continue
+                  except Exception as _e:
+                      _erro1 = repr(_e)
+                  try:
+                      _s = renpy.display.im.image(_n).load()
+                      _linhas.append("%s: ok (im.image) %dx%d" % (_n, _s.get_width(), _s.get_height()))
+                  except Exception as _e2:
+                      _linhas.append("%s: ERRO pgrender=%s im.image=%r" % (_n, _erro1, _e2))
+              _f = open(os.environ.get("PROBE_OUT", "/tmp/probe15-imagens.txt"), "w")
+              _f.write("\n".join(_linhas) + "\n")
+              _f.close()
+              renpy.quit()
+
+          label start:
+              return
+
+          label main_menu:
+              return
+          EOF
+
+          (
+            cd "$sdk"
+            PROBE_OUT="$GITHUB_WORKSPACE/probe15/imagens.txt" \
+            SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
+            RENPY_RENDERER=sw PYGAME_SDL2_AVOID_GL=1 RENPY_SKIP_SPLASHSCREEN=1 \
+            timeout -k 5 120 ./renpy.sh "$GITHUB_WORKSPACE/work/proj"
+          ) > probe15/imagens-saida.txt 2>&1 || true
+          echo "--- imagens.txt ---"
+          cat probe15/imagens.txt || true
+          echo "--- saida (fim) ---"
+          tail -15 probe15/imagens-saida.txt || true
+
+      - name: "C. Codecs dos videos e audio dos mods"
+        run: |
+          fa_app=$(find work/fa -maxdepth 2 -name "*.app" | head -1)
+          bs_app=$(find work/bs -maxdepth 2 -name "*.app" | head -1)
+          bs_game="$bs_app/base/game"
+          fa_game="$fa_app/base/game"
+
+          python3 tools/inspect_rpa.py --extrair "$fa_game/mod_assets.rpa" "mod_assets/Amethyst Angel.webm" work/amethyst.webm
+          python3 tools/inspect_rpa.py --extrair "$fa_game/mod_assets.rpa" "mod_assets/Amethyst_Angel.ogg" work/amethyst.ogg
+          python3 tools/inspect_rpa.py --extrair "$fa_game/audio.rpa" "bgm/m1.ogg" work/fa_m1.ogg
+
+          {
+            echo "=== C. videos dos mods ==="
+            for f in work/amethyst.webm $(find "$bs_game" -name "*.webm" -o -name "*.ogv" | sort); do
+              [ -f "$f" ] || continue
+              echo "--- $f ($(stat -c%s "$f") bytes)"
+              ffprobe -v error -show_entries format=duration,bit_rate:stream=codec_name,width,height,bit_rate,channels,sample_rate -of compact "$f" 2>&1 | head -4
+            done
+            echo
+            echo "=== C2. audio (amostra) ==="
+            for f in work/amethyst.ogg work/fa_m1.ogg \
+                     "$bs_game/mod_assets/music/a_path_in_the_snow.ogg" \
+                     "$bs_game/bgm/m1.ogg" \
+                     "$bs_game/mod_assets/music/orange_tinted_sky.ogg"; do
+              [ -f "$f" ] || continue
+              echo "--- $f ($(stat -c%s "$f") bytes)"
+              ffprobe -v error -show_entries format=duration,bit_rate:stream=codec_name,channels,sample_rate -of compact "$f" 2>&1 | head -3
+            done
+          } > probe15/codecs.txt 2>&1
+          cat probe15/codecs.txt
+
+      - name: "D. Loader do Ren'Py 7.4.11: searchpath e outras pastas"
+        run: |
+          sdk=$(find . -maxdepth 1 -type d -name "renpy-7.4.11*" | head -1)
+          {
+            echo "=== searchpath no codigo do Ren'Py 7.4.11 ==="
+            grep -rn "searchpath" "$sdk/renpy/loader.py" "$sdk/renpy/config.py" "$sdk/renpy/bootstrap.py" "$sdk/renpy/main.py" 2>/dev/null | head -50
+            echo
+            echo "=== config.searchpath no config.py ==="
+            grep -n -B2 -A8 "searchpath" "$sdk/renpy/config.py" 2>/dev/null | head -40
+            echo
+            echo "=== loader.py: onde olha os arquivos ==="
+            grep -n -E "def loadable|def load\\(|def listdirfiles|def index_archives|searchpath|archives" "$sdk/renpy/loader.py" 2>/dev/null | head -60
+            echo
+            echo "=== .rpyb (ast cache?) e sobras nos mods ==="
+            bs_app=$(find work/bs -maxdepth 2 -name "*.app" | head -1)
+            fa_app=$(find work/fa -maxdepth 2 -name "*.app" | head -1)
+            find "$bs_app/base/game" "$fa_app/base/game" -type f \( -name "*.psd" -o -name "*.sai" -o -name "*.zip" -o -name "*.rpyb" -o -name "*.pyc" \) -exec ls -l {} \; 2>/dev/null | head -30
+            echo "--- cache/ ---"
+            ls -la "$bs_app/base/game/cache" 2>/dev/null | head
+          } > probe15/renpy.txt 2>&1
+          cat probe15/renpy.txt
+
+      - name: Commit report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe15 || true
+          git commit -m "probe: codecs, WebP e searchpath para enxugar o app" || true
+          for i in 1 2 3; do
+            git fetch origin main || true
+            git rebase origin/main || { git rebase --abort || true; git merge -X ours --no-edit origin/main || true; }
+            git push origin "HEAD:main" && break || sleep 15
+          done
