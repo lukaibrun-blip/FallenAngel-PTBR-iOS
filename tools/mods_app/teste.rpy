@@ -30,12 +30,23 @@ init 2000 python:
     _t_viu = None
     _t_quando = None
     _t_voltou = False
+    _t_interacoes = 0
 
     def _t_checa():
-        global _t_viu, _t_quando, _t_voltou
+        global _t_viu, _t_quando, _t_voltou, _t_interacoes
 
         if not _t_saida:
             return
+
+        _t_interacoes += 1
+
+        if (_t_interacoes <= 8) or (_t_interacoes % 200 == 0):
+            _t_marca("interacao %d no jogo %s (telas: menu=%s escolha=%s voltar=%s)" % (
+                _t_interacoes,
+                _t_jogo,
+                renpy.get_screen("main_menu") is not None,
+                renpy.get_screen("ddlcmods_escolha") is not None,
+                renpy.get_screen("ddlcmods_voltar") is not None))
 
         try:
             if _t_viu is None:
