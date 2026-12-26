@@ -466,3 +466,68 @@ Traceback (most recent call last):
 03:19:11 TELA DE ESCOLHA NA TELA no jogo game
 03:19:13 init 2000 rodou no jogo game_fallenangel
 
+=== app DDLC Mods PT-BR ===
+resultado: FALHOU
+tela de escolha na tela (vezes): 1
+Fallen Angel: menu principal nao, Voltar nao
+Salvation: menu principal nao, Voltar nao
+saiu sozinho (codigo 0): nao
+traceback: sim
+--- erro ---
+Full traceback:
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 390, in script
+    $ __gl_test()
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
+    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
+    exec(bytecode, globals, locals)
+  File "renpy/common/00gltest.rpy", line 390, in <module>
+    $ __gl_test()
+  File "renpy/common/00gltest.rpy", line 317, in _m1_00gltest__gl_test
+    _gl_performance_test()
+  File "renpy/common/00gltest.rpy", line 342, in _gl_performance_test
+    ui.interact(suppress_underlay=True, suppress_overlay=True)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ui.py", line 298, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 3296, in interact
+    renpy.bootstrap.report_error = None
+AttributeError: 'module' object has no attribute 'bootstrap'
+
+While running game code:
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 390, in script
+    $ __gl_test()
+  File "renpy/common/00gltest.rpy", line 390, in <module>
+    $ __gl_test()
+  File "renpy/common/00gltest.rpy", line 317, in _m1_00gltest__gl_test
+    _gl_performance_test()
+  File "renpy/common/00gltest.rpy", line 342, in _gl_performance_test
+    ui.interact(suppress_underlay=True, suppress_overlay=True)
+AttributeError: 'module' object has no attribute 'bootstrap'
+While handling exception:
+Traceback (most recent call last):
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/error.py", line 145, in report_exception
+    traceback_fn=traceback_fn,
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/game.py", line 284, in invoke_in_new_context
+    return callable(*args, **kwargs)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/error.py", line 46, in call_exception_screen
+    return renpy.ui.interact(mouse="screen", type="screen", suppress_overlay=True, suppress_underlay=True)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ui.py", line 298, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 3296, in interact
+    renpy.bootstrap.report_error = None
+
+--- marcas ---
+03:44:14 init 2000 rodou no jogo game
+03:44:14 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+03:44:14 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+03:44:14 TELA DE ESCOLHA NA TELA no jogo game
+03:44:17 init 2000 rodou no jogo game_fallenangel
+03:44:18 interacao 1 no jogo game_fallenangel (telas: menu=False escolha=False voltar=True)
+03:44:18 interacao 2 no jogo game_fallenangel (telas: menu=False escolha=False voltar=True)
+03:44:18 interacao 3 no jogo game_fallenangel (telas: menu=False escolha=False voltar=True)
+03:47:13 interacao 4 no jogo game_fallenangel (telas: menu=False escolha=False voltar=True)
+
