@@ -173,6 +173,11 @@ jobs:
       - name: Rodar o app montado no CI (tela de escolha, Fallen Angel, Voltar, Salvation, Voltar)
         run: |
           mkdir -p probe13
+          # O relatorio e' sempre o desta rodada: os arquivos ficam no repo e
+          # seriam lidos de novo se não fossem zerados (um traceback antigo
+          # fazia a rodada nova parecer quebrada).
+          : > probe13/renpy.txt
+          : > probe13/resumo.txt
           curl -fL --retry 3 -o dl/renpy.tar.bz2 https://www.renpy.org/dl/7.4.11/renpy-7.4.11-sdk.tar.bz2
           tar xjf dl/renpy.tar.bz2
           sdk=$(find . -maxdepth 1 -type d -name "renpy-7.4.11*" | head -1)
