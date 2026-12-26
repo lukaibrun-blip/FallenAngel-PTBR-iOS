@@ -4,6 +4,11 @@
 # DDLCMODS_PROXIMO e chama renpy.quit(). O main.py do app le isso na saida do
 # Ren'Py e abre o jogo do mod (base/game_fallenangel ou base/game_salvation)
 # no lugar desta tela, no mesmo processo.
+#
+# O visual da tela vai em propriedades de cada widget (fonte, tamanho, cores),
+# sem styles com nome proprio: esta tela roda no mesmo processo do Ren'Py que
+# os mods, e quando o jogador aperta "Voltar" o Ren'Py ja' passou por outro
+# jogo.
 
 init python:
     import os as _ddlcmods_os
@@ -28,42 +33,14 @@ init python:
     ddlcmods_fila_de_teste = _ddlcmods_os.environ.get("DDLCMODS_TESTE", "")
 
 
-# Os estilos de tudo o que esta tela usa, com fonte, tamanho e cores
-# explicitos: esta tela roda no mesmo processo do Ren'Py que os mods, e quando
-# o jogador aperta "Voltar" o que os mods definiram em style continua
-# definido.
-style ddlcmods_titulo is default:
-    font "DejaVuSans.ttf"
-    size 66
-    color "#ffffff"
-    outlines []
-    text_align 0.5
-
-style ddlcmods_cartao is default:
-    xsize 900
-    ysize 200
-    background Solid("#1c1c1c")
-    hover_background Solid("#2a2a2a")
-
-style ddlcmods_texto is default:
-    font "DejaVuSans.ttf"
-    color "#ffffff"
-    outlines []
-
-style ddlcmods_nome is ddlcmods_texto:
-    size 46
-    bold True
-
-style ddlcmods_descricao is ddlcmods_texto:
-    size 26
-    color "#bdbdbd"
-
-
 screen ddlcmods_escolha():
     add Solid("#121212")
 
     text "DDLC Mods PT-BR":
-        style "ddlcmods_titulo"
+        font "DejaVuSans.ttf"
+        size 66
+        color "#ffffff"
+        outlines []
         xalign 0.5
         ypos 72
 
@@ -81,7 +58,10 @@ screen ddlcmods_escolha():
 
 screen ddlcmods_cartao(jogo, icone, nome, descricao):
     button:
-        style "ddlcmods_cartao"
+        xsize 900
+        ysize 200
+        background Solid("#1c1c1c")
+        hover_background Solid("#2a2a2a")
         action Function(ddlcmods_escolher, jogo)
 
         hbox:
@@ -95,8 +75,18 @@ screen ddlcmods_cartao(jogo, icone, nome, descricao):
                 yalign 0.5
                 spacing 14
 
-                text nome style "ddlcmods_nome"
-                text descricao style "ddlcmods_descricao"
+                text nome:
+                    font "DejaVuSans.ttf"
+                    size 46
+                    bold True
+                    color "#ffffff"
+                    outlines []
+
+                text descricao:
+                    font "DejaVuSans.ttf"
+                    size 26
+                    color "#bdbdbd"
+                    outlines []
 
 
 # A tela de escolha e' o jogo inteiro: nao ha menu principal antes dela.

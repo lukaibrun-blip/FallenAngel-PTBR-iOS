@@ -9,6 +9,8 @@
 # A tela do botao e' mostrada por um config.interact_callbacks: ele roda no
 # comeco de cada interacao, inclusive nos menus do mod (onde o Ren'Py desliga
 # o overlay), entao o botao aparece tanto no jogo quanto no menu principal.
+# O visual vai em propriedades de cada widget, sem styles com nome proprio (o
+# Ren'Py ja' passou pela tela de escolha antes de chegar aqui).
 
 init -1488 python:
     import os as _ddlcmods_os
@@ -27,25 +29,19 @@ init -1488 python:
     config.interact_callbacks.append(_ddlcmods_mostra_voltar)
 
 
-style ddlcmods_voltar_botao is default:
-    padding (26, 12)
-    background Solid("#121212cc")
-    hover_background Solid("#2a2a2add")
-
-style ddlcmods_voltar_texto is default:
-    font "DejaVuSans.ttf"
-    size 28
-    color "#ffffff"
-    outlines []
-
-
 screen ddlcmods_voltar():
     zorder 300
 
     button:
-        style "ddlcmods_voltar_botao"
         xpos 20
         ypos 16
+        padding (26, 12)
+        background Solid("#121212cc")
+        hover_background Solid("#2a2a2add")
         action Function(ddlcmods_voltar)
 
-        text "Voltar" style "ddlcmods_voltar_texto"
+        text "Voltar":
+            font "DejaVuSans.ttf"
+            size 28
+            color "#ffffff"
+            outlines []
