@@ -397,7 +397,7 @@ def _roda(renpy, renpy_base, basedir, args, jogo):
     except Exception:
         pass
 
-    print("DDLC Mods PT-BR: abrindo %s (%s)" % (jogo, renpy.config.gamedir))
+    print("DDLC Mods PT-BR: abrindo %s (%s) | estilos: %d" % (jogo, renpy.config.gamedir, len(renpy.style.styles)))
 
     renpy.main.main()
 
@@ -498,6 +498,17 @@ def main():
                 break
 
             except Exception as e:
+                try:
+                    print("DIAG estilos: %d | default=%s | say_dialogue=%s | main_menu_version=%s | ddlcmods_voltar_botao=%s" % (
+                        len(renpy.style.styles),
+                        ("default",) in renpy.style.styles,
+                        ("say_dialogue",) in renpy.style.styles,
+                        ("main_menu_version",) in renpy.style.styles,
+                        ("ddlcmods_voltar_botao",) in renpy.style.styles))
+                    print("DIAG estilos exemplo: %r" % (sorted([ str(k) for k in renpy.style.styles.keys() ])[:25],))
+                except Exception as ee:
+                    print("DIAG falhou: %r" % (ee,))
+
                 renpy.error.report_exception(e)
                 break
 
