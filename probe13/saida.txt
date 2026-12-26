@@ -32,9 +32,9 @@ While running game code:
 KeyError: u'front'
 
 Full traceback:
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 432, in main
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 470, in main
     _roda(renpy, renpy_base, basedir, args, jogo)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 361, in _roda
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 399, in _roda
     renpy.main.main()
   File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 662, in main
     run(restart)
