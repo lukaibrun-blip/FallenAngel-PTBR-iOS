@@ -112,3 +112,62 @@ DPI scale factor: 1.000000
 00:42:30 init 2000 rodou no jogo game
 00:42:30 TELA DE ESCOLHA NA TELA no jogo game
 
+=== app DDLC Mods PT-BR ===
+resultado: FALHOU
+tela de escolha na tela (vezes): 1
+Fallen Angel: menu principal nao, Voltar nao
+Salvation: menu principal nao, Voltar nao
+saiu sozinho (codigo 0): sim
+traceback: sim
+--- erro ---
+Full traceback:
+  File "renpy/common/00library.rpy", line 28, in script call
+    call _errorhandling
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 1490, in execute
+    rv = renpy.game.context().call(label, return_site=self.next.name)
+  File "renpy/common/00library.rpy", line 28, in script call
+    call _errorhandling
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/script.py", line 918, in lookup
+    raise ScriptError("could not find label '%s'." % str(original))
+ScriptError: could not find label '_errorhandling'.
+
+While running game code:
+  File "renpy/common/00library.rpy", line 28, in script call
+    call _errorhandling
+  File "renpy/common/00library.rpy", line 28, in script call
+    call _errorhandling
+ScriptError: could not find label '_errorhandling'.
+
+Full traceback:
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 415, in main
+    _roda(renpy, renpy_base, basedir, args, jogo)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 344, in _roda
+    renpy.main.main()
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 560, in main
+    renpy.game.context().run(node)
+  File "renpy/common/00library.rpy", line 28, in script call
+    call _errorhandling
+  File "renpy/common/00library.rpy", line 28, in script call
+    call _errorhandling
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 1490, in execute
+    rv = renpy.game.context().call(label, return_site=self.next.name)
+  File "renpy/common/00library.rpy", line 28, in script call
+    call _errorhandling
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/script.py", line 918, in lookup
+    raise ScriptError("could not find label '%s'." % str(original))
+ScriptError: could not find label '_errorhandling'.
+
+While running game code:
+  File "renpy/common/00library.rpy", line 28, in script call
+    call _errorhandling
+  File "renpy/common/00library.rpy", line 28, in script call
+    call _errorhandling
+  File "renpy/common/00library.rpy", line 28, in script call
+    call _errorhandling
+ScriptError: could not find label '_errorhandling'.
+
+--- marcas ---
+00:52:12 init 2000 rodou no jogo game
+00:52:12 TELA DE ESCOLHA NA TELA no jogo game
+00:52:15 init 2000 rodou no jogo game_fallenangel
+
