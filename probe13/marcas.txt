@@ -1,1 +1,2 @@
-00:31:58 init 2000 rodou no jogo game
+00:42:30 init 2000 rodou no jogo game
+00:42:30 TELA DE ESCOLHA NA TELA no jogo game

@@ -197,3 +197,80 @@ Linux-7.0.0-1024-azure-x86_64-with-debian-forky-sid
 Ren'Py 7.4.11.2266
 DDLC Mods PT-BR 1.0
 Sat Dec 26 00:31:58 2026
+Sat Dec 26 00:42:29 2026
+Linux-7.0.0-1021-aws-x86_64-with-debian-forky-sid
+Ren'Py 7.4.11.2266
+ 
+
+DDLC Mods PT-BR: abrindo escolha (/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/game)
+Bootstrap to the start of init.init took 0.05s
+Early init took 0.00s
+Loader init took 0.00s
+Loading error handling took 0.02s
+Loading script took 0.44s
+Loading save slot metadata. took 0.00s
+Loading persistent took 0.00s
+Importing _renpysteam: ImportError('No module named _renpysteam',)
+Set script version to: None (alternate path)
+Running init code took 0.01s
+Loading analysis data took 0.00s
+Analyze and compile ATL took 0.00s
+Index archives took 0.00s
+Backing up script files to '/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/work/home/.renpy/backups/renpy-7.4.11-sdk':
+Dump and make backups. took 0.00s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc. took 0.01s
+DPI scale factor: 1.000000
+Creating interface object took 0.00s
+Cleaning stores took 0.00s
+Init translation took 0.01s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.04s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Performance test:
+Interface start took 0.02s
+
+Initializing sw renderer:
+Resetting cache.
+DDLC Mods PT-BR: abrindo fallenangel (/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/game_fallenangel)
+Bootstrap to the start of init.init took 1.15s
+Early init took 0.00s
+Loader init took 0.00s
+
+Full traceback:
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 406, in main
+    _roda(renpy, renpy_base, basedir, args, jogo)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 335, in _roda
+    renpy.main.main()
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 463, in main
+    renpy.config.init_system_styles()
+TypeError: 'NoneType' object is not callable
+
+While loading the script.
+TypeError: 'NoneType' object is not callable
+﻿I'm sorry, but an uncaught exception occurred.
+
+While loading the script.
+TypeError: 'NoneType' object is not callable
+
+-- Full Traceback ------------------------------------------------------------
+
+Full traceback:
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 406, in main
+    _roda(renpy, renpy_base, basedir, args, jogo)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 335, in _roda
+    renpy.main.main()
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 463, in main
+    renpy.config.init_system_styles()
+TypeError: 'NoneType' object is not callable
+
+Linux-7.0.0-1021-aws-x86_64-with-debian-forky-sid
+Ren'Py 7.4.11.2266
+ 
+Sat Dec 26 00:42:31 2026
