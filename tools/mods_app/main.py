@@ -4,12 +4,13 @@
 #
 # E' o main.py do porte de DDLC para iOS do Paisseon (o main.py do Ren'Py, com
 # a licenca MIT logo abaixo), com uma mudanca: em vez de abrir sempre
-# base/game, o app traz tres jogos no mesmo base/ e troca de um para o outro
+# base/game, o app traz quatro jogos no mesmo base/ e troca de um para o outro
 # no mesmo processo do Ren'Py:
 #
 #   base/game              a tela de escolha do app (o jogo deste arquivo)
 #   base/game_fallenangel  o Fallen Angel PT-BR inteiro, do .ipa dele
 #   base/game_salvation    o Salvation PT-BR inteiro, do .ipa dele
+#   base/game_blueskies    o Blue Skies PT-BR inteiro, do .ipa dele
 #
 # A tela de escolha escreve o nome do jogo em DDLCMODS_PROXIMO e chama
 # renpy.quit(); o botao "Voltar" dentro do mod faz o mesmo com "escolha". Este
@@ -19,7 +20,7 @@
 #
 # A janela e o OpenGL nao sao recriados na troca: a Interface do Ren'Py fica
 # com started=True e continua a mesma (a resolucao virtual e' 1280x720 na tela
-# de escolha e nos dois mods, entao nao muda nada para o desenho). Por isso a
+# de escolha e nos mods, entao nao muda nada para o desenho). Por isso a
 # tela de escolha define config.adjust_view_size = None e 1280x720 no
 # options.rpy dela.
 
@@ -167,7 +168,7 @@ def path_to_renpy_base():
 
 
 ##############################################################################
-# O app dos dois mods.
+# O app dos mods.
 
 # Os jogos do app: o nome que vai em DDLCMODS_PROXIMO e a pasta dentro de
 # base/ que tem o jogo.
@@ -175,6 +176,7 @@ PASTAS = {
     "escolha": "game",
     "fallenangel": "game_fallenangel",
     "salvation": "game_salvation",
+    "blueskies": "game_blueskies",
     }
 
 # O jogo que abre junto com o app.
@@ -233,11 +235,19 @@ def _limpa(renpy, jogo):
 
     _volta_config(renpy)
 
-    # Uma pasta de saves por jogo: os dois mods sao DDLC, entao usam o mesmo
+    # Uma pasta de saves por jogo: os mods sao DDLC, entao usam o mesmo
     # save_directory; sem isso eles dividiriam os saves e o persistent (e
-    # carregar um save de um mod no outro quebraria).
+    # carregar um save de um mod no outro quebraria). A pasta ja' fica criada
+    # aqui: o ajuste de iOS do Blue Skies troca config.savedir pela Documents
+    # do app quando a pasta dele ainda nao existe no savelocation.init.
     renpy.config.savedir = os.path.join(
         os.environ.get("HOME", "/tmp"), "Documents", "ddlcmods", jogo)
+
+    try:
+        if not os.path.isdir(renpy.config.savedir):
+            os.makedirs(renpy.config.savedir, 0o777)
+    except Exception:
+        pass
 
     # Audio: cala o que estiver tocando e esquece os canais. O jogo seguinte
     # registra os canais dele no init (o registro so vale no init_phase).

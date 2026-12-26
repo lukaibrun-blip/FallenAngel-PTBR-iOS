@@ -1,7 +1,7 @@
 # Botao "Voltar" do app "DDLC Mods PT-BR" — entra so' nos mods, no app
-# combinado (os .ipa sozinhos do Fallen Angel e do Salvation nao o tem).
+# combinado (os .ipa sozinhos dos mods nao o tem).
 #
-# O app roda os dois mods no mesmo processo do Ren'Py, um de cada vez. O
+# O app roda os mods no mesmo processo do Ren'Py, um de cada vez. O
 # "Voltar" conta ao main.py do app para abrir a tela de escolha no lugar do
 # mod: escreve "escolha" em DDLCMODS_PROXIMO e chama renpy.quit(); o main.py
 # le isso quando o Ren'Py sai e roda base/game.

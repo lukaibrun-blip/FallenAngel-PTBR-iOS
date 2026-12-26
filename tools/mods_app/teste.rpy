@@ -1,7 +1,7 @@
 # Sonda do teste do app "DDLC Mods PT-BR" (so' no CI; nao vai no .ipa).
 #
-# O workflow mods-app.yml copia esta sonda como zz_teste.rpy para os tres
-# jogos do app (a tela de escolha e os dois mods) e roda base/main.py com o
+# O workflow mods-app.yml copia esta sonda como zz_teste.rpy para os quatro
+# jogos do app (a tela de escolha e os tres mods) e roda base/main.py com o
 # SDL sem tela. A sonda anota em SMOKE_OUT em que jogo o app esta, se a tela
 # de escolha apareceu, se o menu principal do mod apareceu e, 2 segundos
 # depois do menu do mod, aperta o "Voltar" sozinha (uma tela de teste com

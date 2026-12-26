@@ -1,9 +1,9 @@
-# Tela de escolha do app "DDLC Mods PT-BR": os dois mods, um cartao para cada.
+# Tela de escolha do app "DDLC Mods PT-BR": os tres mods, um cartao para cada.
 #
 # Tocar num cartao chama ddlcmods_escolher(), que escreve o nome do jogo em
 # DDLCMODS_PROXIMO e chama renpy.quit(). O main.py do app le isso na saida do
-# Ren'Py e abre o jogo do mod (base/game_fallenangel ou base/game_salvation)
-# no lugar desta tela, no mesmo processo.
+# Ren'Py e abre o jogo do mod (base/game_fallenangel, base/game_salvation ou
+# base/game_blueskies) no lugar desta tela, no mesmo processo.
 #
 # O visual da tela vai em propriedades de cada widget (fonte, tamanho, cores),
 # sem styles com nome proprio: esta tela roda no mesmo processo do Ren'Py que
@@ -38,19 +38,20 @@ screen ddlcmods_escolha():
 
     text "DDLC Mods PT-BR":
         font "DejaVuSans.ttf"
-        size 66
+        size 60
         color "#ffffff"
         outlines []
         xalign 0.5
-        ypos 72
+        ypos 38
 
     vbox:
         xalign 0.5
-        yalign 0.57
-        spacing 44
+        ypos 130
+        spacing 22
 
         use ddlcmods_cartao("fallenangel", "icones/fallenangel.png", "Fallen Angel PT-BR", "O mod original de Doki Doki Fallen Angel")
         use ddlcmods_cartao("salvation", "icones/salvation.png", "Salvation PT-BR", "Salva a Sayori: o mod Salvation em PT-BR")
+        use ddlcmods_cartao("blueskies", "icones/blueskies.png", "Blue Skies PT-BR", "O mod Doki Doki Blue Skies 1.0.5 em PT-BR")
 
     if ddlcmods_fila_de_teste:
         timer 1.0 action Function(_ddlcmods_teste_escolhe)
@@ -59,7 +60,7 @@ screen ddlcmods_escolha():
 screen ddlcmods_cartao(jogo, icone, nome, descricao):
     button:
         xsize 900
-        ysize 200
+        ysize 172
         background Solid("#1c1c1c")
         hover_background Solid("#2a2a2a")
         action Function(ddlcmods_escolher, jogo)
@@ -73,18 +74,18 @@ screen ddlcmods_cartao(jogo, icone, nome, descricao):
 
             vbox:
                 yalign 0.5
-                spacing 14
+                spacing 12
 
                 text nome:
                     font "DejaVuSans.ttf"
-                    size 46
+                    size 44
                     bold True
                     color "#ffffff"
                     outlines []
 
                 text descricao:
                     font "DejaVuSans.ttf"
-                    size 26
+                    size 24
                     color "#bdbdbd"
                     outlines []
 

@@ -87,16 +87,16 @@ O lint carrega o script e roda o init, mas não abre a tela nem passa pelo menu 
 
 A sonda [tools/smoke.rpy](tools/smoke.rpy) (copiada para o jogo como `zz_smoke.rpy`, só no CI) anota no relatório se o init chegou ao fim, se o contexto do menu principal entrou e se a screen `main_menu` apareceu na tela — ela olha num `config.interact_callbacks` porque o Ren'Py desliga o overlay dentro dos menus. O relatório em `probe11/resumo.txt` dá uma linha de resultado por mod e, quando há traceback, aponta o trecho do erro. O último resultado, nas builds `ptbr-13` e `salvation-8`: os dois chegaram ao menu principal sem traceback e ficaram rodando até o timeout.
 
-## O app DDLC Mods PT-BR (Fallen Angel e Salvation juntos)
+## O app DDLC Mods PT-BR (Fallen Angel, Salvation e Blue Skies juntos)
 
-O workflow [mods-app.yml](.github/workflows/mods-app.yml) monta um app só, **DDLC Mods PT-BR** (`com.ddlcmods.ptbr`), com os dois mods já prontos — cada um com o seu jogo, o seu ajuste de tela e o seu ícone — e publica o `.ipa` sem assinatura em Releases (tag `modsapp-N`).
+O workflow [mods-app.yml](.github/workflows/mods-app.yml) monta um app só, **DDLC Mods PT-BR** (`com.ddlcmods.ptbr`), com os três mods já prontos — cada um com o seu jogo, o seu ajuste de tela e o seu ícone — e publica o `.ipa` sem assinatura em Releases (tag `modsapp-N`).
 
-O app abre numa **tela de escolha** (fundo `#121212`, título branco e dois cartões: **Fallen Angel PT-BR** e **Salvation PT-BR**, cada um com o ícone do mod). Tocar num cartão abre o mod; dentro dele, o botão **Voltar** no canto superior esquerdo volta para a escolha. Cada mod guarda os saves e o persistent numa pasta própria (`Documents/ddlcmods/<mod>`), então um não mexe no outro.
+O app abre numa **tela de escolha** (fundo `#121212`, título branco e três cartões: **Fallen Angel PT-BR**, **Salvation PT-BR** e **Blue Skies PT-BR**, cada um com o ícone do mod). Tocar num cartão abre o mod; dentro dele, o botão **Voltar** no canto superior esquerdo volta para a escolha. Cada mod guarda os saves e o persistent numa pasta própria (`Documents/ddlcmods/<mod>`), então um não mexe no outro.
 
 - `tools/mods_app/escolha/` é o jogo da tela de escolha (`escolha.rpy`, `options.rpy`); vira `base/game` no lugar do jogo da base.
-- `tools/mods_app/main.py` vira o `base/main.py` do app. Ele roda o laço do Ren'Py (`renpy.main.main()`) quantas vezes for preciso, trocando `renpy.config.gamedir` entre `base/game` (escolha), `base/game_fallenangel` e `base/game_salvation` quando a escolha ou o **Voltar** gravam `DDLCMODS_PROXIMO` e chamam `renpy.quit()`. Como no iOS o Ren'Py não deixa recarregar (`renpy.reload_all()` levanta exceção em mobile), a troca limpa à mão o que ficou do jogo anterior (estilos diferidos, defaults, telas, fontes, áudio, camadas, cache do loader) e mantém a mesma interface/GL do processo.
-- `tools/mods_app/voltar.rpy` vira `zz_ddlcmods.rpy` dentro dos dois mods (só no app junto; os builds separados de cada mod não mudam).
-- `tools/mods_app/teste.rpy` é a sonda do CI: com `DDLCMODS_TESTE="fallenangel,salvation,sair"` a tela de escolha escolhe Fallen Angel sozinha, a sonda aperta o **Voltar**, a escolha escolhe Salvation, aperta o **Voltar** de novo e sai. O relatório está em `probe13/resumo.txt` (e o IPA e o app são os mesmos do build: a sonda só entra na cópia rodada no CI).
+- `tools/mods_app/main.py` vira o `base/main.py` do app. Ele roda o laço do Ren'Py (`renpy.main.main()`) quantas vezes for preciso, trocando `renpy.config.gamedir` entre `base/game` (escolha), `base/game_fallenangel`, `base/game_salvation` e `base/game_blueskies` quando a escolha ou o **Voltar** gravam `DDLCMODS_PROXIMO` e chamam `renpy.quit()`. Como no iOS o Ren'Py não deixa recarregar (`renpy.reload_all()` levanta exceção em mobile), a troca limpa à mão o que ficou do jogo anterior (estilos diferidos, defaults, telas, fontes, áudio, camadas, cache do loader) e mantém a mesma interface/GL do processo.
+- `tools/mods_app/voltar.rpy` vira `zz_ddlcmods.rpy` dentro dos três mods (só no app junto; os builds separados de cada mod não mudam).
+- `tools/mods_app/teste.rpy` é a sonda do CI: com `DDLCMODS_TESTE="fallenangel,salvation,blueskies,sair"` a tela de escolha escolhe Fallen Angel sozinha, a sonda aperta o **Voltar**, a escolha escolhe Salvation, aperta o **Voltar**, escolhe Blue Skies, aperta o **Voltar** de novo e sai. O relatório está em `probe13/resumo.txt` (e o IPA e o app são os mesmos do build: a sonda só entra na cópia rodada no CI).
 
 ## Baixar o IPA pronto
 
