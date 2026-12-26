@@ -18,6 +18,11 @@ name: Build DDLC Mods PT-BR iOS IPA
 # proximo jogo em DDLCMODS_PROXIMO e chama renpy.quit(); o main.py le isso e
 # roda o jogo pedido.
 #
+# O job tambem enxuga os tres mods (tools/mods_app/enxugar.py): imagens viram
+# WebP, audio vira Vorbis ~96 kbps e video .webm vira 720p VP9, com os mesmos
+# nomes (o Ren'Py 7.4.11 le o formato pelo conteudo), para o app caber com
+# folga em Releases.
+#
 # O job tambem roda o app montado no CI (sonda tools/mods_app/teste.rpy, com o
 # Ren'Py 7.4.11 do SDK, SDL sem tela): tela de escolha -> Fallen Angel (menu
 # principal) -> Voltar -> tela de escolha -> Salvation (menu principal) ->
@@ -33,6 +38,9 @@ on:
       - "tools/mods_app/escolha/**"
       - "tools/mods_app/voltar.rpy"
       - "tools/mods_app/teste.rpy"
+      - "tools/mods_app/enxugar.py"
+      - "tools/rpa_pack.py"
+      - "tools/inspect_rpa.py"
 
 permissions:
   contents: write
@@ -40,7 +48,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -50,7 +58,7 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq unzip zip >/dev/null 2>&1 || true
+          sudo apt-get install -y -qq unzip zip ffmpeg >/dev/null 2>&1 || true
           python3 -m pip install --quiet pillow
 
       - name: Baixar a base e os tres mods publicados
@@ -127,6 +135,20 @@ jobs:
           ls -l "$app/base/game_salvation" | head -20
           echo "--- Blue Skies"
           ls -l "$app/base/game_blueskies" | head -20
+
+      - name: Enxugar os tres mods (WebP nas imagens, audio ~96 kbps, video 720p)
+        run: |
+          echo "--- antes ---"
+          du -sh "$APP/base/game_fallenangel" "$APP/base/game_salvation" "$APP/base/game_blueskies"
+          # Os downloads e os IPAs ja' descompactados dos mods nao sao mais
+          # usados; saem para o disco sobrar espaco para as conversoes.
+          rm -f dl/ddlc.ipa dl/fa.ipa dl/sal.ipa dl/bs.ipa
+          rm -rf work/fa work/sal work/bs
+          python3 tools/mods_app/enxugar.py \
+            "$APP/base/game_fallenangel" "$APP/base/game_salvation" "$APP/base/game_blueskies"
+          echo "--- depois ---"
+          du -sh "$APP/base/game_fallenangel" "$APP/base/game_salvation" "$APP/base/game_blueskies"
+          ls -l "$APP/base/game_fallenangel" "$APP/base/game_salvation"/*.rpa "$APP/base/game_blueskies" 2>/dev/null | head -30 || true
 
       - name: Nome, id e icone do app
         run: |
@@ -324,6 +346,10 @@ jobs:
             mod, o botão **Voltar** no canto superior esquerdo retorna à escolha.
             Cada mod roda o jogo dele inteiro, com o ajuste de tela do iPhone e os
             saves numa pasta própria.
+
+            Para o app ficar leve, as imagens dos mods são convertidas para WebP, o
+            áudio para Vorbis ~96 kbps e os vídeos `.webm` para 720p VP9, sem mudar
+            nenhum nome de arquivo (o Ren'Py lê o formato pelo conteúdo).
 
             **O .ipa é sem assinatura.** Instale com LiveContainer, TrollStore,
             SideStore, AltStore, KravaSign ou com a sua conta de desenvolvedor.
