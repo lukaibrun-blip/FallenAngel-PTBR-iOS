@@ -1,3 +1,3 @@
-02:57:57 init 2000 rodou no jogo game
-02:57:58 TELA DE ESCOLHA NA TELA no jogo game
-02:58:00 init 2000 rodou no jogo game_fallenangel
+03:06:22 init 2000 rodou no jogo game
+03:06:22 TELA DE ESCOLHA NA TELA no jogo game
+03:06:25 init 2000 rodou no jogo game_fallenangel
