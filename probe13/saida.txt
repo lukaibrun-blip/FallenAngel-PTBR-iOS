@@ -8,50 +8,70 @@ game/script-poemgame.rpy:64: SyntaxWarning: name 'yuriTime' is used prior to glo
 game/script-poemgame.rpy:71: SyntaxWarning: name 'monikaTime' is used prior to global declaration
 
 Full traceback:
-  File "renpy/common/00library.rpy", line 28, in script call
-    call _errorhandling
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 1490, in execute
-    rv = renpy.game.context().call(label, return_site=self.next.name)
-  File "renpy/common/00library.rpy", line 28, in script call
-    call _errorhandling
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/script.py", line 918, in lookup
-    raise ScriptError("could not find label '%s'." % str(original))
-ScriptError: could not find label '_errorhandling'.
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 1443, in execute
+    renpy.exports.with_statement(trans, paired)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/exports.py", line 1684, in with_statement
+    return renpy.game.interface.do_with(trans, paired, clear=clear)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2755, in do_with
+    self.with_none()
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2782, in with_none
+    for layer, d in self.compute_scene(scene_lists).items():
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2938, in compute_scene
+    raw[layer] = d = scene_lists.make_layer(layer, self.layer_properties[layer])
+KeyError: u'front'
 
 While running game code:
-  File "renpy/common/00library.rpy", line 28, in script call
-    call _errorhandling
-  File "renpy/common/00library.rpy", line 28, in script call
-    call _errorhandling
-ScriptError: could not find label '_errorhandling'.
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+KeyError: u'front'
 
 Full traceback:
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 415, in main
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 432, in main
     _roda(renpy, renpy_base, basedir, args, jogo)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 344, in _roda
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 361, in _roda
     renpy.main.main()
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 560, in main
-    renpy.game.context().run(node)
-  File "renpy/common/00library.rpy", line 28, in script call
-    call _errorhandling
-  File "renpy/common/00library.rpy", line 28, in script call
-    call _errorhandling
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 1490, in execute
-    rv = renpy.game.context().call(label, return_site=self.next.name)
-  File "renpy/common/00library.rpy", line 28, in script call
-    call _errorhandling
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/script.py", line 918, in lookup
-    raise ScriptError("could not find label '%s'." % str(original))
-ScriptError: could not find label '_errorhandling'.
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 662, in main
+    run(restart)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 148, in run
+    renpy.execution.run_context(True)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/execution.py", line 922, in run_context
+    context.run()
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 1443, in execute
+    renpy.exports.with_statement(trans, paired)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/exports.py", line 1684, in with_statement
+    return renpy.game.interface.do_with(trans, paired, clear=clear)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2755, in do_with
+    self.with_none()
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2782, in with_none
+    for layer, d in self.compute_scene(scene_lists).items():
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2938, in compute_scene
+    raw[layer] = d = scene_lists.make_layer(layer, self.layer_properties[layer])
+KeyError: u'front'
 
 While running game code:
-  File "renpy/common/00library.rpy", line 28, in script call
-    call _errorhandling
-  File "renpy/common/00library.rpy", line 28, in script call
-    call _errorhandling
-  File "renpy/common/00library.rpy", line 28, in script call
-    call _errorhandling
-ScriptError: could not find label '_errorhandling'.
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+KeyError: u'front'
 /usr/bin/xdg-open: 1032: www-browser: not found
 /usr/bin/xdg-open: 1032: links2: not found
 /usr/bin/xdg-open: 1032: elinks: not found

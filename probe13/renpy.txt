@@ -411,3 +411,209 @@ Linux-7.0.0-1024-azure-x86_64-with-debian-forky-sid
 Ren'Py 7.4.11.2266
 Doki Doki Fallen Angel 0.1.1
 Sat Dec 26 00:52:15 2026
+Sat Dec 26 01:10:59 2026
+Linux-7.0.0-1024-azure-x86_64-with-debian-forky-sid
+Ren'Py 7.4.11.2266
+ 
+
+DDLC Mods PT-BR: abrindo escolha (/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/game)
+Bootstrap to the start of init.init took 0.04s
+Early init took 0.00s
+Loader init took 0.00s
+Loading error handling took 0.01s
+Loading script took 0.37s
+Loading save slot metadata. took 0.00s
+Loading persistent took 0.00s
+Importing _renpysteam: ImportError('No module named _renpysteam',)
+Set script version to: None (alternate path)
+Running init code took 0.01s
+Loading analysis data took 0.00s
+Analyze and compile ATL took 0.00s
+Index archives took 0.00s
+Backing up script files to '/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/work/home/.renpy/backups/renpy-7.4.11-sdk':
+Dump and make backups. took 0.00s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc. took 0.01s
+DPI scale factor: 1.000000
+Creating interface object took 0.00s
+Cleaning stores took 0.00s
+Init translation took 0.01s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.03s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Performance test:
+Interface start took 0.02s
+
+Initializing sw renderer:
+Resetting cache.
+DDLC Mods PT-BR: abrindo fallenangel (/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/game_fallenangel)
+Bootstrap to the start of init.init took 1.11s
+Early init took 0.00s
+Loader init took 0.00s
+Loading error handling took 0.01s
+game/script-poemgame.rpy:50: SyntaxWarning: name 'sayoriTime' is used prior to global declaration
+game/script-poemgame.rpy:57: SyntaxWarning: name 'natsukiTime' is used prior to global declaration
+game/script-poemgame.rpy:64: SyntaxWarning: name 'yuriTime' is used prior to global declaration
+game/script-poemgame.rpy:71: SyntaxWarning: name 'monikaTime' is used prior to global declaration
+Loading script took 1.13s
+Loading save slot metadata. took 0.00s
+Loading persistent took 0.00s
+Importing _renpysteam: ImportError('No module named _renpysteam',)
+Set script version to: (7, 4, 11)
+Running init code took 0.06s
+Loading analysis data took 0.00s
+Analyze and compile ATL took 0.05s
+Index archives took 0.00s
+Dump and make backups. took 0.00s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc. took 0.10s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.00s
+Prepare screens took 0.04s
+Save pyanalysis. took 0.04s
+Save bytecode. took 0.04s
+Running _start took 0.00s
+
+Full traceback:
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 1443, in execute
+    renpy.exports.with_statement(trans, paired)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/exports.py", line 1684, in with_statement
+    return renpy.game.interface.do_with(trans, paired, clear=clear)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2755, in do_with
+    self.with_none()
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2782, in with_none
+    for layer, d in self.compute_scene(scene_lists).items():
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2938, in compute_scene
+    raw[layer] = d = scene_lists.make_layer(layer, self.layer_properties[layer])
+KeyError: u'front'
+
+While running game code:
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+KeyError: u'front'
+While handling exception:
+Traceback (most recent call last):
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/error.py", line 145, in report_exception
+    traceback_fn=traceback_fn,
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/game.py", line 284, in invoke_in_new_context
+    return callable(*args, **kwargs)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/error.py", line 46, in call_exception_screen
+    return renpy.ui.interact(mouse="screen", type="screen", suppress_overlay=True, suppress_underlay=True)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ui.py", line 298, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 3325, in interact
+    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, **kwargs)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 3614, in interact_core
+    scene = self.compute_scene(scene_lists)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2938, in compute_scene
+    raw[layer] = d = scene_lists.make_layer(layer, self.layer_properties[layer])
+KeyError: u'front'
+
+Full traceback:
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 432, in main
+    _roda(renpy, renpy_base, basedir, args, jogo)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 361, in _roda
+    renpy.main.main()
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 662, in main
+    run(restart)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 148, in run
+    renpy.execution.run_context(True)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/execution.py", line 922, in run_context
+    context.run()
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 1443, in execute
+    renpy.exports.with_statement(trans, paired)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/exports.py", line 1684, in with_statement
+    return renpy.game.interface.do_with(trans, paired, clear=clear)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2755, in do_with
+    self.with_none()
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2782, in with_none
+    for layer, d in self.compute_scene(scene_lists).items():
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2938, in compute_scene
+    raw[layer] = d = scene_lists.make_layer(layer, self.layer_properties[layer])
+KeyError: u'front'
+
+While running game code:
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+KeyError: u'front'
+﻿I'm sorry, but an uncaught exception occurred.
+
+While running game code:
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+KeyError: u'front'
+
+-- Full Traceback ------------------------------------------------------------
+
+Full traceback:
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 432, in main
+    _roda(renpy, renpy_base, basedir, args, jogo)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 361, in _roda
+    renpy.main.main()
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 662, in main
+    run(restart)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 148, in run
+    renpy.execution.run_context(True)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/execution.py", line 922, in run_context
+    context.run()
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 1443, in execute
+    renpy.exports.with_statement(trans, paired)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/exports.py", line 1684, in with_statement
+    return renpy.game.interface.do_with(trans, paired, clear=clear)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2755, in do_with
+    self.with_none()
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2782, in with_none
+    for layer, d in self.compute_scene(scene_lists).items():
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2938, in compute_scene
+    raw[layer] = d = scene_lists.make_layer(layer, self.layer_properties[layer])
+KeyError: u'front'
+
+Linux-7.0.0-1024-azure-x86_64-with-debian-forky-sid
+Ren'Py 7.4.11.2266
+Doki Doki Fallen Angel 0.1.1
+Sat Dec 26 01:11:03 2026

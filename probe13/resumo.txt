@@ -171,3 +171,62 @@ ScriptError: could not find label '_errorhandling'.
 00:52:12 TELA DE ESCOLHA NA TELA no jogo game
 00:52:15 init 2000 rodou no jogo game_fallenangel
 
+=== app DDLC Mods PT-BR ===
+resultado: FALHOU
+tela de escolha na tela (vezes): 1
+Fallen Angel: menu principal nao, Voltar nao
+Salvation: menu principal nao, Voltar nao
+saiu sozinho (codigo 0): sim
+traceback: sim
+--- erro ---
+Full traceback:
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 1443, in execute
+    renpy.exports.with_statement(trans, paired)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/exports.py", line 1684, in with_statement
+    return renpy.game.interface.do_with(trans, paired, clear=clear)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2755, in do_with
+    self.with_none()
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2782, in with_none
+    for layer, d in self.compute_scene(scene_lists).items():
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2938, in compute_scene
+    raw[layer] = d = scene_lists.make_layer(layer, self.layer_properties[layer])
+KeyError: u'front'
+
+While running game code:
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+KeyError: u'front'
+
+Full traceback:
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 432, in main
+    _roda(renpy, renpy_base, basedir, args, jogo)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 361, in _roda
+    renpy.main.main()
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 662, in main
+    run(restart)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 148, in run
+    renpy.execution.run_context(True)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/execution.py", line 922, in run_context
+    context.run()
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+  File "renpy/common/00start.rpy", line 207, in script call
+    call _gl_test
+  File "renpy/common/00gltest.rpy", line 388, in script
+    with None
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 1443, in execute
+    renpy.exports.with_statement(trans, paired)
+
+--- marcas ---
+01:11:00 init 2000 rodou no jogo game
+01:11:00 TELA DE ESCOLHA NA TELA no jogo game
+01:11:02 init 2000 rodou no jogo game_fallenangel
+
