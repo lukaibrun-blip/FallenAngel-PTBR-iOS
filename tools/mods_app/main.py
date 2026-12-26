@@ -281,6 +281,23 @@ def _limpa(renpy, jogo):
     except Exception:
         pass
 
+    # Modulos do Ren'Py (_errorhandling, tl/None/common): o
+    # renpy.exports.load_module guarda num set do processo os nomes que ja'
+    # carregou e nao carrega de novo. No jogo seguinte o script e' outro, e
+    # sem carregar o _errorhandling de novo o label _errorhandling (que o
+    # 00library chama no fim do init) nao existiria.
+    try:
+        renpy.exports.loaded_modules.clear()
+    except Exception:
+        pass
+
+    # Os default statements acumulam os de todos os scripts carregados no
+    # processo; os do jogo anterior nao valem para o proximo.
+    try:
+        del renpy.ast.default_statements[:]
+    except Exception:
+        pass
+
     # Telas definidas pelo jogo anterior (a tela de escolha e os dois mods tem
     # screens com o mesmo nome, como main_menu).
     try:
