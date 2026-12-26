@@ -792,3 +792,74 @@ Traceback (most recent call last):
 04:57:43 interacao 2 no jogo game_fallenangel (telas: menu=True escolha=False voltar=True)
 04:57:43 MENU PRINCIPAL NA TELA no jogo game_fallenangel
 
+=== app DDLC Mods PT-BR ===
+resultado: FALHOU
+tela de escolha na tela (vezes): 2
+Fallen Angel: menu principal sim, Voltar sim
+Salvation: menu principal nao, Voltar nao
+saiu sozinho (codigo 0): nao
+traceback: sim
+--- erro ---
+Full traceback:
+  File "renpy/common/00start.rpy", line 189, in script
+    python:
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
+    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
+    exec(bytecode, globals, locals)
+  File "renpy/common/00start.rpy", line 190, in <module>
+    renpy.execute_default_statement(True)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/exports.py", line 3753, in execute_default_statement
+    i.set_default(start)
+  File "game_salvation/screens.rpyc", line 270, in set_default
+    <�
+�����<��O�H)7m$��
+�Xrtc#9Qϥ�ӵ2n��1
+�|
+5�uK>�>.�f>.������f�|\ɭ�q����[�ˬjV(6�V���s���nUF9���q�\�
+f������Q�Y�ډ�$ra"7KD�
+Exception: store.quick_menu is being given a default a second time.
+
+While running game code:
+  File "renpy/common/00start.rpy", line 189, in script
+    python:
+  File "renpy/common/00start.rpy", line 190, in <module>
+    renpy.execute_default_statement(True)
+Exception: store.quick_menu is being given a default a second time.
+codigo de saida: 124
+
+Sat Dec 26 00:31:58 2026
+Linux-7.0.0-1024-azure-x86_64-with-debian-forky-sid
+Ren'Py 7.4.11.2266
+ 
+
+DDLC Mods PT-BR: abrindo escolha (/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/game)
+Bootstrap to the start of init.init took 0.06s
+Early init took 0.00s
+Loader init took 0.00s
+Loading error handling took 0.02s
+Loading script took 0.61s
+Loading save slot metadata. took 0.00s
+Loading persistent took 0.00s
+Importing _renpysteam: ImportError('No module named _renpysteam',)
+Set script version to: None (alternate path)
+Running init code took 0.01s
+Loading analysis data took 0.00s
+
+--- marcas ---
+05:09:19 init 2000 rodou no jogo game
+05:09:19 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+05:09:19 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+05:09:19 TELA DE ESCOLHA NA TELA no jogo game
+05:09:22 init 2000 rodou no jogo game_fallenangel
+05:09:22 interacao 1 no jogo game_fallenangel (telas: menu=False escolha=False voltar=True)
+05:09:22 interacao 2 no jogo game_fallenangel (telas: menu=True escolha=False voltar=True)
+05:09:22 MENU PRINCIPAL NA TELA no jogo game_fallenangel
+05:09:25 chamando o Voltar de dentro de game_fallenangel
+05:09:25 init 2000 rodou no jogo game
+05:09:25 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+05:09:25 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+05:09:25 TELA DE ESCOLHA NA TELA no jogo game
+05:09:27 init 2000 rodou no jogo game_salvation
+05:09:28 interacao 1 no jogo game_salvation (telas: menu=False escolha=False voltar=True)
+

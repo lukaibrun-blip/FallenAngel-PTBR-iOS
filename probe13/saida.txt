@@ -6,4 +6,30 @@ game/script-poemgame.rpy:50: SyntaxWarning: name 'sayoriTime' is used prior to g
 game/script-poemgame.rpy:57: SyntaxWarning: name 'natsukiTime' is used prior to global declaration
 game/script-poemgame.rpy:64: SyntaxWarning: name 'yuriTime' is used prior to global declaration
 game/script-poemgame.rpy:71: SyntaxWarning: name 'monikaTime' is used prior to global declaration
+Resetting cache.
+DDLC Mods PT-BR: abrindo escolha (/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/game) | estilos: 336
+Resetting cache.
+DDLC Mods PT-BR: abrindo salvation (/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/game_salvation) | estilos: 336
+
+Full traceback:
+  File "renpy/common/00start.rpy", line 189, in script
+    python:
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
+    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
+    exec(bytecode, globals, locals)
+  File "renpy/common/00start.rpy", line 190, in <module>
+    renpy.execute_default_statement(True)
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/exports.py", line 3753, in execute_default_statement
+    i.set_default(start)
+  File "game_salvation/screens.rpyc", line 270, in set_default
+    <˛èÇ¨«˚<Ò⁄O‚H)7m$áñ›Xrtc#9Qœ•Õ”µ2n—«1Î|5óuK>È>.Áf>.è—‹Ã«›f“|\…≠Ùqà˚∏≤[Ú±À¨jV(6•VÆÇîsÅÚçÿnUF9◊¬ q™\ËfŸÏòÕ¡≤çQπYã⁄ââ$ra"7KD¨
+Exception: store.quick_menu is being given a default a second time.
+
+While running game code:
+  File "renpy/common/00start.rpy", line 189, in script
+    python:
+  File "renpy/common/00start.rpy", line 190, in <module>
+    renpy.execute_default_statement(True)
+Exception: store.quick_menu is being given a default a second time.
 codigo de saida: 124
