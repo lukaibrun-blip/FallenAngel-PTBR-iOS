@@ -1,0 +1,452 @@
+=== 1. totais ===
+ipa: 1.88 GB (2015466721 bytes)
+app descompactado: 2.00 GB (3820 arquivos)
+
+=== 2. pastas ===
+Payload/<app>/:
+  AppIcon60x60@1x.png       2 KB
+  AppIcon60x60@2x.png       8 KB
+  AppIcon60x60@3x.png      16 KB
+  AppIcon76x76@1x~ipad.png       4 KB
+  AppIcon76x76@2x~ipad.png      12 KB
+  AppIcon83.5@2x~ipad.png      14 KB
+  Doki Doki Literature Club!    16.4 MB
+  Info.plist               2 KB
+  Launch Screen.storyboardc/       4 KB  (3 arquivos)
+  PkgInfo                  0 KB
+  base/                 1.98 GB  (3806 arquivos)
+  embedded.mobileprovision      16 KB
+  splashscreen.png       856 KB
+base/:
+  characters/                266 KB  (4 arquivos)
+  game/                      2.8 MB  (5 arquivos)
+  game_blueskies/          877.8 MB  (1557 arquivos)
+  game_fallenangel/        512.2 MB  (15 arquivos)
+  game_salvation/          622.8 MB  (1463 arquivos)
+  lib/                       6.1 MB  (530 arquivos)
+  main.py                     18 KB
+  renpy/                     4.1 MB  (231 arquivos)
+primeiro nivel de cada jogo:
+  game:
+    escolha.rpy                3 KB
+    icones/                  2.8 MB  (3 arquivos)
+    options.rpy                1 KB
+  game_fallenangel:
+    00action_file.rpy         24 KB
+    00action_file.rpyc        11 KB
+    00layout.rpy              18 KB
+    00layout.rpyc              9 KB
+    audio.rpa               62.6 MB
+    firstrun                   0 KB
+    fonts.rpa                1.7 MB
+    hxppy thxughts.png       330 KB
+    images.rpa             132.2 MB
+    mod_assets.rpa         311.4 MB
+    python-packages/           3 KB  (1 arquivos)
+    script_version.txt         0 KB
+    scripts.rpa              3.8 MB
+    zz_ddlcmods.rpy            2 KB
+    zz_ios_fix.rpy             3 KB
+  game_salvation:
+    1.ogg                    2.7 MB
+    10.ogg                   1.9 MB
+    10_down.ogg              1.6 MB
+    10_new.ogg               3.5 MB
+    10_slow.ogg              3.8 MB
+    11.ogg                   5.7 MB
+    12.ogg                   1.4 MB
+    13.ogg                   2.5 MB
+    14.ogg                   1.3 MB
+    2.ogg                    1.8 MB
+    2_new.ogg                3.4 MB
+    3.ogg                    2.1 MB
+    3_new.ogg                4.0 MB
+    4.ogg                    3.9 MB
+    5.ogg                    1.8 MB
+    5_confession.ogg         1.8 MB
+    5_ghost.ogg              1.7 MB
+    5_m.ogg                  1.1 MB
+    5_mon.ogg                1.7 MB
+    5_monika.ogg             1.3 MB
+    5_n.ogg                  1.4 MB
+    5_natsuki.ogg            1.3 MB
+    5_new.ogg                3.2 MB
+    5_s.ogg                  1.3 MB
+    5_sayori.ogg             1.4 MB
+    5_y.ogg                  1.3 MB
+    5_yuri.ogg               1.5 MB
+    5_yuri2.ogg              2.4 MB
+    5iii.ogg                 1.7 MB
+    6.ogg                    1.9 MB
+    6_death.ogg              1.5 MB
+    6_glitch.ogg             1.6 MB
+    6_new.ogg                3.4 MB
+    6s.ogg                   3.6 MB
+    7.ogg                    1.7 MB
+    8.ogg                    2.3 MB
+    8_new.ogg                3.2 MB
+    9.ogg                    1.2 MB
+    9_glitch.ogg             966 KB
+    9_new.ogg                2.5 MB
+    Aller_Rg.ttf             131 KB
+    CAN YOU HEAR ME.txt        1 KB
+    F25_Bank_Printer.ttf     185 KB
+    Halogen.ttf               60 KB
+    Helicospook.webm         6.1 MB
+    RifficFree-Bold.ttf       96 KB
+    Vera.ttf                  64 KB
+    baa.ogg                   34 KB
+    beach.ogg                1.3 MB
+    bgm/                    61.7 MB  (39 arquivos)
+    breathe.ogg              3.4 MB
+    cabinet.ogg               14 KB
+    click.ogg                  8 KB
+    closet-close.ogg          22 KB
+    closet-open.ogg           22 KB
+    credits.webm             8.2 MB
+    d.ogg                    3.2 MB
+    death.ogg                623 KB
+    fall.ogg                  15 KB
+    firstrun                   0 KB
+    fog.ogv                  293 KB
+    getmeout.ogv             2.0 MB
+    giggle.ogg                22 KB
+    glitch.ogg                13 KB
+    glitch.ttf                26 KB
+    glitch1.ogg               28 KB
+    glitch2.ogg               13 KB
+    glitch3.ogg               13 KB
+    glitch4.ogg               25 KB
+    glitch5.ogg               18 KB
+    glitch_2.ogg              21 KB
+    glitch_3.ogg              25 KB
+    glitch_4.ogg              69 KB
+    glitch_5.ogg              30 KB
+    glitch_6.ogg              15 KB
+    glitch_music.ogg         7.7 MB
+    glitch_phase.ogg         5.3 MB
+    glitch_reverb.ogg        664 KB
+    gui/                     8.1 MB  (130 arquivos)
+    gui.rpyc                  22 KB
+    heartbeat.ogg             13 KB
+    helico.ogg                55 KB
+    hover.ogg                 15 KB
+    hxppy thxughts.png       330 KB
+    iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii.txt       0 KB
+    images/                349.5 MB  (1040 arquivos)
+    interference.ogg          47 KB
+    intro.webm               1.9 MB
+    loss.ogg                 759 KB
+    m1.TTF                   128 KB
+    m1.ogg                   4.6 MB
+    m1s.ogg                  5.0 MB
+    m2.ogg                   2.4 MB
+    mc.ttf                   168 KB
+    mc_poem1.ogg             286 KB
+    mc_poem2.ogg             304 KB
+    mc_poem3.ogg             571 KB
+    mc_poem4.ogg             303 KB
+    menu.ogg                 2.7 MB
+    mfinal1.ogg               77 KB
+    mfinal10.ogg             168 KB
+    mfinal11.ogg             124 KB
+    mfinal12.ogg              68 KB
+    mfinal2.ogg               70 KB
+    mfinal3.ogg               96 KB
+    mfinal4.ogg              100 KB
+    mfinal5.ogg               87 KB
+    mfinal6.ogg               78 KB
+    mfinal7.ogg              127 KB
+    mfinal8.ogg              132 KB
+    mfinal9.ogg               54 KB
+    monika_poem1.ogg         1.9 MB
+    monika_poem2.ogg         3.1 MB
+    monika_poem3.ogg         1.4 MB
+    monika_poem4.ogg         893 KB
+    monikagone.ogv           5.5 MB
+    monireal.webm            1.6 MB
+    myfeelingsslowed.ogg     5.2 MB
+    n1.ttf                    46 KB
+    natsuki_lament.ogg       2.0 MB
+    natsuki_poem1.ogg        309 KB
+    natsuki_poem2.ogg        249 KB
+    natsuki_poem3.ogg        576 KB
+    nfinal.ogg               270 KB
+    nfinal1.ogg               33 KB
+    nfinal2.ogg               33 KB
+    nfinal3.ogg               27 KB
+    nfinal4.ogg               25 KB
+    nfinal5.ogg               21 KB
+    nfinal6.ogg               21 KB
+    nfinal7.ogg               33 KB
+    nfinal8.ogg               21 KB
+    noiseclubroom.ogv        3.2 MB
+    options.rpyc               6 KB
+    page.ogg                  25 KB
+    poems.rpyc                41 KB
+    poemwords.txt              3 KB
+    punch.ogg                 10 KB
+    python-packages/         654 KB  (58 arquivos)
+    s1.ttf                   257 KB
+    s_kill_glitch1.ogg        11 KB
+    salvation.ogg            3.0 MB
+    sayori_poem1.ogg         884 KB
+    sayori_poem2.ogg         2.7 MB
+    sayori_special.ogg       3.1 MB
+    scrash.ogg                13 KB
+    screens.rpyc              74 KB
+    script.rpyc              1.2 MB
+    script_version.txt         0 KB
+    select.ogg                16 KB
+    sfinal1.ogg               39 KB
+    sfinal10.ogg              42 KB
+    sfinal11.ogg              87 KB
+    sfinal12.ogg              80 KB
+    sfinal13.ogg             177 KB
+    sfinal14.ogg              28 KB
+    sfinal15.ogg              53 KB
+    sfinal2.ogg               49 KB
+    sfinal3.ogg               74 KB
+    sfinal4.ogg               59 KB
+    sfinal5.ogg               30 KB
+    sfinal6.ogg               36 KB
+    sfinal7.ogg               15 KB
+    sfinal8.ogg               16 KB
+    sfinal9.ogg               34 KB
+    sfx/                     913 KB  (21 arquivos)
+    speak.ogg                1.2 MB
+    static.ogv               1.2 MB
+    tl/                       44 KB  (2 arquivos)
+    transition.webm          1.3 MB
+    transition2.webm         6.0 MB
+    y1.ttf                    83 KB
+    y2.ttf                    23 KB
+    y3.ttf                   671 KB
+    yuri_lament.ogg          1.7 MB
+    yuri_poem1.ogg           1.3 MB
+    yuri_poem2.ogg           1.5 MB
+    zz_ddlcmods.rpy            2 KB
+    zz_ios_fix_salvation.rpy       2 KB
+  game_blueskies:
+    CAN YOU HEAR ME.txt        1 KB
+    bgm/                    61.7 MB  (39 arquivos)
+    cache/                   596 KB  (3 arquivos)
+    cgs.rpyc                  28 KB
+    console.rpyc               8 KB
+    credits.rpyc              52 KB
+    day1a.rpyc               144 KB
+    day2a.rpyc               110 KB
+    day3a.rpyc               148 KB
+    day4.rpyc                130 KB
+    day5.rpyc                183 KB
+    day7.rpyc                238 KB
+    definitions.rpyc         515 KB
+    edited_poemwords.txt       4 KB
+    effects.rpyc              17 KB
+    extras.rpyc                5 KB
+    festival.rpyc            205 KB
+    firstrun                   0 KB
+    fonts/                   5.2 MB  (15 arquivos)
+    gallery.rpyc               9 KB
+    glitchtext.rpyc            2 KB
+    gui/                    10.6 MB  (102 arquivos)
+    gui.rpyc                  22 KB
+    halloween.rpyc           229 KB
+    hxppy thxughts.png       330 KB
+    iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii.txt       0 KB
+    images/                127.2 MB  (370 arquivos)
+    import_ddlc.rpyc           5 KB
+    main_menu.rpyc             0 KB
+    mod_assets/            662.1 MB  (891 arquivos)
+    monika_exclusives.rpyc     183 KB
+    music.rpyc                17 KB
+    nat_act2.rpyc            422 KB
+    nat_act3.rpyc            1.2 MB
+    natsuki_exclusives.rpyc      43 KB
+    options.rpyc               8 KB
+    overrides.rpyc             1 KB
+    poemresponses.rpyc       381 KB
+    poems.rpyc                49 KB
+    poems_special.rpyc        11 KB
+    poemwords.txt              3 KB
+    python-packages/         654 KB  (58 arquivos)
+    sayori_bad.rpyc          303 KB
+    sayori_day13_16.rpyc     205 KB
+    sayori_day17_20.rpyc     133 KB
+    sayori_day21_23.rpyc     144 KB
+    sayori_day8_11.rpyc      259 KB
+    sayori_day8_11_.rpyc     262 KB
+    sayori_exclusives.rpyc      71 KB
+    sayori_good.rpyc         533 KB
+    screens.rpyc              85 KB
+    script-poem_game_edited.rpyc      20 KB
+    script.rpyc                7 KB
+    script_version.txt         0 KB
+    sfx/                     913 KB  (21 arquivos)
+    snowblossom.rpyc           4 KB
+    splash.rpyc               26 KB
+    transforms.rpyc           37 KB
+    yuri_act2_day1_6.rpyc     317 KB
+    yuri_act2_day8_15.rpyc     553 KB
+    yuri_act3_day1_14.rpyc     923 KB
+    yuri_bad.rpyc            190 KB
+    yuri_exclusives.rpyc      61 KB
+    yuri_good.rpyc           282 KB
+    zz_ddlcmods.rpy            2 KB
+    zz_ios_fix_blueskies.rpy       5 KB
+
+=== 3. extensoes (app inteiro) ===
+  .png         826.8 MB  (2368 arquivos)
+  .rpa         511.8 MB  (5 arquivos)
+  .ogg         407.7 MB  (354 arquivos)
+  .webm        198.2 MB  (10 arquivos)
+  .jpg          17.7 MB  (47 arquivos)
+  (sem)         16.4 MB  (9 arquivos)
+  .psd          12.2 MB  (2 arquivos)
+  .ogv          12.2 MB  (5 arquivos)
+  .ttf          12.1 MB  (52 arquivos)
+  .rpyc         10.4 MB  (110 arquivos)
+  .pyo           7.2 MB  (642 arquivos)
+  .mp3           3.5 MB  (7 arquivos)
+  .wav           2.3 MB  (3 arquivos)
+  .py            1.3 MB  (107 arquivos)
+  .zip           1.2 MB  (1 arquivos)
+  .sai           652 KB  (1 arquivos)
+  .rpyb          596 KB  (3 arquivos)
+  .pem           290 KB  (15 arquivos)
+  .chr           266 KB  (4 arquivos)
+  .txt           224 KB  (14 arquivos)
+
+=== 4. maiores arquivos ===
+    311.4 MB  base/game_fallenangel/mod_assets.rpa
+    132.2 MB  base/game_fallenangel/images.rpa
+    131.5 MB  base/game_blueskies/mod_assets/blueskies.webm
+     62.6 MB  base/game_fallenangel/audio.rpa
+     35.0 MB  base/game_blueskies/mod_assets/credits.webm
+     16.4 MB  Doki Doki Literature Club!
+     11.3 MB  base/game_blueskies/mod_assets/phone/DDBS Phone.psd
+      8.2 MB  base/game_salvation/credits.webm
+      7.7 MB  base/game_salvation/glitch_music.ogg
+      7.2 MB  base/game_blueskies/mod_assets/music/a_path_in_the_snow.ogg
+      6.1 MB  base/game_salvation/Helicospook.webm
+      6.0 MB  base/game_salvation/transition2.webm
+      5.7 MB  base/game_salvation/11.ogg
+      5.5 MB  base/game_salvation/monikagone.ogv
+      5.3 MB  base/game_salvation/glitch_phase.ogg
+      5.2 MB  base/game_salvation/myfeelingsslowed.ogg
+      5.1 MB  base/game_blueskies/mod_assets/music/orange_tinted_sky.ogg
+      5.0 MB  base/game_salvation/m1s.ogg
+      4.9 MB  base/game_blueskies/mod_assets/music/the_call.ogg
+      4.9 MB  base/game_blueskies/mod_assets/music/NAT_HAPPY_1_3.ogg
+      4.6 MB  base/game_blueskies/bgm/m1.ogg
+      4.6 MB  base/game_salvation/m1.ogg
+      4.6 MB  base/game_salvation/bgm/m1.ogg
+      4.5 MB  base/game_blueskies/gui/blueskies.webm
+      4.5 MB  base/game_blueskies/mod_assets/bgs/art1.png
+      4.2 MB  base/game_blueskies/bgm/credits.ogg
+      4.2 MB  base/game_salvation/bgm/credits.ogg
+      4.0 MB  base/game_salvation/3_new.ogg
+      4.0 MB  base/game_blueskies/mod_assets/music/ncaa.ogg
+      3.9 MB  base/game_salvation/4.ogg
+      3.8 MB  base/game_fallenangel/scripts.rpa
+      3.8 MB  base/game_salvation/10_slow.ogg
+      3.7 MB  base/game_blueskies/mod_assets/momc/phone2a.png
+      3.7 MB  base/game_blueskies/mod_assets/momc/phone2i.png
+      3.7 MB  base/game_blueskies/mod_assets/momc/phone2g.png
+      3.7 MB  base/game_blueskies/mod_assets/momc/phone1k.png
+      3.7 MB  base/game_blueskies/mod_assets/music/sayori_menu.ogg
+      3.7 MB  base/game_blueskies/mod_assets/momc/phone1d.png
+      3.7 MB  base/game_blueskies/mod_assets/momc/phone1a.png
+      3.7 MB  base/game_blueskies/mod_assets/momc/phone1e.png
+
+=== 5. dentro dos .rpa ===
+  base/game_fallenangel/mod_assets.rpa: 311.4 MB, 154 arquivos, membros somam 311.4 MB
+  base/game_fallenangel/images.rpa: 132.2 MB, 456 arquivos, membros somam 132.1 MB
+  base/game_fallenangel/audio.rpa: 62.6 MB, 64 arquivos, membros somam 62.6 MB
+  base/game_fallenangel/scripts.rpa: 3.8 MB, 63 arquivos, membros somam 3.8 MB
+  base/game_fallenangel/fonts.rpa: 1.7 MB, 12 arquivos, membros somam 1.7 MB
+  membros por extensao: .png 217.7 MB, .webm 181.7 MB, .ogg 101.0 MB, .jpg 4.9 MB, .rpyc 3.6 MB, .ttf 1.8 MB, .mp3 898 KB, .chr 266 KB, .otf 45 KB, .txt 4 KB
+  maiores arquivos dentro dos .rpa:
+      181.7 MB  base/game_fallenangel/mod_assets.rpa :: mod_assets/Amethyst Angel.webm
+        4.6 MB  base/game_fallenangel/audio.rpa :: bgm/m1.ogg
+        4.6 MB  base/game_fallenangel/mod_assets.rpa :: mod_assets/Amethyst_Angel.ogg
+        4.2 MB  base/game_fallenangel/audio.rpa :: bgm/credits.ogg
+        4.1 MB  base/game_fallenangel/mod_assets.rpa :: mod_assets/Bad_News.ogg
+        3.6 MB  base/game_fallenangel/mod_assets.rpa :: mod_assets/yuris_sorrow.ogg
+        3.5 MB  base/game_fallenangel/mod_assets.rpa :: mod_assets/park.png
+        3.2 MB  base/game_fallenangel/audio.rpa :: bgm/d.ogg
+        3.1 MB  base/game_fallenangel/mod_assets.rpa :: mod_assets/Yuri Fallen Angel.png
+        2.8 MB  base/game_fallenangel/audio.rpa :: bgm/3g2.ogg
+        2.7 MB  base/game_fallenangel/audio.rpa :: bgm/1.ogg
+        2.7 MB  base/game_fallenangel/mod_assets.rpa :: mod_assets/In_The_Office_With_Dr._P._Lankton.ogg
+        2.6 MB  base/game_fallenangel/mod_assets.rpa :: mod_assets/Evening_Cliffside.ogg
+        2.6 MB  base/game_fallenangel/audio.rpa :: bgm/4.ogg
+        2.5 MB  base/game_fallenangel/mod_assets.rpa :: mod_assets/Violet.ogg
+        2.5 MB  base/game_fallenangel/mod_assets.rpa :: mod_assets/Title_reorch.ogg
+        2.4 MB  base/game_fallenangel/audio.rpa :: bgm/5_yuri2.ogg
+        2.4 MB  base/game_fallenangel/audio.rpa :: bgm/6g.ogg
+        2.3 MB  base/game_fallenangel/audio.rpa :: bgm/6s.ogg
+        2.3 MB  base/game_fallenangel/audio.rpa :: bgm/8.ogg
+        2.1 MB  base/game_fallenangel/mod_assets.rpa :: mod_assets/Play_with_me_Capuccino_mix.ogg
+        2.1 MB  base/game_fallenangel/audio.rpa :: bgm/3.ogg
+        2.0 MB  base/game_fallenangel/audio.rpa :: bgm/5_yuri.ogg
+        1.9 MB  base/game_fallenangel/mod_assets.rpa :: mod_assets/A_Little_Devil.ogg
+        1.9 MB  base/game_fallenangel/audio.rpa :: bgm/6.ogg
+        1.9 MB  base/game_fallenangel/audio.rpa :: bgm/10.ogg
+        1.8 MB  base/game_fallenangel/audio.rpa :: bgm/2g2.ogg
+        1.8 MB  base/game_fallenangel/audio.rpa :: bgm/2.ogg
+        1.8 MB  base/game_fallenangel/audio.rpa :: bgm/10-yuri.ogg
+        1.8 MB  base/game_fallenangel/audio.rpa :: bgm/5_sayori.ogg
+
+=== 6. arquivos repetidos entre os tres mods ===
+  grupos repetidos: 388 | copias a mais: 439 | daria para economizar: 219.2 MB
+        4.6 MB x3: game_blueskies/bgm/m1.ogg, game_salvation/bgm/m1.ogg, game_salvation/m1.ogg
+        3.2 MB x3: game_blueskies/bgm/d.ogg, game_salvation/bgm/d.ogg, game_salvation/d.ogg
+        2.7 MB x3: game_blueskies/bgm/1.ogg, game_salvation/1.ogg, game_salvation/bgm/1.ogg
+        2.4 MB x3: game_blueskies/bgm/5_yuri2.ogg, game_salvation/5_yuri2.ogg, game_salvation/bgm/5_yuri2.ogg
+        2.3 MB x3: game_blueskies/bgm/8.ogg, game_salvation/8.ogg, game_salvation/bgm/8.ogg
+        4.2 MB x2: game_blueskies/bgm/credits.ogg, game_salvation/bgm/credits.ogg
+        2.1 MB x3: game_blueskies/bgm/3.ogg, game_salvation/3.ogg, game_salvation/bgm/3.ogg
+        1.9 MB x3: game_blueskies/bgm/6.ogg, game_salvation/6.ogg, game_salvation/bgm/6.ogg
+        1.3 MB x4: game_blueskies/images/cg/credits/7.png, game_blueskies/images/cg/s_cg1.png, game_salvation/images/cg/credits/7.png, game_salvation/images/cg/s_cg1.png
+        1.9 MB x3: game_blueskies/bgm/10.ogg, game_salvation/10.ogg, game_salvation/bgm/10.ogg
+        1.8 MB x3: game_blueskies/bgm/2.ogg, game_salvation/2.ogg, game_salvation/bgm/2.ogg
+        1.8 MB x3: game_blueskies/bgm/5.ogg, game_salvation/5.ogg, game_salvation/bgm/5.ogg
+        1.7 MB x3: game_blueskies/bgm/7.ogg, game_salvation/7.ogg, game_salvation/bgm/7.ogg
+        1.7 MB x3: game_blueskies/bgm/5_ghost.ogg, game_salvation/5_ghost.ogg, game_salvation/bgm/5_ghost.ogg
+        1.5 MB x3: game_blueskies/images/bg/warning.png, game_salvation/images/bg/warning.png, game_salvation/images/tos.png
+        2.8 MB x2: game_blueskies/bgm/3g2.ogg, game_salvation/bgm/3g2.ogg
+        2.6 MB x2: game_blueskies/bgm/4.ogg, game_salvation/bgm/4.ogg
+        2.4 MB x2: game_blueskies/bgm/6g.ogg, game_salvation/bgm/6g.ogg
+        2.3 MB x2: game_blueskies/bgm/6s.ogg, game_salvation/bgm/6s.ogg
+        1.2 MB x3: game_blueskies/bgm/9.ogg, game_salvation/9.ogg, game_salvation/bgm/9.ogg
+
+=== 7. audio ===
+  arquivos de audio: 364, 413.5 MB
+  por extensao: .ogg 407.7 MB, .mp3 3.5 MB, .wav 2.3 MB
+  amostra: 300 arquivos, 412.5 MB, 22737 s
+  bitrate medio: 152 kbps | duracao estimada de todo o audio: 380 min (6 h)
+  se todo o audio virasse 128 kbps: 356 KB (economia de 413.1 MB)
+  se todo o audio virasse 96 kbps: 267 KB (economia de 413.2 MB)
+  se todo o audio virasse 64 kbps: 178 KB (economia de 413.3 MB)
+
+=== 8. imagens ===
+  .png       826.8 MB  (2368 arquivos)
+  .jpg        17.7 MB  (47 arquivos)
+
+=== 9. fontes e sobras ===
+  fontes: 55 arquivos, 12.2 MB
+        3.4 MB  base/game_blueskies/fonts/gui/font/irohamaru-mikami-Medium.ttf
+        738 KB  base/renpy/common/DejaVuSans.ttf
+        688 KB  base/renpy/common/DejaVuSans-Bold.ttf
+        671 KB  base/game_blueskies/fonts/gui/font/y3.ttf
+        671 KB  base/game_blueskies/gui/font/y3.ttf
+        671 KB  base/game_salvation/y3.ttf
+        671 KB  base/game_salvation/gui/font/y3.ttf
+        257 KB  base/game_blueskies/fonts/gui/font/s1.ttf
+        257 KB  base/game_blueskies/gui/font/s1.ttf
+        257 KB  base/game_salvation/s1.ttf
+  .pyc/.pyo: 642 arquivos, 7.2 MB
+  .rpy + .rpyc soltos: 120 arquivos, 10.4 MB
+
+fim
