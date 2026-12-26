@@ -292,6 +292,18 @@ def _limpa(renpy, jogo):
     except Exception:
         pass
 
+    # O renpy.translation guarda em old_language a ultima lingua pedida e
+    # volta na hora em change_language() quando a lingua pedida e' a mesma.
+    # No jogo seguinte isso pula a aplicacao dos deferred_styles (os `style`
+    # de um jogo com config.defer_styles, como o DDLC/Fallen Angel) e todos os
+    # estilos com nome ficam faltando. Devolve o old_language ao estado
+    # inicial e esvazia a fila de estilos adiados.
+    try:
+        renpy.translation.old_language = "language never set"
+        del renpy.translation.deferred_styles[:]
+    except Exception:
+        pass
+
     # Modulos do Ren'Py (_errorhandling, tl/None/common): o
     # renpy.exports.load_module guarda num set do processo os nomes que ja'
     # carregou e nao carrega de novo. No jogo seguinte o script e' outro, e
@@ -498,17 +510,6 @@ def main():
                 break
 
             except Exception as e:
-                try:
-                    print("DIAG estilos: %d | default=%s | say_dialogue=%s | main_menu_version=%s | ddlcmods_voltar_botao=%s" % (
-                        len(renpy.style.styles),
-                        ("default",) in renpy.style.styles,
-                        ("say_dialogue",) in renpy.style.styles,
-                        ("main_menu_version",) in renpy.style.styles,
-                        ("ddlcmods_voltar_botao",) in renpy.style.styles))
-                    print("DIAG estilos exemplo: %r" % (sorted([ str(k) for k in renpy.style.styles.keys() ])[:25],))
-                except Exception as ee:
-                    print("DIAG falhou: %r" % (ee,))
-
                 renpy.error.report_exception(e)
                 break
 
