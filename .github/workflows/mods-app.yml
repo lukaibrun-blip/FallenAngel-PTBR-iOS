@@ -256,6 +256,11 @@ jobs:
           saiu = "codigo de saida: 0" in saida
 
           print("=== app DDLC Mods PT-BR ===")
+          ok = (
+              (escolha_vezes >= 3) and fa_menu and fa_voltou and sal_menu and sal_voltou
+              and (not tem_traceback) and saiu
+          )
+          print("resultado: %s" % ("ok — tela de escolha, os dois mods e o Voltar, sem traceback" if ok else "FALHOU"))
           print("tela de escolha na tela (vezes): %d" % escolha_vezes)
           print("Fallen Angel: menu principal %s, Voltar %s" % ("sim" if fa_menu else "nao", "sim" if fa_voltou else "nao"))
           print("Salvation: menu principal %s, Voltar %s" % ("sim" if sal_menu else "nao", "sim" if sal_voltou else "nao"))

@@ -353,6 +353,10 @@ def main():
     # Parse the arguments.
     try:
         import renpy.arguments
+        # O renpy/display/core.py usa renpy.bootstrap.report_error; o modulo
+        # precisa estar importado (o renpy.py do Ren'Py importa antes de
+        # chamar o bootstrap()).
+        import renpy.bootstrap
     except ImportError:
         print("Could not import Ren'Py. Please ensure you decompressed Ren'Py", file=sys.stderr)
         print("correctly, preserving the directory structure.", file=sys.stderr)
