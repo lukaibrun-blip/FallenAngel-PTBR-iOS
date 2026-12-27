@@ -1,0 +1,129 @@
+name: Sonda do poema (poemwords.txt) depois do repack
+
+# A build enxuta parou no Fallen Angel em script-poemgame.rpy, no float() da
+# primeira linha de poemwords.txt lida por renpy.file(). O probe16 mostrou que
+# o conteudo extraido e' igual ao original e que remontar devolve os mesmos
+# bytes com o inspect_rpa. Esta sonda remonta os .rpa do Fallen Angel SEM
+# converter nada, roda o jogo no SDK do Ren'Py 7.4.11 e anota o que o
+# renpy.file('poemwords.txt') devolve, e imprime o codigo do loader.py que le
+# RPA-3.0 para ver o que o Ren'Py espera do indice.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/mods-app-repack-probe.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip >/dev/null 2>&1 || true
+          python3 -m pip install --quiet pillow
+
+      - name: Baixar o IPA do Fallen Angel e o SDK do Ren'Py
+        run: |
+          mkdir -p dl work/fa probe17
+          fa_tag=$(gh release list --limit 100 --json tagName --jq '.[].tagName' \
+            | grep -E "^ptbr-[0-9]+$" | head -1)
+          echo "fa: $fa_tag"
+          curl -fL --retry 3 --retry-delay 5 -o dl/fa.ipa \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$fa_tag/FallenAngel-PTBR-unsigned.ipa"
+          unzip -q dl/fa.ipa -d work/fa
+          app=$(find work/fa -maxdepth 2 -name "*.app" | head -1)
+          echo "app: $app"
+          cp -a "$app/base/game" work/jogo
+
+          curl -fL --retry 3 -o dl/renpy.tar.bz2 https://www.renpy.org/dl/7.4.11/renpy-7.4.11-sdk.tar.bz2
+          tar xjf dl/renpy.tar.bz2
+          ls -d renpy-7.4.11*
+          sdk=$(find . -maxdepth 1 -type d -name "renpy-7.4.11*" | head -1)
+          sed -n '80,330p' "$sdk/renpy/loader.py" > probe17/loader.txt
+          grep -n "RPA\|key\|dlen\|dstart" "$sdk/renpy/loader.py" | head -60 >> probe17/loader.txt
+
+      - name: Remontar os .rpa sem conversao
+        run: |
+          python3 - <<'PY' > probe17/repack.txt 2>&1
+          import os
+          import shutil
+          import sys
+          import tempfile
+
+          sys.path.insert(0, "tools")
+          sys.path.insert(0, "tools/mods_app")
+          import rpa_pack
+          import enxugar
+
+          jogo = "work/jogo"
+          for nome in sorted(n for n in os.listdir(jogo) if n.endswith(".rpa")):
+              caminho = os.path.join(jogo, nome)
+              tmp = tempfile.mkdtemp(prefix="repack-")
+              enxugar.extrai_rpa(caminho, tmp)
+              rpa_pack.montar(caminho, [tmp])
+              shutil.rmtree(tmp, ignore_errors=True)
+              print("remontado:", nome, os.path.getsize(caminho), "bytes")
+          PY
+          cat probe17/repack.txt
+
+      - name: Rodar o Fallen Angel remontado no SDK e ver poemwords
+        run: |
+          sdk=$(find . -maxdepth 1 -type d -name "renpy-7.4.11*" | head -1)
+          cat > work/jogo/zz_probe_poem.rpy <<'EOF'
+          init -1500 python:
+              import os
+              _f = open(os.environ.get("PROBE_OUT", "/tmp/lido.txt"), "w")
+              try:
+                  _w = renpy.file("poemwords.txt")
+                  _d = _w.read(300)
+                  _w.close()
+                  _f.write("renpy.file poemwords.txt -> %d bytes:\n%r\n" % (len(_d), _d))
+              except Exception as _e:
+                  _f.write("erro renpy.file: %r\n" % (_e,))
+              try:
+                  _d2 = renpy.loader.load("poemwords.txt")
+                  _f.write("loader.load -> %r\n" % (_d2,))
+              except Exception as _e2:
+                  _f.write("erro loader.load: %r\n" % (_e2,))
+              _f.close()
+          EOF
+
+          (
+            cd "$sdk"
+            PROBE_OUT="$GITHUB_WORKSPACE/probe17/lido.txt" \
+            SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
+            RENPY_RENDERER=sw PYGAME_SDL2_AVOID_GL=1 RENPY_SKIP_SPLASHSCREEN=1 \
+            RENPY_DISABLE_JOYSTICK=1 \
+            timeout -k 5 40 ./renpy.sh "$GITHUB_WORKSPACE/work/jogo"
+          ) > probe17/saida.txt 2>&1 || true
+          echo "--- lido ---"
+          cat probe17/lido.txt || true
+          echo "--- saida (fim) ---"
+          tail -40 probe17/saida.txt || true
+          for nome in log.txt errors.txt traceback.txt; do
+            [ -e "$sdk/$nome" ] && { echo "--- $nome ---"; tail -60 "$sdk/$nome"; }
+          done
+
+      - name: Commit report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe17 || true
+          git commit -m "probe: poemwords depois do repack dos .rpa do Fallen Angel" || true
+          for i in 1 2 3; do
+            git fetch origin main || true
+            git rebase origin/main || { git rebase --abort || true; git merge -X ours --no-edit origin/main || true; }
+            git push origin "HEAD:main" && break || sleep 15
+          done
