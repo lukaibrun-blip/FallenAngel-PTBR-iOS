@@ -21,7 +21,9 @@ name: Build DDLC Mods PT-BR iOS IPA
 # O job tambem enxuga os tres mods (tools/mods_app/enxugar.py): imagens viram
 # WebP, audio vira Vorbis ~96 kbps e video .webm vira 720p VP9, com os mesmos
 # nomes (o Ren'Py 7.4.11 le o formato pelo conteudo), para o app caber com
-# folga em Releases.
+# folga em Releases. Os .rpa sao remontados pelo tools/rpa_pack.py, que agora
+# guarda o tamanho com XOR da chave, como o RPAv3ArchiveHandler do Ren'Py
+# desfaz na leitura (sem isso, renpy.file lia lixo depois do fim do texto).
 #
 # O job tambem roda o app montado no CI (sonda tools/mods_app/teste.rpy, com o
 # Ren'Py 7.4.11 do SDK, SDL sem tela): tela de escolha -> Fallen Angel (menu

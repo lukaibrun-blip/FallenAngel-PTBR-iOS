@@ -98,6 +98,22 @@ O app abre numa **tela de escolha** (fundo `#121212`, título branco e três car
 - `tools/mods_app/voltar.rpy` vira `zz_ddlcmods.rpy` dentro dos três mods (só no app junto; os builds separados de cada mod não mudam).
 - `tools/mods_app/teste.rpy` é a sonda do CI: com `DDLCMODS_TESTE="fallenangel,salvation,blueskies,sair"` a tela de escolha escolhe Fallen Angel sozinha, a sonda aperta o **Voltar**, a escolha escolhe Salvation, aperta o **Voltar**, escolhe Blue Skies, aperta o **Voltar** de novo e sai. O relatório está em `probe13/resumo.txt` (e o IPA e o app são os mesmos do build: a sonda só entra na cópia rodada no CI).
 
+## Deixando o app leve (imagens WebP, áudio ~96 kbps, vídeo 720p)
+
+O `.ipa` com os três mods inteiros tinha 1,88 GB (o limite de um arquivo em Releases do GitHub é 2 GB). Medindo o que pesava (`probe14/`): 827 MB de imagens PNG (quase todas em 1280×720 ou maiores), 408 MB de OGG com bitrate médio de 152 kbps, 198 MB de `.webm` em 1080p, 12 MB de PSD/SAI que o jogo não usa, e 219 MB de arquivos repetidos entre os mods (o mesmo `bgm/1.ogg`, por exemplo, em dois ou três deles).
+
+O `tools/mods_app/enxugar.py` roda no build depois de copiar cada mod e, sem mudar nenhum nome de arquivo (dentro ou fora dos `.rpa`):
+
+- converte cada imagem para **WebP** (qualidade 90) — o Ren'Py 7.4.11 desta base usa SDL_image com WebP (a sonda `mods-app-light-probe.yml` carregou um WebP com nome `.png` pelo `pgrender.load_image` e no SDK, e o binário iOS tem `_IMG_LoadWEBP_RW`), então o `images/bg/x.png` continua com o mesmo nome, só com bytes de WebP;
+- reencoda o áudio `.ogg` para **Vorbis ~96 kbps** (`ffmpeg -q:a 2`);
+- reencoda os `.webm` para **720p VP9** (crf 34, o binário tem VP9 e Vorbis);
+- apaga `.psd`, `.sai` e `.rpyb`;
+- abre cada `.rpa`, lê com `tools/inspect_rpa.py`, troca os arquivos por dentro e remonta com `tools/rpa_pack.py`.
+
+Conversão de `.rpa` exigiu corrigir o `tools/rpa_pack.py`: o RPA-3.0 guarda o **deslocamento e o tamanho** com XOR da chave (o `RPAv3ArchiveHandler` do Ren'Py faz `offset ^ key` e `dlen ^ key`), e o `rpa_pack` antigo guardava o tamanho sem XOR. Por isso, depois de remontar, o `renpy.file('poemwords.txt')` lia do início até o fim do `.rpa` e trazia lixo após o último campo, quebrando o `float()` do `script-poemgame.rpy` no Fallen Angel (`UnicodeEncodeError: 'decimal' codec`). As imagens e fontes ainda abriam porque o decodificador ignora o que vem depois do fim dos dados.
+
+O resultado sai no log do job ("Enxugar os três mods" e o `du -sh` antes/depois). A build 18 (sem o conserto do XOR) ficou em 510 MB; a build 19 com tudo aplicado e o teste do app passando é a que vale.
+
 ## Baixar o IPA pronto
 
 Cada build publica o `.ipa` na página de **[Releases](https://github.com/lukaibrun-blip/FallenAngel-PTBR-iOS/releases)** do repositório. Baixe o `.ipa` da build mais recente e instale.
