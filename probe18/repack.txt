@@ -1,0 +1,10 @@
+work/repack/audio.rpa: 64 arquivos, 62.6 MB
+remontado: audio.rpa 65682297 bytes
+work/repack/fonts.rpa: 12 arquivos, 1.7 MB
+remontado: fonts.rpa 1831411 bytes
+work/repack/images.rpa: 456 arquivos, 132.2 MB
+remontado: images.rpa 138578448 bytes
+work/repack/mod_assets.rpa: 154 arquivos, 311.4 MB
+remontado: mod_assets.rpa 326521473 bytes
+work/repack/scripts.rpa: 63 arquivos, 3.8 MB
+remontado: scripts.rpa 4029138 bytes
