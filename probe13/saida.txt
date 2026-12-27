@@ -6,44 +6,18 @@ game/script-poemgame.rpy:50: SyntaxWarning: name 'sayoriTime' is used prior to g
 game/script-poemgame.rpy:57: SyntaxWarning: name 'natsukiTime' is used prior to global declaration
 game/script-poemgame.rpy:64: SyntaxWarning: name 'yuriTime' is used prior to global declaration
 game/script-poemgame.rpy:71: SyntaxWarning: name 'monikaTime' is used prior to global declaration
-
-Full traceback:
-  File "script-poemgame.rpyc", line 1, in script
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
-    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
-    exec(bytecode, globals, locals)
-  File "game/script-poemgame.rpy", line 28, in <module>
-UnicodeEncodeError: 'decimal' codec can't encode character u'\x00' in position 5: invalid decimal Unicode string
-
-While running game code:
-  File "game/script-poemgame.rpy", line 28, in <module>
-UnicodeEncodeError: 'decimal' codec can't encode character u'\x00' in position 5: invalid decimal Unicode string
-
-Full traceback:
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 515, in main
-    _roda(renpy, renpy_base, basedir, args, jogo)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 438, in _roda
-    renpy.main.main()
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 560, in main
-    renpy.game.context().run(node)
-  File "script-poemgame.rpyc", line 1, in script
-  File "script-poemgame.rpyc", line 1, in script
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
-    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
-    exec(bytecode, globals, locals)
-  File "game/script-poemgame.rpy", line 28, in <module>
-UnicodeEncodeError: 'decimal' codec can't encode character u'\x00' in position 5: invalid decimal Unicode string
-
-While running game code:
-  File "game/script-poemgame.rpy", line 28, in <module>
-UnicodeEncodeError: 'decimal' codec can't encode character u'\x00' in position 5: invalid decimal Unicode string
-/usr/bin/xdg-open: 1032: www-browser: not found
-/usr/bin/xdg-open: 1032: links2: not found
-/usr/bin/xdg-open: 1032: elinks: not found
-/usr/bin/xdg-open: 1032: links: not found
-/usr/bin/xdg-open: 1032: lynx: not found
-/usr/bin/xdg-open: 1032: w3m: not found
-xdg-open: no method available for opening '/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/traceback.txt'
+Resetting cache.
+DDLC Mods PT-BR: abrindo escolha (/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/game) | estilos: 336
+Resetting cache.
+DDLC Mods PT-BR: abrindo salvation (/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/game_salvation) | estilos: 336
+Resetting cache.
+DDLC Mods PT-BR: abrindo escolha (/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/game) | estilos: 357
+Resetting cache.
+DDLC Mods PT-BR: abrindo blueskies (/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/game_blueskies) | estilos: 357
+game/script-poem_game_edited.rpy:55: SyntaxWarning: name 'sayoriTime' is used prior to global declaration
+game/script-poem_game_edited.rpy:62: SyntaxWarning: name 'natsukiTime' is used prior to global declaration
+game/script-poem_game_edited.rpy:69: SyntaxWarning: name 'yuriTime' is used prior to global declaration
+game/script-poem_game_edited.rpy:77: SyntaxWarning: name 'monikaTime' is used prior to global declaration
+Resetting cache.
+DDLC Mods PT-BR: abrindo escolha (/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/game) | estilos: 389
 codigo de saida: 0

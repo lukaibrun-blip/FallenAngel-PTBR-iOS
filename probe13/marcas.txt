@@ -1,4 +1,32 @@
-00:09:45 init 2000 rodou no jogo game
-00:09:45 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
-00:09:45 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
-00:09:45 TELA DE ESCOLHA NA TELA no jogo game
+00:59:39 init 2000 rodou no jogo game
+00:59:39 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+00:59:39 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+00:59:39 TELA DE ESCOLHA NA TELA no jogo game
+00:59:42 init 2000 rodou no jogo game_fallenangel
+00:59:43 interacao 1 no jogo game_fallenangel (telas: menu=False escolha=False voltar=True)
+00:59:43 interacao 2 no jogo game_fallenangel (telas: menu=True escolha=False voltar=True)
+00:59:43 MENU PRINCIPAL NA TELA no jogo game_fallenangel
+00:59:45 chamando o Voltar de dentro de game_fallenangel
+00:59:45 init 2000 rodou no jogo game
+00:59:45 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+00:59:45 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+00:59:45 TELA DE ESCOLHA NA TELA no jogo game
+00:59:48 init 2000 rodou no jogo game_salvation
+00:59:48 interacao 1 no jogo game_salvation (telas: menu=False escolha=False voltar=True)
+00:59:48 interacao 2 no jogo game_salvation (telas: menu=True escolha=False voltar=True)
+00:59:48 MENU PRINCIPAL NA TELA no jogo game_salvation
+00:59:50 chamando o Voltar de dentro de game_salvation
+00:59:50 init 2000 rodou no jogo game
+00:59:51 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+00:59:51 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+00:59:51 TELA DE ESCOLHA NA TELA no jogo game
+00:59:56 init 2000 rodou no jogo game_blueskies
+00:59:57 interacao 1 no jogo game_blueskies (telas: menu=False escolha=False voltar=True)
+00:59:57 interacao 2 no jogo game_blueskies (telas: menu=True escolha=False voltar=True)
+00:59:57 MENU PRINCIPAL NA TELA no jogo game_blueskies
+00:59:57 interacao 3 no jogo game_blueskies (telas: menu=True escolha=False voltar=True)
+00:59:59 chamando o Voltar de dentro de game_blueskies
+00:59:59 init 2000 rodou no jogo game
+01:00:00 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+01:00:00 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+01:00:00 TELA DE ESCOLHA NA TELA no jogo game
