@@ -1,0 +1,167 @@
+name: Sonda do repack dos .rpa do Fallen Angel
+
+# Depois de enxugar, o Fallen Angel parou em script-poemgame.rpy com
+# UnicodeEncodeError dentro do float() de poemwords.txt: o texto lido do
+# scripts.rpa repackado veio com bytes estranhos. Esta sonda baixa o .ipa do
+# Fallen Angel, compara cada arquivo de cada .rpa original com o mesmo arquivo
+# depois de extrair e remontar (o caminho do tools/mods_app/enxugar.py), e
+# mostra o indice cru dos .rpa (prefixos, varios pedacos, chaves) para achar
+# onde a extracao erra.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/mods-app-enxugar-probe.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip >/dev/null 2>&1 || true
+
+      - name: Baixar o IPA do Fallen Angel
+        run: |
+          mkdir -p dl work/fa probe16
+          fa_tag=$(gh release list --limit 100 --json tagName --jq '.[].tagName' \
+            | grep -E "^ptbr-[0-9]+$" | head -1)
+          echo "fa: $fa_tag"
+          curl -fL --retry 3 --retry-delay 5 -o dl/fa.ipa \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$fa_tag/FallenAngel-PTBR-unsigned.ipa"
+          unzip -q dl/fa.ipa -d work/fa
+          app=$(find work/fa -maxdepth 2 -name "*.app" | head -1)
+          echo "app: $app"
+          cp -a "$app/base/game" work/jogo
+          ls -l work/jogo
+
+      - name: Extrair, remontar e comparar
+        run: |
+          python3 - > probe16/compara.txt 2>&1 <<'PY'
+          import os
+          import shutil
+          import sys
+          import tempfile
+
+          sys.path.insert(0, "tools")
+          sys.path.insert(0, "tools/mods_app")
+          import inspect_rpa
+          import rpa_pack
+          import enxugar
+
+          JOGO = "work/jogo"
+
+          for nome_rpa in sorted(n for n in os.listdir(JOGO) if n.endswith(".rpa")):
+              caminho = os.path.join(JOGO, nome_rpa)
+              print("=" * 70)
+              print("rpa:", nome_rpa, os.path.getsize(caminho), "bytes")
+              versao, chave, indice = inspect_rpa.ler_indice(caminho)
+              print("  versao", versao, "chave", hex(chave), "arquivos", len(indice))
+              limite = os.path.getsize(caminho)
+
+              # Olhar o indice: prefixos, varios pedacos, tamanhos.
+              com_prefixo = 0
+              varios = 0
+              exemplos = []
+              for nome, entrada in sorted(indice.items()):
+                  pedacos = inspect_rpa.campos(entrada)
+                  if len(pedacos) > 1:
+                      varios += 1
+                  for d, t, p in pedacos:
+                      if p:
+                          com_prefixo += 1
+                          break
+                  if len(exemplos) < 5:
+                      exemplos.append((nome, entrada))
+              print("  entradas com prefixo:", com_prefixo, "| com varios pedacos:", varios)
+              for nome, entrada in exemplos:
+                  print("    cru: %r -> %r" % (nome, entrada))
+              for nome in sorted(indice):
+                  if "poemwords" in nome:
+                      print("    indice de %s: %r" % (nome, indice[nome]))
+                      print("    campos: %r" % (inspect_rpa.campos(indice[nome]),))
+
+              # Ler cada arquivo pelo inspect_rpa (caminho de referencia).
+              with open(caminho, "rb") as f:
+                  ref = {}
+                  for nome, entrada in indice.items():
+                      ref[nome] = inspect_rpa.ler_arquivo(f, entrada, chave, limite)
+
+              # Ler cada arquivo pelo enxugar (extrai para pasta).
+              tmp = tempfile.mkdtemp(prefix="cmp-")
+              enxugar.extrai_rpa(caminho, tmp)
+              extra = {}
+              for raiz, _, arquivos in os.walk(tmp):
+                  for arq in arquivos:
+                      p = os.path.join(raiz, arq)
+                      nome = os.path.relpath(p, tmp).replace(os.sep, "/")
+                      extra[nome] = open(p, "rb").read()
+
+              diferentes = []
+              for nome, dados in sorted(ref.items()):
+                  outro = extra.get(nome)
+                  if outro != dados:
+                      diferentes.append((nome, len(dados), len(outro) if outro is not None else -1))
+              print("  arquivos:", len(ref), "| extraidos:", len(extra), "| diferentes:", len(diferentes))
+              for nome, a, b in diferentes[:15]:
+                  print("    DIFERENTE %s: ref %d bytes, extraido %d bytes" % (nome, a, b))
+                  print("      ref   :", repr(ref[nome][:120]))
+                  if nome in extra:
+                      print("      extra :", repr(extra[nome][:120]))
+
+              if any("poemwords" in n for n in ref):
+                  for nome in ref:
+                      if "poemwords" in nome:
+                          print("  --- %s (ref) primeiros 200 bytes:" % nome)
+                          print("   ", repr(ref[nome][:200]))
+                          print("  --- %s (extraido) primeiros 200 bytes:" % nome)
+                          print("   ", repr(extra.get(nome, b"")[:200]))
+
+              # Remontar e ler de novo.
+              novo = caminho + ".novo"
+              rpa_pack.montar(novo, [tmp])
+              v2, c2, ind2 = inspect_rpa.ler_indice(novo)
+              print("  remontado: %d bytes, %d arquivos, versao %s" % (
+                  os.path.getsize(novo), len(ind2), v2))
+              limite2 = os.path.getsize(novo)
+              with open(novo, "rb") as f:
+                  for nome in sorted(ref)[:4000]:
+                      if nome not in ind2:
+                          print("    FALTA no remontado:", nome)
+                          continue
+                      d2 = inspect_rpa.ler_arquivo(f, ind2[nome], c2, limite2)
+                      if d2 != extra.get(nome):
+                          print("    DIFERENTE depois de remontar %s: %d bytes vs %d" % (
+                              nome, len(d2), len(extra.get(nome, b""))))
+              os.remove(novo)
+              shutil.rmtree(tmp, ignore_errors=True)
+          print()
+          print("fim")
+          PY
+          head -120 probe16/compara.txt
+          echo "..."
+          tail -40 probe16/compara.txt
+
+      - name: Commit report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe16 || true
+          git commit -m "probe: repack dos .rpa do Fallen Angel (comparar extraido e remontado)" || true
+          for i in 1 2 3; do
+            git fetch origin main || true
+            git rebase origin/main || { git rebase --abort || true; git merge -X ours --no-edit origin/main || true; }
+            git push origin "HEAD:main" && break || sleep 15
+          done
