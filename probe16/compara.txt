@@ -1,5 +1,68 @@
-Traceback (most recent call last):
-  File "<stdin>", line 10, in <module>
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/tools/mods_app/enxugar.py", line 21, in <module>
-    from PIL import Image
-ModuleNotFoundError: No module named 'PIL'
+======================================================================
+rpa: audio.rpa 65682297 bytes
+  versao RPA-3.0 chave 0x42424242 arquivos 64
+  entradas com prefixo: 0 | com varios pedacos: 0
+    cru: 'bgm/1.ogg' -> [(1111638624, 2862902, b'')]
+    cru: 'bgm/10-yuri.ogg' -> [(1114238234, 1872346, b'')]
+    cru: 'bgm/10.ogg' -> [(1107952496, 1959625, b'')]
+    cru: 'bgm/2.ogg' -> [(1109681593, 1902186, b'')]
+    cru: 'bgm/2g.ogg' -> [(1119972391, 98187, b'')]
+  arquivos: 64 | extraidos: 64 | diferentes: 0
+work/jogo/audio.rpa.novo: 64 arquivos, 62.6 MB
+  remontado: 65682297 bytes, 64 arquivos, versao RPA-3.0
+======================================================================
+rpa: fonts.rpa 1831411 bytes
+  versao RPA-3.0 chave 0x42424242 arquivos 12
+  entradas com prefixo: 0 | com varios pedacos: 0
+    cru: 'gui/font/Aller_Rg.ttf' -> [(1111638624, 134436, b'')]
+    cru: 'gui/font/F25_Bank_Printer.ttf' -> [(1111510788, 188996, b'')]
+    cru: 'gui/font/Halogen.ttf' -> [(1111928264, 61304, b'')]
+    cru: 'gui/font/RifficFree-Bold.ttf' -> [(1111989568, 98192, b'')]
+    cru: 'gui/font/Vera.ttf' -> [(1111825616, 65932, b'')]
+  arquivos: 12 | extraidos: 12 | diferentes: 0
+work/jogo/fonts.rpa.novo: 12 arquivos, 1.7 MB
+  remontado: 1831411 bytes, 12 arquivos, versao RPA-3.0
+======================================================================
+rpa: images.rpa 138578448 bytes
+  versao RPA-3.0 chave 0x42424242 arquivos 456
+  entradas com prefixo: 0 | com varios pedacos: 0
+    cru: 'gui/bar/bottom.png' -> [(1111638624, 556, b'')]
+    cru: 'gui/bar/left.png' -> [(1111638028, 379, b'')]
+    cru: 'gui/bar/right.png' -> [(1111638411, 379, b'')]
+    cru: 'gui/bar/top.png' -> [(1111639814, 557, b'')]
+    cru: 'gui/blood_drop.png' -> [(1111639347, 21114, b'')]
+  arquivos: 456 | extraidos: 456 | diferentes: 0
+work/jogo/images.rpa.novo: 456 arquivos, 132.2 MB
+  remontado: 138578448 bytes, 456 arquivos, versao RPA-3.0
+======================================================================
+rpa: mod_assets.rpa 326523772 bytes
+  versao RPA-3.0 chave 0x42424242 arquivos 154
+  entradas com prefixo: 0 | com varios pedacos: 0
+    cru: 'mod_assets/1bln.png' -> [(1111638641, 1111714007, '')]
+    cru: 'mod_assets/1brn.png' -> [(1111713947, 1111618785, '')]
+    cru: 'mod_assets/2bln.png' -> [(1111925711, 1111690786, '')]
+    cru: 'mod_assets/2brn.png' -> [(1111781308, 1111596526, '')]
+    cru: 'mod_assets/A_Little_Devil.ogg' -> [(1236821756, 1113408121, '')]
+  arquivos: 154 | extraidos: 154 | diferentes: 0
+work/jogo/mod_assets.rpa.novo: 154 arquivos, 311.4 MB
+  remontado: 326521473 bytes, 154 arquivos, versao RPA-3.0
+======================================================================
+rpa: scripts.rpa 4030092 bytes
+  versao RPA-3.0 chave 0x42424242 arquivos 63
+  entradas com prefixo: 0 | com varios pedacos: 0
+    cru: '00action_file.rpyc' -> [(1111638641, 1111648616, '')]
+    cru: '00layout.rpyc' -> [(1111648556, 1111646410, '')]
+    cru: 'CAN YOU HEAR ME.txt' -> [(1111624773, 1111638144, '')]
+    cru: 'Chapter_4_choices.rpyc' -> [(1112477297, 1111645780, '')]
+    cru: 'cgs.rpyc' -> [(1111626392, 1111631814, '')]
+    indice de poemwords.txt: [(1113474477, 1111642071, '')]
+    campos: [(1113474477, 1111642071, b'')]
+  arquivos: 63 | extraidos: 63 | diferentes: 0
+  --- poemwords.txt (ref) primeiros 200 bytes:
+    b"#File format: word,sPoint,nPoint,yPoint\r\n\r\n#Sayori's winning words\r\nhappiness,3,2,1\r\nsadness,3,2,1\r\ndeath,3,1,2\r\ntragedy,3,1,2\r\nalone,3,1,2\r\nlove,3,2,1\r\nadventure,3,2,1\r\nsweet,3,2,1\r\nexcitement,3,2,1\r"
+  --- poemwords.txt (extraido) primeiros 200 bytes:
+    b"#File format: word,sPoint,nPoint,yPoint\r\n\r\n#Sayori's winning words\r\nhappiness,3,2,1\r\nsadness,3,2,1\r\ndeath,3,1,2\r\ntragedy,3,1,2\r\nalone,3,1,2\r\nlove,3,2,1\r\nadventure,3,2,1\r\nsweet,3,2,1\r\nexcitement,3,2,1\r"
+work/jogo/scripts.rpa.novo: 63 arquivos, 3.8 MB
+  remontado: 4029138 bytes, 63 arquivos, versao RPA-3.0
+
+fim
