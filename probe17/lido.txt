@@ -1,0 +1,3 @@
+renpy.file poemwords.txt -> 300 bytes:
+"#File format: word,sPoint,nPoint,yPoint\r\n\r\n#Sayori's winning words\r\nhappiness,3,2,1\r\nsadness,3,2,1\r\ndeath,3,1,2\r\ntragedy,3,1,2\r\nalone,3,1,2\r\nlove,3,2,1\r\nadventure,3,2,1\r\nsweet,3,2,1\r\nexcitement,3,2,1\r\nfireworks,3,2,1\r\nromance,3,2,1\r\ntears,3,1,2\r\ndepression,3,1,2\r\nheart,3,2,1\r\nmarriage,3,2,1\r\npassion"
+loader.load -> <renpy.loader.SubFile object at 0x7fb28f27edd0>
