@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/tools/mods_app/enxugar.py", line 21, in <module>
+    from PIL import Image
+ModuleNotFoundError: No module named 'PIL'
