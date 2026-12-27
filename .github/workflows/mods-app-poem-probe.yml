@@ -1,0 +1,142 @@
+name: Sonda do float(poemwords) com e sem repack
+
+# O Fallen Angel original passa; depois de remontar os .rpa (so' remontar,
+# sem converter nada) ele quebra em script-poemgame.rpy linha 28, float(x[n]),
+# com UnicodeEncodeError 'decimal' codec em u'\x00'. Esta sonda roda o jogo
+# duas vezes (os .rpa originais e os remontados) com um init -1400 que le
+# poemwords.txt do mesmo jeito e anota o tipo e o repr das linhas e dos
+# campos, para ver o que muda.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/mods-app-poem-probe.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip >/dev/null 2>&1 || true
+          python3 -m pip install --quiet pillow
+
+      - name: Baixar o IPA do Fallen Angel e o SDK do Ren'Py
+        run: |
+          mkdir -p dl work probe18
+          fa_tag=$(gh release list --limit 100 --json tagName --jq '.[].tagName' \
+            | grep -E "^ptbr-[0-9]+$" | head -1)
+          echo "fa: $fa_tag"
+          curl -fL --retry 3 --retry-delay 5 -o dl/fa.ipa \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$fa_tag/FallenAngel-PTBR-unsigned.ipa"
+          unzip -q dl/fa.ipa -d work/fa
+          app=$(find work/fa -maxdepth 2 -name "*.app" | head -1)
+          echo "app: $app"
+          cp -a "$app/base/game" work/orig
+          cp -a "$app/base/game" work/repack
+
+          curl -fL --retry 3 -o dl/renpy.tar.bz2 https://www.renpy.org/dl/7.4.11/renpy-7.4.11-sdk.tar.bz2
+          tar xjf dl/renpy.tar.bz2
+          ls -d renpy-7.4.11*
+
+      - name: Remontar os .rpa da copia repack (sem converter)
+        run: |
+          python3 - <<'PY' > probe18/repack.txt 2>&1
+          import os
+          import shutil
+          import sys
+          import tempfile
+
+          sys.path.insert(0, "tools")
+          sys.path.insert(0, "tools/mods_app")
+          import rpa_pack
+          import enxugar
+
+          jogo = "work/repack"
+          for nome in sorted(n for n in os.listdir(jogo) if n.endswith(".rpa")):
+              caminho = os.path.join(jogo, nome)
+              tmp = tempfile.mkdtemp(prefix="repack-")
+              enxugar.extrai_rpa(caminho, tmp)
+              rpa_pack.montar(caminho, [tmp])
+              shutil.rmtree(tmp, ignore_errors=True)
+              print("remontado:", nome, os.path.getsize(caminho), "bytes")
+          PY
+          cat probe18/repack.txt
+
+      - name: Rodar orig e repack no SDK lendo poemwords do mesmo jeito
+        run: |
+          sdk=$(find . -maxdepth 1 -type d -name "renpy-7.4.11*" | head -1)
+          for pasta in work/orig work/repack; do
+            cat > "$pasta/zz_probe_poem.rpy" <<'EOF'
+            init -1400 python:
+                import os
+                _saida = []
+                try:
+                    _w = renpy.file("poemwords.txt")
+                    _saida.append("abriu poemwords: %r" % (_w,))
+                    for _i, _line in enumerate(_w):
+                        _saida.append("linha %d tipo=%s repr=%r" % (_i, type(_line).__name__, _line[:80]))
+                        _l = _line.strip()
+                        if _l == "" or _l[0] == "#":
+                            continue
+                        _x = _l.split(",")
+                        _saida.append("  x=%r tipo_x1=%s" % (_x, type(_x[1]).__name__ if len(_x) > 1 else "sem"))
+                        if len(_x) > 3:
+                            try:
+                                float(_x[1]); float(_x[2]); float(_x[3])
+                                _saida.append("  float ok")
+                            except Exception as _e:
+                                _saida.append("  ERRO float: %r" % (_e,))
+                                _saida.append("  repr x1..3: %r %r %r" % (_x[1], _x[2], _x[3]))
+                        if _i >= 2:
+                            break
+                except Exception as _e:
+                    _saida.append("ERRO lendo: %r" % (_e,))
+                _f = open(os.environ.get("PROBE_OUT", "/tmp/lido.txt"), "w")
+                _f.write("\n".join(_saida) + "\n")
+                _f.close()
+            EOF
+          done
+
+          for par in orig repack; do
+            echo "=== $par ==="
+            (
+              cd "$sdk"
+              PROBE_OUT="$GITHUB_WORKSPACE/probe18/$par-lido.txt" \
+              SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
+              RENPY_RENDERER=sw PYGAME_SDL2_AVOID_GL=1 RENPY_SKIP_SPLASHSCREEN=1 \
+              RENPY_DISABLE_JOYSTICK=1 \
+              timeout -k 5 35 ./renpy.sh "$GITHUB_WORKSPACE/work/$par"
+            ) > "probe18/$par-saida.txt" 2>&1 || true
+            echo "--- $par lido ---"
+            cat "probe18/$par-lido.txt" || true
+            echo "--- $par saida (fim) ---"
+            tail -25 "probe18/$par-saida.txt" || true
+            for nome in log.txt errors.txt traceback.txt; do
+              [ -e "$sdk/$nome" ] && { cp "$sdk/$nome" "probe18/$par-$nome" 2>/dev/null || true; }
+            done
+          done
+
+      - name: Commit report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe18 || true
+          git commit -m "probe: poemwords com e sem repack dos .rpa" || true
+          for i in 1 2 3; do
+            git fetch origin main || true
+            git rebase origin/main || { git rebase --abort || true; git merge -X ours --no-edit origin/main || true; }
+            git push origin "HEAD:main" && break || sleep 15
+          done
