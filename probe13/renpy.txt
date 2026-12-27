@@ -1,19 +1,19 @@
-Sun Dec 27 00:09:45 2026
+Sun Dec 27 01:00:31 2026
 Linux-7.0.0-1024-azure-x86_64-with-debian-forky-sid
 Ren'Py 7.4.11.2266
  
 
 DDLC Mods PT-BR: abrindo escolha (/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/game) | estilos: 0
-Bootstrap to the start of init.init took 0.05s
+Bootstrap to the start of init.init took 0.07s
 Early init took 0.00s
 Loader init took 0.00s
-Loading error handling took 0.02s
-Loading script took 0.48s
+Loading error handling took 0.03s
+Loading script took 0.65s
 Loading save slot metadata. took 0.00s
 Loading persistent took 0.00s
 Importing _renpysteam: ImportError('No module named _renpysteam',)
 Set script version to: None (alternate path)
-Running init code took 0.01s
+Running init code took 0.02s
 Loading analysis data took 0.00s
 Analyze and compile ATL took 0.00s
 Index archives took 0.00s
@@ -21,7 +21,7 @@ Backing up script files to '/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-P
 Dump and make backups. took 0.00s
 Cleaning cache took 0.00s
 Making clean stores took 0.00s
-Initial gc. took 0.02s
+Initial gc. took 0.01s
 DPI scale factor: 1.000000
 Creating interface object took 0.00s
 Cleaning stores took 0.00s
@@ -30,9 +30,9 @@ Build styles took 0.00s
 Load screen analysis took 0.00s
 Analyze screens took 0.01s
 Save screen analysis took 0.01s
-Prepare screens took 0.04s
+Prepare screens took 0.06s
 Save pyanalysis. took 0.01s
-Save bytecode. took 0.01s
+Save bytecode. took 0.02s
 Running _start took 0.00s
 Performance test:
 Interface start took 0.02s
@@ -40,94 +40,189 @@ Interface start took 0.02s
 Initializing sw renderer:
 Resetting cache.
 DDLC Mods PT-BR: abrindo fallenangel (/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/game_fallenangel) | estilos: 180
-Bootstrap to the start of init.init took 1.18s
+Bootstrap to the start of init.init took 1.20s
 Early init took 0.00s
-Loader init took 0.00s
-Loading error handling took 0.01s
+Loader init took 0.01s
+Loading error handling took 0.02s
 game/script-poemgame.rpy:50: SyntaxWarning: name 'sayoriTime' is used prior to global declaration
 game/script-poemgame.rpy:57: SyntaxWarning: name 'natsukiTime' is used prior to global declaration
 game/script-poemgame.rpy:64: SyntaxWarning: name 'yuriTime' is used prior to global declaration
 game/script-poemgame.rpy:71: SyntaxWarning: name 'monikaTime' is used prior to global declaration
-Loading script took 1.34s
+Loading script took 1.79s
 Loading save slot metadata. took 0.00s
 Loading persistent took 0.00s
 Importing _renpysteam: ImportError('No module named _renpysteam',)
 Set script version to: (7, 4, 11)
-
-Full traceback:
-  File "script-poemgame.rpyc", line 1, in script
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
-    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
-    exec(bytecode, globals, locals)
-  File "game/script-poemgame.rpy", line 28, in <module>
-UnicodeEncodeError: 'decimal' codec can't encode character u'\x00' in position 5: invalid decimal Unicode string
-
-While running game code:
-  File "game/script-poemgame.rpy", line 28, in <module>
-UnicodeEncodeError: 'decimal' codec can't encode character u'\x00' in position 5: invalid decimal Unicode string
-While handling exception:
-Traceback (most recent call last):
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/error.py", line 145, in report_exception
-    traceback_fn=traceback_fn,
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/game.py", line 284, in invoke_in_new_context
-    return callable(*args, **kwargs)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/error.py", line 46, in call_exception_screen
-    return renpy.ui.interact(mouse="screen", type="screen", suppress_overlay=True, suppress_underlay=True)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ui.py", line 298, in interact
-    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 3325, in interact
-    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, **kwargs)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 3614, in interact_core
-    scene = self.compute_scene(scene_lists)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/display/core.py", line 2938, in compute_scene
-    raw[layer] = d = scene_lists.make_layer(layer, self.layer_properties[layer])
-KeyError: u'front'
-
-Full traceback:
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 515, in main
-    _roda(renpy, renpy_base, basedir, args, jogo)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 438, in _roda
-    renpy.main.main()
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 560, in main
-    renpy.game.context().run(node)
-  File "script-poemgame.rpyc", line 1, in script
-  File "script-poemgame.rpyc", line 1, in script
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
-    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
-    exec(bytecode, globals, locals)
-  File "game/script-poemgame.rpy", line 28, in <module>
-UnicodeEncodeError: 'decimal' codec can't encode character u'\x00' in position 5: invalid decimal Unicode string
-
-While running game code:
-  File "game/script-poemgame.rpy", line 28, in <module>
-UnicodeEncodeError: 'decimal' codec can't encode character u'\x00' in position 5: invalid decimal Unicode string
-﻿I'm sorry, but an uncaught exception occurred.
-
-While running game code:
-  File "game/script-poemgame.rpy", line 28, in <module>
-UnicodeEncodeError: 'decimal' codec can't encode character u'\x00' in position 5: invalid decimal Unicode string
-
--- Full Traceback ------------------------------------------------------------
-
-Full traceback:
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 515, in main
-    _roda(renpy, renpy_base, basedir, args, jogo)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 438, in _roda
-    renpy.main.main()
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 560, in main
-    renpy.game.context().run(node)
-  File "script-poemgame.rpyc", line 1, in script
-  File "script-poemgame.rpyc", line 1, in script
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
-    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
-    exec(bytecode, globals, locals)
-  File "game/script-poemgame.rpy", line 28, in <module>
-UnicodeEncodeError: 'decimal' codec can't encode character u'\x00' in position 5: invalid decimal Unicode string
-
-Linux-7.0.0-1024-azure-x86_64-with-debian-forky-sid
-Ren'Py 7.4.11.2266
-Doki Doki Fallen Angel 0.1.1
-Sun Dec 27 00:09:48 2026
+Running init code took 0.10s
+Loading analysis data took 0.00s
+Analyze and compile ATL took 0.08s
+Index archives took 0.00s
+Dump and make backups. took 0.00s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc. took 0.09s
+Cleaning stores took 0.00s
+Init translation took 0.09s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.00s
+Prepare screens took 0.06s
+Save pyanalysis. took 0.05s
+Save bytecode. took 0.05s
+Running _start took 0.00s
+Performance test:
+Resetting cache.
+DDLC Mods PT-BR: abrindo escolha (/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/game) | estilos: 336
+Bootstrap to the start of init.init took 2.34s
+Early init took 0.00s
+Loader init took 0.00s
+Loading error handling took 0.03s
+Loading script took 0.04s
+Loading save slot metadata. took 0.00s
+Loading persistent took 0.00s
+Importing _renpysteam: ImportError('No module named _renpysteam',)
+Set script version to: None (alternate path)
+Running init code took 0.01s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Index archives took 0.00s
+Dump and make backups. took 0.00s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc. took 0.05s
+Cleaning stores took 0.00s
+Init translation took 0.05s
+Build styles took 0.00s
+Load screen analysis took 0.01s
+Analyze screens took 0.00s
+Save screen analysis took 0.00s
+Prepare screens took 0.03s
+Save pyanalysis. took 0.05s
+Save bytecode. took 0.00s
+Running _start took 0.00s
+Performance test:
+Resetting cache.
+DDLC Mods PT-BR: abrindo salvation (/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/game_salvation) | estilos: 336
+Bootstrap to the start of init.init took 1.19s
+Early init took 0.00s
+Loader init took 0.02s
+Loading error handling took 0.02s
+Loading script took 0.91s
+Loading save slot metadata. took 0.00s
+Loading persistent took 0.00s
+Importing _renpysteam: ImportError('No module named _renpysteam',)
+Set script version to: (7, 4, 11)
+Running init code took 0.09s
+Loading analysis data took 0.00s
+Analyze and compile ATL took 0.04s
+Index archives took 0.00s
+Dump and make backups. took 0.00s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc. took 0.08s
+Cleaning stores took 0.00s
+Init translation took 0.10s
+Build styles took 0.01s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.00s
+Prepare screens took 0.07s
+Save pyanalysis. took 0.07s
+Save bytecode. took 0.02s
+Running _start took 0.00s
+Performance test:
+Resetting cache.
+DDLC Mods PT-BR: abrindo escolha (/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/game) | estilos: 348
+Bootstrap to the start of init.init took 2.16s
+Early init took 0.00s
+Loader init took 0.00s
+Loading error handling took 0.03s
+Loading script took 0.04s
+Loading save slot metadata. took 0.00s
+Loading persistent took 0.00s
+Importing _renpysteam: ImportError('No module named _renpysteam',)
+Set script version to: None (alternate path)
+Running init code took 0.01s
+Loading analysis data took 0.04s
+Analyze and compile ATL took 0.00s
+Index archives took 0.00s
+Dump and make backups. took 0.00s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc. took 0.07s
+Cleaning stores took 0.00s
+Init translation took 0.07s
+Build styles took 0.01s
+Load screen analysis took 0.02s
+Analyze screens took 0.00s
+Save screen analysis took 0.00s
+Prepare screens took 0.03s
+Save pyanalysis. took 0.08s
+Save bytecode. took 0.00s
+Running _start took 0.00s
+Performance test:
+Resetting cache.
+DDLC Mods PT-BR: abrindo blueskies (/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/game_blueskies) | estilos: 348
+Bootstrap to the start of init.init took 1.18s
+Early init took 0.00s
+Loader init took 0.02s
+Loading error handling took 0.03s
+game/script-poem_game_edited.rpy:55: SyntaxWarning: name 'sayoriTime' is used prior to global declaration
+game/script-poem_game_edited.rpy:62: SyntaxWarning: name 'natsukiTime' is used prior to global declaration
+game/script-poem_game_edited.rpy:69: SyntaxWarning: name 'yuriTime' is used prior to global declaration
+game/script-poem_game_edited.rpy:77: SyntaxWarning: name 'monikaTime' is used prior to global declaration
+Loading script took 3.57s
+Loading save slot metadata. took 0.00s
+Loading persistent took 0.00s
+Importing _renpysteam: ImportError('No module named _renpysteam',)
+Set script version to: (7, 4, 11)
+Running init code took 0.21s
+Loading analysis data took 0.00s
+Analyze and compile ATL took 0.10s
+Index archives took 0.00s
+Dump and make backups. took 0.00s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc. took 0.22s
+Cleaning stores took 0.00s
+Init translation took 0.24s
+Build styles took 0.01s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.00s
+Prepare screens took 0.08s
+Save pyanalysis. took 0.11s
+Save bytecode. took 0.10s
+Running _start took 0.00s
+Performance test:
+Resetting cache.
+DDLC Mods PT-BR: abrindo escolha (/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/game) | estilos: 380
+Bootstrap to the start of init.init took 2.14s
+Early init took 0.00s
+Loader init took 0.00s
+Loading error handling took 0.08s
+Loading script took 0.04s
+Loading save slot metadata. took 0.00s
+Loading persistent took 0.00s
+Importing _renpysteam: ImportError('No module named _renpysteam',)
+Set script version to: None (alternate path)
+Running init code took 0.01s
+Loading analysis data took 0.06s
+Analyze and compile ATL took 0.00s
+Index archives took 0.00s
+Dump and make backups. took 0.00s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc. took 0.11s
+Cleaning stores took 0.00s
+Init translation took 0.15s
+Build styles took 0.01s
+Load screen analysis took 0.02s
+Analyze screens took 0.00s
+Save screen analysis took 0.00s
+Prepare screens took 0.03s
+Save pyanalysis. took 0.11s
+Save bytecode. took 0.00s
+Running _start took 0.00s
+Performance test:

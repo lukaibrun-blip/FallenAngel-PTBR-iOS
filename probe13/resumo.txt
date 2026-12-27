@@ -1,61 +1,43 @@
 === app DDLC Mods PT-BR ===
-resultado: FALHOU
-tela de escolha na tela (vezes): 1
-Fallen Angel: menu principal nao, Voltar nao
-Salvation: menu principal nao, Voltar nao
-Blue Skies: menu principal nao, Voltar nao
+resultado: ok — tela de escolha, os tres mods e o Voltar, sem traceback
+tela de escolha na tela (vezes): 4
+Fallen Angel: menu principal sim, Voltar sim
+Salvation: menu principal sim, Voltar sim
+Blue Skies: menu principal sim, Voltar sim
 saiu sozinho (codigo 0): sim
-traceback: sim
---- erro ---
-Full traceback:
-  File "script-poemgame.rpyc", line 1, in script
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
-    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
-    exec(bytecode, globals, locals)
-  File "game/script-poemgame.rpy", line 28, in <module>
-UnicodeEncodeError: 'decimal' codec can't encode character u'\x00' in position 5: invalid decimal Unicode string
-
-While running game code:
-  File "game/script-poemgame.rpy", line 28, in <module>
-UnicodeEncodeError: 'decimal' codec can't encode character u'\x00' in position 5: invalid decimal Unicode string
-
-Full traceback:
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 515, in main
-    _roda(renpy, renpy_base, basedir, args, jogo)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/lib/linux-x86_64/../../renpy.py", line 438, in _roda
-    renpy.main.main()
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/main.py", line 560, in main
-    renpy.game.context().run(node)
-  File "script-poemgame.rpyc", line 1, in script
-  File "script-poemgame.rpyc", line 1, in script
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/ast.py", line 928, in execute
-    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
-  File "/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/renpy/python.py", line 2245, in py_exec_bytecode
-    exec(bytecode, globals, locals)
-  File "game/script-poemgame.rpy", line 28, in <module>
-UnicodeEncodeError: 'decimal' codec can't encode character u'\x00' in position 5: invalid decimal Unicode string
-
-While running game code:
-  File "game/script-poemgame.rpy", line 28, in <module>
-UnicodeEncodeError: 'decimal' codec can't encode character u'\x00' in position 5: invalid decimal Unicode string
-/usr/bin/xdg-open: 1032: www-browser: not found
-/usr/bin/xdg-open: 1032: links2: not found
-/usr/bin/xdg-open: 1032: elinks: not found
-/usr/bin/xdg-open: 1032: links: not found
-/usr/bin/xdg-open: 1032: lynx: not found
-/usr/bin/xdg-open: 1032: w3m: not found
-xdg-open: no method available for opening '/home/runner/work/FallenAngel-PTBR-iOS/FallenAngel-PTBR-iOS/renpy-7.4.11-sdk/traceback.txt'
-codigo de saida: 0
-
-Sun Dec 27 00:09:45 2026
-Linux-7.0.0-1024-azure-x86_64-with-debian-forky-sid
-Ren'Py 7.4.11.2266
- 
+traceback: nao
 
 --- marcas ---
-00:09:45 init 2000 rodou no jogo game
-00:09:45 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
-00:09:45 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
-00:09:45 TELA DE ESCOLHA NA TELA no jogo game
+01:00:32 init 2000 rodou no jogo game
+01:00:32 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+01:00:32 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+01:00:32 TELA DE ESCOLHA NA TELA no jogo game
+01:00:35 init 2000 rodou no jogo game_fallenangel
+01:00:35 interacao 1 no jogo game_fallenangel (telas: menu=False escolha=False voltar=True)
+01:00:35 interacao 2 no jogo game_fallenangel (telas: menu=True escolha=False voltar=True)
+01:00:35 MENU PRINCIPAL NA TELA no jogo game_fallenangel
+01:00:38 chamando o Voltar de dentro de game_fallenangel
+01:00:38 init 2000 rodou no jogo game
+01:00:38 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+01:00:38 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+01:00:38 TELA DE ESCOLHA NA TELA no jogo game
+01:00:40 init 2000 rodou no jogo game_salvation
+01:00:41 interacao 1 no jogo game_salvation (telas: menu=False escolha=False voltar=True)
+01:00:41 interacao 2 no jogo game_salvation (telas: menu=True escolha=False voltar=True)
+01:00:41 MENU PRINCIPAL NA TELA no jogo game_salvation
+01:00:43 chamando o Voltar de dentro de game_salvation
+01:00:43 init 2000 rodou no jogo game
+01:00:43 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+01:00:43 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+01:00:43 TELA DE ESCOLHA NA TELA no jogo game
+01:00:48 init 2000 rodou no jogo game_blueskies
+01:00:49 interacao 1 no jogo game_blueskies (telas: menu=False escolha=False voltar=True)
+01:00:49 interacao 2 no jogo game_blueskies (telas: menu=True escolha=False voltar=True)
+01:00:49 MENU PRINCIPAL NA TELA no jogo game_blueskies
+01:00:49 interacao 3 no jogo game_blueskies (telas: menu=True escolha=False voltar=True)
+01:00:51 chamando o Voltar de dentro de game_blueskies
+01:00:51 init 2000 rodou no jogo game
+01:00:52 interacao 1 no jogo game (telas: menu=False escolha=False voltar=False)
+01:00:52 interacao 2 no jogo game (telas: menu=False escolha=True voltar=False)
+01:00:52 TELA DE ESCOLHA NA TELA no jogo game
 
