@@ -112,7 +112,7 @@ O `tools/mods_app/enxugar.py` roda no build depois de copiar cada mod e, sem mud
 
 Conversão de `.rpa` exigiu corrigir o `tools/rpa_pack.py`: o RPA-3.0 guarda o **deslocamento e o tamanho** com XOR da chave (o `RPAv3ArchiveHandler` do Ren'Py faz `offset ^ key` e `dlen ^ key`), e o `rpa_pack` antigo guardava o tamanho sem XOR. Por isso, depois de remontar, o `renpy.file('poemwords.txt')` lia do início até o fim do `.rpa` e trazia lixo após o último campo, quebrando o `float()` do `script-poemgame.rpy` no Fallen Angel (`UnicodeEncodeError: 'decimal' codec`). As imagens e fontes ainda abriam porque o decodificador ignora o que vem depois do fim dos dados.
 
-O resultado sai no log do job ("Enxugar os três mods" e o `du -sh` antes/depois). A build 18 (sem o conserto do XOR) ficou em 510 MB; a build 19 com tudo aplicado e o teste do app passando é a que vale.
+O resultado sai no log do job ("Enxugar os três mods" e o `du -sh` antes/depois). A build 20, com o `rpa_pack` corrigido, fechou em **510 MB** (o `.ipa` de 1,88 GB) e passou o teste do app no CI: escolha → Fallen Angel → Voltar → escolha → Salvation → Voltar → escolha → Blue Skies → Voltar → escolha → saiu sozinho, sem traceback.
 
 ## Baixar o IPA pronto
 
