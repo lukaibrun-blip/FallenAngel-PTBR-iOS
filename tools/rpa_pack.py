@@ -52,8 +52,14 @@ def montar(destino, pastas, extensoes=None):
             saida.write(dados)
             entradas.append((nome, inicio, len(dados)))
 
+        # O RPA-3.0 guarda o deslocamento E o tamanho com XOR da chave: o
+        # RPAv3ArchiveHandler do Ren'Py faz `offset ^ key` e `dlen ^ key` no
+        # indice (renpy/loader.py). Sem o XOR no tamanho, o Ren'Py lia do
+        # inicio do arquivo ate' o fim do .rpa: imagem e fonte ainda abriam
+        # (o decodificador para no fim dos dados), mas texto lido com
+        # renpy.file (poemwords.txt) vinha com lixo depois do fim.
         indice = {
-            nome: [(inicio ^ CHAVE, tamanho, b"")]
+            nome: [(inicio ^ CHAVE, tamanho ^ CHAVE, b"")]
             for nome, inicio, tamanho in entradas
         }
         deslocamento = saida.tell()
